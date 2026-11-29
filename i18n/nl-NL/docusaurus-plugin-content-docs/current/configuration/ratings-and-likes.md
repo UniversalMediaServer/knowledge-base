@@ -22,7 +22,7 @@ audio_update_rating_tag = WAAR
 
 Dit geldt alleen voor bestanden waaraan een beoordeling kan worden toegekend, en uitsluitend vanaf het moment dat je deze functie inschakelt; eerder toegekende beoordelingen worden niet met terugwerkende kracht vastgelegd.
 
-Een beoordeling die behouden moet blijven bij het opnieuw opbouwen van een database, of die mee moet gaan met een afspeellijst die je naar een andere locatie kopieert, hoort in het bestand van de afspeellijst zelf thuis. Zie [Afspeellijst richtlijnen](./afspeellijst-richtlijnen).
+Een beoordeling die behouden moet blijven bij het opnieuw opbouwen van een database, of die mee moet gaan met een afspeellijst die je naar een andere locatie kopieert, hoort in het bestand van de afspeellijst zelf thuis. Zie [Afspeellijst richtlijnen](./playlist-directives).
 
 ## De map Mijn Albums
 
