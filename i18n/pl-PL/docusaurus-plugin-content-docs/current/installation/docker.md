@@ -72,7 +72,7 @@ docker exec -it UMS /bin/sh;
 docker diff UMS;
 ```
 
-W celu uzyskania szczegółowych raportów w terminalu: &lt;containerName&gt;echo -e '\nlog_level=ALL' &gt;&gt; UMS.conf</code>
+W celu uzyskania szczegółowych raportów w terminalu: `echo -e '\nlog_level=ALL' >> UMS.conf`
 
 ```
 docker cp <containerName>:/var/log/UMS/root/debug.log ./;
