@@ -31,7 +31,7 @@ adres:
 - de **zender-identificatie** uit de map
 
 Het laatste punt is het interessante gedeelte. Het blijft in het afspeellijstbestand staan ​​als een
-[`#RADIOBROWSERUUID:`-richtlijn](./afspeellijst-richtlijnen), wat betekent dat het item verbonden blijft met
+[`#RADIOBROWSERUUID:`-richtlijn](./playlist-directives), wat betekent dat het item verbonden blijft met
 het directory-invoer waar het vandaan kwam. UMS gebruikt die verbinding om details aan te vullen die de stream zelf niet prijsgeeft, zoals het genre en de bitrate.
 
 Het resultaat is een afspeellijstbestand dat nog steeds leesbaar is als een gewone afspeellijst en in elke andere speler werkt:
