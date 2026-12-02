@@ -59,7 +59,7 @@ Pokud řídicí bod umožňuje přepnout pořadí během poslechu, může stejno
 
 ## Stanice Audio Addict
 
-Stanice sítě Audio Addict Network neposílají názvy skladeb ve streamu. UMS se místo toho dotazuje služby na aktuální skladbu a předává ji stejným způsobem, takže navenek je chování totožné.
+Stanice sítě Audio Addict Network neposílají názvy skladeb ve streamu. UMS místo toho získává ze služby údaje o aktuální skladbě a předává je stejným způsobem, takže navenek je chování totožné.
 
 ```
 # Předávat názvy právě přehrávaných skladeb ze stanic Audio Addict. Ve výchozím nastavení zapnuto.
