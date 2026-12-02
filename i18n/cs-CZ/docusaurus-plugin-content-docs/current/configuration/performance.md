@@ -32,7 +32,7 @@ Další dva přepínače ovlivňují kompromis mezi spotřebou paměti a rychlos
 # Uchovávat databázové indexy v paměti.
 database_media_use_memory_indexes = FALSE
 
-# Umožnit mezipaměti při nedostatku paměť uvolnit, místo aby si ji ponechávala.
+# Umožnit mezipaměti uvolnit paměť, když ji systém potřebuje, místo aby si ji ponechávala.
 database_media_use_cache_soft = FALSE
 ```
 
