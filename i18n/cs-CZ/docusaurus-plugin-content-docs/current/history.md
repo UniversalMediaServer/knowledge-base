@@ -59,7 +59,7 @@ Jednotlivé řady seriálů někdy mají vlastní údaje, například názvy a o
 
 Největší změny se týkaly možnosti řídit přístup k obsahu. Patřila k nim vylepšení uživatelských účtů, například avatary a samostatná evidence přehrání pro každého uživatele, i možnost zobrazovat různý obsah různým zařízením a přehrávačům.
 
-![Příklad jak zablokovat přehrávač](@site/docs/img/whats-new-in-v14-block-renderer.png)
+![Příklad blokování přehrávače](@site/docs/img/whats-new-in-v14-block-renderer.png)
 
 Přidali jsme také možnost zadat klíč API služby TMDB pro ruční přidávání a úpravy metadat seriálů a videí a možnost označit seriály a filmy jako plně přehrané.
 
