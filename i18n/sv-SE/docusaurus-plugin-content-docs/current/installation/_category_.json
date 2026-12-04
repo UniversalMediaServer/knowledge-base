@@ -2,7 +2,7 @@
   "label": "Installation",
   "position": "",
   "link": {
-    "type": "",
-    "description": ""
+    "type": "genererat index",
+    "description": "De flesta operativsystem/miljöer behöver inte dokumentation för installation. Det här avsnittet är för dem som gör det."
   }
 }

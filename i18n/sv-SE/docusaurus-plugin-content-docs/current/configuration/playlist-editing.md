@@ -1,58 +1,58 @@
-# Editing Playlists from a Control Point
+# Redigera spellistor från en kontrollpunkt
 
-Playlists are ordinary `.m3u8` files, and you can always edit them in a text editor. UMS can also
-let your control point do it for you: create a playlist, add the track you are listening to, drop
-one you no longer want, rename or delete the whole thing — without touching a file by hand.
+Spellistor är vanliga `.m3u8`-filer, och du kan alltid redigera dem i en textredigerare. UMS kan också
+låt din kontrollpunkt göra det åt dig: skapa en spellista, lägg till spåret du lyssnar på, släpp
+en du inte längre vill ha, byt namn på eller radera hela grejen - utan att röra en fil för hand.
 
-This is switched **off** by default. Writing to a playlist means writing to your disk, so it has to
-be something you allow deliberately rather than something that is simply on.
+Detta är avstängt **av** som standard. Att skriva till en spellista innebär att skriva till din disk, så det måste
+vara något du tillåter medvetet snarare än något som helt enkelt är på.
 
 ```
-# Allow control points to create, change and delete objects. Off by default.
+# Tillåt kontrollpunkter att skapa, ändra och ta bort objekt. Av som standard.
 upnp_cds_write = TRUE
 ```
 
-## What becomes possible
+## Vad blir möjligt
 
-With the setting on, a control point that supports it can
+Med inställningen på kan en kontrollpunkt som stöder den
 
-- create a new playlist,
-- add an item to a playlist, including one it is playing right now,
-- remove an item from a playlist,
-- rename or delete a playlist.
+- skapa en ny spellista,
+- lägg till ett objekt i en spellista, inklusive en som spelas upp just nu,
+- ta bort ett objekt från en spellista,
+- byta namn på eller ta bort en spellista.
 
-Whether you see buttons for all of this depends on your control point. UMS only makes the operations
-available; nothing happens unless something asks for it.
+Om du ser knappar för allt detta beror på din kontrollpunkt. UMS gör endast operationerna
+tillgänglig; ingenting händer om inte något ber om det.
 
-What UMS writes are plain playlist files in your shared folders — not entries in a database that
-only UMS understands. You can open them in any editor afterwards, copy them to another player, or
-keep them in a backup. Additional details that a playlist entry cannot express on its own, such as
-artwork for a radio station, are stored as [directives](./playlist-directives) in the same file.
+Vad UMS skriver är vanliga spellistfiler i dina delade mappar - inte poster i en databas som
+bara UMS förstår. Du kan öppna dem i valfri redigerare efteråt, kopiera dem till en annan spelare, eller
+spara dem i en säkerhetskopia. Ytterligare detaljer som en spellistpost inte kan uttrycka på egen hand, som t.ex
+konstverk för en radiostation, lagras som [directives](./playlist-directives) i samma fil.
 
-Changes are announced to connected control points, so a playlist edited on one device shows its new
-contents on the others without a manual refresh.
+Ändringar meddelas för anslutna kontrollpunkter, så en spellista som redigerats på en enhet visar den nya
+innehållet på de andra utan manuell uppdatering.
 
-## Uploading files
+## Laddar upp filer
 
-A second setting governs something different and considerably more far-reaching: whether a device
-may send **file content** to UMS and have it written to disk.
+En andra inställning styr något annat och betydligt mer långtgående: om en enhet
+kan skicka **filinnehåll** till UMS och få det skrivet till disk.
 
 ```
-# Allow unidentified devices to write files to disk. Off by default.
+# Tillåt oidentifierade enheter att skriva filer till disk. Av som standard.
 anonymous_devices_write = TRUE
 ```
 
-Leave this off unless you have a concrete reason. It permits a device on your network that UMS
-cannot attribute to a known user to create, replace and delete media files in your shared folders.
-That is a large amount of trust to extend to anything that happens to be on the network, and it is
-why the setting exists separately from playlist editing instead of being included in it.
+Lämna detta om du inte har en konkret anledning. Det tillåter en enhet på ditt nätverk som UMS
+kan inte tillskriva en känd användare att skapa, ersätta och ta bort mediefiler i dina delade mappar.
+Det är en stor mängd förtroende att utsträcka till allt som råkar finnas på nätverket, och det är det
+varför inställningen finns separat från redigering av spellistor istället för att inkluderas i den.
 
-## Both settings can be changed remotely
+## Båda inställningarna kan ändras på distans
 
-A control point can read and set both switches itself, in the same way it reads any other UMS
-setting. That is convenient — you can turn playlist editing on from the app you are already holding
-— but it also means the value in your configuration file is not the last word: anything that can
-reach the UPnP service on your network can change it.
+En kontrollpunkt kan läsa och ställa båda omkopplarna själv, på samma sätt som den läser alla andra UMS
+inställning. Det är bekvämt – du kan aktivera redigering av spellistor från appen du redan har
+— men det betyder också att värdet i din konfigurationsfil inte är det sista ordet: allt som kan
+nå UPnP-tjänsten på ditt nätverk kan ändra det.
 
-If that matters to you, restrict which devices may reach UMS at all. See
-[Security and privacy](/configuration/security-and-privacy).
+Om det är viktigt för dig, begränsa vilka enheter som överhuvudtaget kan nå UMS. Se
+[Säkerhet och integritet](/configuration/security-and-privacy).

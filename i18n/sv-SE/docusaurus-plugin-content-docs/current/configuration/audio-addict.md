@@ -1,90 +1,90 @@
 # Audio Addict Network Radio
 
-The **Audio Addict Network** is a collection of premium internet radio stations, including:
+**Audio Addict Network** är en samling av premium internetradiostationer, inklusive:
 
-Classical Radio, Radio Tunes, Rock Radio, Jazz Radio, Zen Radio, and DI.fm.
+Klassisk radio, radiolåtar, rockradio, jazzradio, zenradio och DI.fm.
 
-A paid **premium account** is required to access these radio stations. You only need to register on one of the sites, as the same username and password will grant access to all of them.
+Ett betalt **premiumkonto** krävs för att få tillgång till dessa radiostationer. Du behöver bara registrera dig på en av sajterna, eftersom samma användarnamn och lösenord ger tillgång till dem alla.
 
-UMS automatically reads all available AudioAddict radio sites, their channels, and filters. The **Favorites** channel is also supported.
+UMS läser automatiskt alla tillgängliga AudioAddict-radiosajter, deras kanaler och filter. Kanalen **Favoriter** stöds också.
 
-## Configuration
+## Konfiguration
 
-To enable AudioAddict support, add the following lines to your `UMS.conf` file:
+För att aktivera AudioAddict-stöd, lägg till följande rader i din `UMS.conf`-fil:
 
 ```
-# TRUE = prefer European streaming server
-audio_addict_europe = TRUE or FALSE
+# TRUE = föredrar europeisk streamingserver
+audio_addict_europe = TRUE eller FALSE
 
-# Your username
-audio_addict_user = USERNAME
+# Ditt användarnamn
+audio_addict_user = ANVÄNDARNAMN
 
-# Your password
-audio_addict_pass = PASSWORD
+# Ditt lösenord
+audio_addict_pass = LÖSENORD
 ```
 
-## Location
+## Plats
 
 Mappen **Audio Addict Radio Network** finns i ditt mediebibliotek. Därifrån kan du bläddra och komma åt alla tillgängliga stationer direkt.
 
-## Shows and episodes
+## Shower och avsnitt
 
-Besides the live stations, DI.fm network offers an **Events** folder. It lists the upcoming shows, and
-for a show that has already been broadcast it also offers the recording, so you can listen to it
-afterwards.
+Förutom livestationerna erbjuder DI.fm-nätverket en **Event**-mapp. Den listar de kommande showerna och
+för ett program som redan har sänts erbjuder den också inspelningen, så att du kan lyssna på den
+efteråt.
 
-Shows with a back catalogue get a folder of their own holding the older episodes. Some shows have
-hundreds of them, so the folder is split into smaller groups, each labelled with the episode numbers
-and dates it contains.
+Program med en bakkatalog får en egen mapp med de äldre avsnitten. Vissa shower har
+hundratals av dem, så mappen är uppdelad i mindre grupper, var och en märkt med avsnittsnumren
+och datum den innehåller.
 
 ```
-# How many episodes one group holds before it is split. Default 20, minimum 1.
+# Hur många avsnitt en grupp har innan den delas. Standard 20, minst 1.
 audio_addict_episodes_per_container = 20
 ```
 
-Building this list means asking the service for the events and for each show's episodes, which takes
-a moment. UMS remembers the answer so that browsing and starting playback do not each pay for it
-again:
+Att bygga den här listan innebär att be tjänsten för händelserna och för varje programs avsnitt, vilket tar
+ett ögonblick. UMS kommer ihåg svaret så att surfning och start av uppspelning inte betalar för det
+igen:
 
 ```
-# How long the show and episode lists are reused, in minutes.
-# Default 60. Set to 0 to ask the service every time.
+# Hur länge program- och avsnittslistorna återanvänds, i minuter.
+# Standard 60. Ställ in på 0 för att fråga tjänsten varje gång.
 audio_addict_tree_cache_ttl_minutes = 60
 ```
 
-A longer time makes browsing snappier, a shorter one picks up newly published episodes sooner. The
-addresses UMS receives stay valid far longer than the default hour, so there is no need to keep this
-value small.
+En längre tid gör surfandet snabbare, en kortare tar upp nypublicerade avsnitt tidigare. Den
+adresser som UMS tar emot är giltiga mycket längre än standardtimmen, så det finns inget behov av att behålla detta
+värde litet.
 
-## Live titles
+## Livetitlar
 
-Audio Addict stations do not announce the current track inside the audio stream. UMS asks the
-service instead and delivers the result to your player, so you still see what is playing. This is
-described in [Internet radio and live titles](./internet-radio).
+Audio Addict-stationer meddelar inte det aktuella spåret i ljudströmmen. UMS frågar
+tjänst istället och levererar resultatet till din spelare, så att du fortfarande ser vad som spelas. Detta är
+beskrivs i [Internetradio och livetitlar](./internet-radio).
 
 ```
-# Send live titles for Audio Addict stations. On by default.
+# Skicka livetitlar för Audio Addict-stationer. På som standard.
 audio_addict_icy_metadata = TRUE
 ```
 
-## Curated playlists
+## Utvalda spellistor
 
-Curated playlists play one track after another from your account. When the playlist reaches its end,
-UMS can start over instead of stopping:
+Utvalda spellistor spelar upp det ena spåret efter det andra från ditt konto. När spellistan når sitt slut,
+UMS kan börja om istället för att sluta:
 
 ```
-# Start a curated playlist again when it ends. Off by default.
-audio_addict_playlist_loop = FALSE
+# Starta en kurerad spellista igen när den slutar. Av som standard.
+audio_addict_playlist_loop = FALSK
 ```
 
-## All settings at a glance
+## Alla inställningar på ett ögonblick
 
-| Setting                               | Default | Purpose                                    |
-| ------------------------------------- | ------- | ------------------------------------------ |
-| `audio_addict_user`                   | —       | Your account name                          |
-| `audio_addict_pass`                   | —       | Your password                              |
-| `audio_addict_europe`                 | `TRUE`  | Prefer the European streaming server       |
-| `audio_addict_icy_metadata`           | `TRUE`  | Send live titles to the player             |
-| `audio_addict_episodes_per_container` | `20`    | Episodes per group before splitting        |
-| `audio_addict_tree_cache_ttl_minutes` | `60`    | How long show and episode lists are reused |
-| `audio_addict_playlist_loop`          | `FALSE` | Repeat a curated playlist when it ends     |
+| Miljö                                                                                                                                      | Standard                  | Ändamål                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- | ------------------------------------------------- |
+| "audio_addict_user".                                                             | —                         | Ditt kontonamn                                    |
+| `audio_addict_pass`                                                                                                                        | —                         | Ditt lösenord                                     |
+| `audio_addict_europe`                                                                                                                      | "SANT".   | Föredrar den europeiska streamingservern          |
+| "audio_addict_icy_metadata".                                | "SANT".   | Skicka livetitlar till spelaren                   |
+| "audio_addict_episodes_per_container". | `20`                      | Avsnitt per grupp före delning                    |
+| `audio_addict_tree_cache_ttl_minutes`                                                                                                      | "60".     | Hur långa program- och avsnittslistor återanvänds |
+| "audio_addict_playlist_loop".                               | "FALSKT". | Upprepa en kurerad spellista när den är slut      |

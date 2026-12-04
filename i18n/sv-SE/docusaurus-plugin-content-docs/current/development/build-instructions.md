@@ -1,114 +1,114 @@
-# Build instructions
+# Bygg instruktioner
 
-This document describes how to build Universal Media Server from the source files.
+Det här dokumentet beskriver hur man bygger Universal Media Server från källfilerna.
 
-_Important note:_
-Prebuilt Universal Media Server releases can be downloaded from: http://www.universalmediaserver.com/ so you DO NOT need to run these steps as a general user.
+_Viktig notering:_
+Förbyggda Universal Media Server-versioner kan laddas ner från: http://www.universalmediaserver.com/ så du behöver INTE köra dessa steg som en allmän användare.
 
-The following software packages are required:
+Följande programvarupaket krävs:
 
-- The Java JDK 17 (the JRE is not enough)
+- Java JDK 17 (JRE räcker inte)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
 
-# Short instructions
+# Korta instruktioner
 
-If all required software packages are installed, the following commands will
-download the latest sources and build UMS:
+Om alla nödvändiga programpaket är installerade kommer följande kommandon att göra det
+ladda ner de senaste källorna och bygg UMS:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git-klon https://github.com/UniversalMediaServer/UniversalMediaServer.git
 cd universalmediaserver
-mvn package -P PACKAGENAME
+mvn-paket -P PACKAGENAME
 ```
 
-Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86`, `x86_64`, `arm64`, `armel`, or `armhf`
+Där `PACKAGENAME` är namnet på måloperativsystemet: `windows`, `macos`, `macos-arm`, `macos-pre1015` eller `linux-*`, där `*` är arkitekturen; en av: "x86", "x86_64", "arm64", "armel" eller "armhf"
 
-The result will be built in the "target" directory:
+Resultatet kommer att byggas i "target"-katalogen:
 
 - Windows: `UMS-setup.exe`
 - Linux: `UMS-linux-generic-x.xx.x.tar.gz`
 - macOS: `UMS-setup-macosx-x.xx.x.tar.gz`
 
-# Full instructions
+# Fullständiga instruktioner
 
-First all required software has to be installed:
+Först måste all nödvändig programvara installeras:
 
-## 1. Download and install the Java JDK 17
+## 1. Ladda ner och installera Java JDK 17
 
-See https://bell-sw.com/pages/downloads/#/java-17-lts
+Se https://bell-sw.com/pages/downloads/#/java-17-lts
 
-## 2. Download and install Git
+## 2. Ladda ner och installera Git
 
-See https://git-scm.com/
+Se https://git-scm.com/
 
-## 3. Download and extract Maven
+## 3. Ladda ner och extrahera Maven
 
-See http://maven.apache.org/
+Se http://maven.apache.org/
 
-## 4. Set environment variables
+## 4. Ställ in miljövariabler
 
 ### Windows
 
-Create new variables or append the value if the variable already exists:
+Skapa nya variabler eller lägg till värdet om variabeln redan finns:
 
-- Level: System, variable: `JAVA_HOME`, value: JDK install location
-- Level: User, variable `M2_HOME`, value: Maven extract location
-- Level: User, variable `M2`, value: `%M2_HOME%\bin`
-- Level: User, variable `PATH`, value `%M2%`
+- Nivå: System, variabel: `JAVA_HOME`, värde: JDK-installationsplats
+- Nivå: Användare, variabel `M2_HOME`, värde: Maven extrahera plats
+- Nivå: Användare, variabel `M2`, värde: `%M2_HOME%\bin`
+- Nivå: Användare, variabel 'PATH', värde '%M2%'
 
 ### Linux
 
-Nothing to do.
+Inget att göra.
 
 ### macOS
 
-Nothing to do.
+Inget att göra.
 
-## 5. Download the UMS source code
+## 5. Ladda ner UMS-källkoden
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git-klon https://github.com/UniversalMediaServer/UniversalMediaServer.git
 cd universalmediaserver
 ```
 
-## 6. Update to the latest source (optional)
+## 6. Uppdatera till den senaste källan (valfritt)
 
 ```bash
 git pull
 ```
 
-## 7. Compile the latest version of UMS
+## 7. Kompilera den senaste versionen av UMS
 
 ```bash
-mvn package -P PACKAGENAME
+mvn-paket -P PACKAGENAME
 ```
 
-Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86`, `x86_64`, `arm64`, `armel`, or `armhf`
+Där `PACKAGENAME` är namnet på måloperativsystemet: `windows`, `macos`, `macos-arm`, `macos-pre1015` eller `linux-*`, där `*` är arkitekturen; en av: "x86", "x86_64", "arm64", "armel" eller "armhf"
 
-You can also specify an optional flag if you want to skip downloading binaries, which can be useful to speed up build time, particularly on Windows and Linux:
+Du kan också ange en valfri flagga om du vill hoppa över nedladdning av binärer, vilket kan vara användbart för att påskynda byggtiden, särskilt på Windows och Linux:
 
 ```bash
-mvn package -P PACKAGENAME -Doffline=true
+mvn-paket -P PACKAGENAME -Doffline=true
 ```
 
-The resulting binaries will be built in the "target" directory:
+De resulterande binärfilerna kommer att byggas i "target"-katalogen:
 
 - Windows: `UMS-setup.exe`
-- Linux:   `UMS-linux-generic-x.xx.x.tar.gz`
+- Linux: `UMS-linux-generic-x.xx.x.tar.gz`
 - macOS: `ums-x.xx.x-SNAPSHOT-distribution/Universal Media Server.app`
 
-## Automatic builds
+## Automatiska byggen
 
-These last two commands can easily be automated using a script e.g.:
+Dessa två sista kommandon kan enkelt automatiseras med hjälp av ett skript, t.ex.:
 
 ### Windows
 
 ```bash
 rem build-UMS.bat
-start /D universalmediaserver /wait /b git pull
-start /D universalmediaserver /wait /b mvn package
+starta /D universalmediaserver /wait /b git pull
+starta /D universalmediaserver /wait /b mvn-paket
 ```
 
 ### Linux, macOS &c.
@@ -118,110 +118,110 @@ start /D universalmediaserver /wait /b mvn package
 # build-UMS.sh
 cd universalmediaserver
 git pull
-mvn package
+mvn paket
 ```
 
-# Packaging and cross-compilation
+# Förpackning och korssammanställning
 
-This section explains how it is possible to compile and package for one system while on another.
+Det här avsnittet förklarar hur det är möjligt att kompilera och paketera för ett system på ett annat.
 
-## Building the Windows binaries
+## Bygga Windows-binärfiler
 
-The Windows installers (`UMS-setup.exe`) and Windows executable (`UMS.exe`) can be built on non-Windows platforms.
+Windows-installationsprogram (`UMS-setup.exe`) och Windows körbara (`UMS.exe`) kan byggas på icke-Windows-plattformar.
 
-First of all, you'll need to have the `makensis` binary installed. On Debian/Ubuntu,
-this can be done with:
+Först och främst måste du ha `makensis`-binären installerad. På Debian/Ubuntu,
+detta kan göras med:
 
 ```bash
-sudo apt-get install nsis
+sudo apt-get installera nsis
 ```
 
-Then the `NSISDIR` environment needs to be set to the **absolute path** to the
-`nsis` directory. This can either be set per-command:
+Sedan måste `NSISDIR`-miljön ställas in på den **absoluta sökvägen** till
+`nsis` katalog. Detta kan antingen ställas in per kommando:
 
 ```bash
 NSISDIR=$PWD/src/main/external-resources/third-party/nsis mvn ...
 ```
 
-Either:
+Antingen:
 
-- Temporarily in the current shell:
+- Tillfälligt i det nuvarande skalet:
     ```bash
     export NSISDIR=$PWD/src/main/external-resources/third-party/nsis
-    mvn ...
+    mvn...
     ```
-- Or permanently:
+- Eller permanent:
     ```bash
-    # these two commands only need to be run once
+    # dessa två kommandon behöver bara köras en gång
     echo "export NSISDIR=$PWD/src/main/external-resources/third-party/nsis" >> ~/.bashrc
-    source ~/.bashrc
+    källa ~/.bashrc
     
     mvn...
     ```
 
-For the sake of brevity, the following examples assume it has already been set.
+För korthetens skull antar följande exempel att den redan har ställts in.
 
-The Windows installer can now be built with one of the following commands:
+Windows-installationsprogrammet kan nu byggas med ett av följande kommandon:
 
-### On Linux and macOS
+### På Linux och macOS
 
 ```bash
-mvn package -P system-makensis,windows
+mvn-paketet -P system-makensis, windows
 ```
 
-## Building a Linux tarball
+## Att bygga en Linux-tarball
 
-### On Windows and macOS
+### På Windows och macOS
 
 ```bash
-mvn package -P linux-*
+mvn-paket -P linux-*
 ```
 
-where `*` is one of: x86, x86_64, arm64, armel, or armhf
+där "\*" är en av: x86, x86_64, arm64, armel eller armhf
 
-## Building the macOS disk image
+## Bygger macOS-diskavbildningen
 
-### On Windows and Linux
+### På Windows och Linux
 
 ```bash
-mvn package -P macos
+mvn-paket -P macos
 hdiutil create -volname "Universal Media Server" -srcfolder target/ums-*-distribution UMS.dmg
 ```
 
-## Building the macOS wizard installer
+## Bygger installationsprogrammet för macOS-guiden
 
-1. Build UMS
-2. Install http://s.sudre.free.fr/Software/Packages/about.html
-3. Set a variable storing the directory path of the build distribution file, e.g.
+1. Bygg UMS
+2. Installera http://s.sudre.free.fr/Software/Packages/about.html
+3. Ställ in en variabel som lagrar katalogsökvägen för byggdistributionsfilen, t.ex.
 
 ```bash
 export UMS_DIST_FOLDER="/Users/dev/ums/target/ums-7.3.1-SNAPSHOT-distribution/Universal Media Server.app"
 export UMS_LOGO_FILE="/Users/dev/ums/src/main/external-resources/third-party/nsis/Contrib/Graphics/Wizard/win.png"
 ```
 
-4. Replace desired path inside the .pkgproj file
+4. Ersätt önskad sökväg inuti .pkgproj-filen
 
 ```bash
 sed -i '' "s#UMS_DIST_FOLDER#$UMS_DIST_FOLDER#g" src/main/assembly/osx-installer.pkgproj
 sed -i '' "s#UMS_LOGO_FILE#$UMS_LOGO_FILE#g" src/main/assembly/osx-installer.pkgproj
 ```
 
-5. Build .pkg installer. This will output to `/target/Universal Media Server.pkg`
+5. Bygg .pkg installationsprogram. Detta kommer att matas ut till `/target/Universal Media Server.pkg`
 
 ```bash
 /usr/local/bin/packagesbuild src/main/assembly/osx-installer.pkgproj
 ```
 
-# Quick builds
+# Snabba byggen
 
-We have quick build scripts that are recommended during development for fast
-iteration. The scripts will compile the Java code, put it in the default install
-directory, and run the program, which will close any existing instance of UMS.
+Vi har snabbbyggda skript som rekommenderas under utveckling för snabb
+iteration. Skripten kommer att kompilera Java-koden, placera den i standardinstallationen
+katalogen och kör programmet, vilket stänger alla befintliga instanser av UMS.
 
-It should work for 64-bit Windows and macOS. Can be extended for others easily if desired.
+Det borde fungera för 64-bitars Windows och macOS. Kan enkelt utökas för andra om så önskas.
 
 ```bash
 mvn verify -P quickrun-* -DskipTests
 ```
 
-Where `*` is `macos` or `windows`
+Där `*` är `macos` eller `windows`

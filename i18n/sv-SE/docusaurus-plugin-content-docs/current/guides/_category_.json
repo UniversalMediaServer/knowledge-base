@@ -1,8 +1,8 @@
 {
-  "label": "",
+  "label": "Guider",
   "position": "",
   "link": {
-    "type": "",
-    "description": ""
+    "type": "genererat index",
+    "description": "Hur man använder UMS"
   }
 }

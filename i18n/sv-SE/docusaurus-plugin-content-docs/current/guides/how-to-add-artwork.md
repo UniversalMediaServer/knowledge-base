@@ -1,135 +1,135 @@
-# How to add artwork
+# Hur man lägger till konstverk
 
-You can add your own artwork for folders and playlists so your frontend shows custom thumbnails instead of generic default images.
+Du kan lägga till dina egna konstverk för mappar och spellistor så att din frontend visar anpassade miniatyrer istället för allmänna standardbilder.
 
-This guide explains:
+Den här guiden förklarar:
 
-- which image formats are supported
-- how to name artwork files
-- where to place those files
-- what happens when a playlist image is missing
+- vilka bildformat som stöds
+- hur man namnger konstfiler
+- var dessa filer ska placeras
+- vad som händer när en spellistabild saknas
 
-## Supported image formats
+## Bildformat som stöds
 
-UMS supports these image formats for folder and playlist artwork:
+UMS stöder dessa bildformat för mappar och spellistor:
 
 - `webp`
 - `png`
-- `jpeg`
+- "jpeg".
 - `jpg`
-- `bmp`
+- "bmp".
 - `gif`
 
-## Folder
+## Mapp
 
-To set artwork for a folder, place an image file named `folder.ext` inside that folder.
+För att ställa in konstverk för en mapp, placera en bildfil med namnet `folder.ext` i den mappen.
 
-Replace `.ext` with one of the supported extensions.
+Ersätt `.ext` med en av de tillägg som stöds.
 
-Examples:
+Exempel:
 
 - `folder.webp`
 - `folder.jpg`
 - `folder.png`
 
-### Use existing filenames such as `cover.jpg`
+### Använd befintliga filnamn som `cover.jpg`
 
-You can define alternative names for folder artwork. To look for
-`cover.jpg` or `front.png`, add this line to `UMS.conf` in your UMS profile folder, then restart UMS.
+Du kan definiera alternativa namn för mappbilder. Att leta efter
+`cover.jpg` eller `front.png`, lägg till den här raden i `UMS.conf` i din UMS-profilmapp och starta sedan om UMS.
 
 ```ini
-folder_thumbnail_names = cover, front
+folder_thumbnail_names = omslag, framsida
 ```
 
-Enter the names without file extensions and separate them with commas. Matching ignores
-capitalization, so `cover` also matches `Cover.JPG`.
+Ange namnen utan filtillägg och separera dem med kommatecken. Matchning ignoreras
+versaler, så "cover" matchar också "Cover.JPG".
 
-With this setting, UMS looks for `folder.*` first, then `cover.*`, then `front.*`, and finally
-supported images with `albumart` in the filename. Leave the setting empty to use the standard
-folder artwork lookup.
+Med den här inställningen söker UMS först efter `folder.*`, sedan `cover.*`, sedan `front.*` och slutligen
+bilder som stöds med "albumart" i filnamnet. Lämna inställningen tom för att använda standarden
+mappkonstuppslag.
 
-The selected image can also serve as fallback artwork for tracks in the folder and for local
-playlists in the same directory.
+Den valda bilden kan också fungera som reservgrafik för spår i mappen och för lokalt
+spellistor i samma katalog.
 
-## Playlists
+## Spellistor
 
-To set artwork for a playlist, use the same base filename as the playlist file.
+För att ställa in konstverk för en spellista, använd samma basfilnamn som spellistfilen.
 
-Example:
+Exempel:
 
-- Playlist file: `Jazz.m3u8`
-- Artwork file: `Jazz.jpg` (or `Jazz.webp`, `Jazz.png`, and so on)
+- Spellista fil: `Jazz.m3u8`
+- Konstverksfil: `Jazz.jpg` (eller `Jazz.webp`, `Jazz.png` och så vidare)
 
-For a local playlist, UMS checks these sources in order.
+För en lokal spellista kontrollerar UMS dessa källor i ordning.
 
-1. An image with exactly the same base filename as the playlist, such as `Jazz.jpg` for `Jazz.m3u8`.
-2. Artwork assigned to that playlist through a compatible control point.
-3. The directory's artwork, which can come from `folder.*`, a name in
-   `folder_thumbnail_names`, or an `albumart` image.
+1. En bild med exakt samma basfilnamn som spellistan, till exempel "Jazz.jpg" för "Jazz.m3u8".
+2. Konstverk som tilldelats den spellistan via en kompatibel kontrollpunkt.
+3. Katalogens konstverk, som kan komma från `folder.*`, ett namn i
+   `folder_thumbnail_names`, eller en `albumart`-bild.
 
-## Example folder structure
+## Exempel på mappstruktur
 
-Use this as a reference:
+Använd detta som referens:
 
 ```text
-Music/
+Musik/
 |-- folder.jpg
 |-- Jazz/
 |   |-- folder.png
 |   |-- Jazz.m3u8
 |   |-- Jazz.jpg
-|   |-- Smooth.m3u8
+|   |-- Smidig.m3u8
 |   `-- smooth-track01.mp3
 `-- Rock/
     |-- folder.webp
     |-- RockHits.m3u8
-    `-- track01.mp3
+    `-- spår01.mp3
 ```
 
-In this example:
+I det här exemplet:
 
-- `Music/folder.jpg` is the artwork for the top-level `Music` folder.
-- `Music/Jazz/folder.png` is the artwork for the `Jazz` folder.
-- `Music/Jazz/Jazz.jpg` is used for the `Jazz.m3u8` playlist.
-- `Music/Jazz/Smooth.m3u8` has no matching `Smooth.*` image, so the `Jazz` folder artwork is used.
+- `Music/folder.jpg` är konstverket för mappen "Music" på översta nivån.
+- `Music/Jazz/folder.png` är konstverket för mappen `Jazz`.
+- `Music/Jazz/Jazz.jpg` används för spellistan `Jazz.m3u8`.
+- `Music/Jazz/Smooth.m3u8` har ingen matchande `Smooth.*`-bild, så mappen `Jazz` används.
 
-## Web streams inside a playlist
+## Webbströmmar i en spellista
 
-The naming rules above work because there is a file to put the image next to. An internet radio
-station or any other web address listed in a playlist has no such file, so it needs a different way
-to carry its artwork: a `#EXTIMG:` line that points at the picture.
+Namnreglerna ovan fungerar eftersom det finns en fil att lägga bilden bredvid. En internetradio
+station eller någon annan webbadress som listas i en spellista har ingen sådan fil, så den behöver ett annat sätt
+för att bära dess konstverk: en `#EXTIMG:`-linje som pekar på bilden.
 
-Put the line directly **above** the entry it belongs to, the same way `#EXTINF:` works. It applies to
-the next entry only, so each stream gets its own line:
+Sätt raden direkt **ovanför** posten den tillhör, på samma sätt som `#EXTINF:` fungerar. Det gäller
+endast nästa post, så varje ström får sin egen rad:
 
 ```text
 #EXTM3U
-#EXTINF:-1,Jazz Radio
+#EXTINF:-1,Jazzradio
 #EXTIMG:https://example.com/stations/jazz-radio.png
 http://stream.example.com/jazz.mp3
 
-#EXTINF:-1,Rock Radio
+#EXTINF:-1,Rockradio
 #EXTIMG:https://example.com/stations/rock-radio.jpg
 http://stream.example.com/rock.mp3
 ```
 
-UMS downloads the image once, stores it, and uses it for that stream from then on. It does not fetch
-it again on every start.
+UMS laddar ner bilden en gång, lagrar den och använder den för den strömmen från och med då. Det hämtar inte
+det igen vid varje start.
 
-What the line accepts:
+Vad linjen accepterar:
 
-- An **absolute** address. `https://example.com/cover.png` works, `cover.png` and `../art/cover.png`
-  do not — a relative path is ignored and the stream keeps the default image.
-- A `data:` URI, if you would rather keep the picture inside the playlist file than host it somewhere.
-- Only `.m3u` and `.m3u8` playlists. Other playlist formats have no place to put the line.
+- En **absolut** adress. `https://example.com/cover.png` fungerar, `cover.png` och `../art/cover.png`
+  gör inte — en relativ sökväg ignoreras och strömmen behåller standardbilden.
+- En `data:` URI, om du hellre vill behålla bilden i spellistfilen än att vara värd för den någonstans.
+- Endast spellistor ".m3u" och ".m3u8". Andra spellistformat har ingen plats att sätta linjen.
 
-Capitalization of the directive itself does not matter, `#EXTIMG:` and `#extimg:` both work.
+Att använda versaler i själva direktivet spelar ingen roll, `#EXTIMG:` och `#extimg:` fungerar båda.
 
-### Letting UMS write the line for you
+### Låt UMS skriva raden åt dig
 
-If your control point can set the artwork of an entry, you do not have to edit the playlist by hand.
-UMS writes the `#EXTIMG:` line into the playlist file itself, and only after it has successfully
-loaded the picture — so a broken address leaves the file untouched instead of storing a dead link.
+Om din kontrollpunkt kan ställa in teckningen för en post, behöver du inte redigera spellistan för hand.
+UMS skriver raden `#EXTIMG:` i själva spellistfilen, och först efter att den har lyckats
+laddade bilden — så en trasig adress lämnar filen orörd istället för att lagra en död länk.
 
-Because the artwork then lives in the playlist file rather than only in the database, it survives a
-rebuilt database and travels with the file when you copy the playlist elsewhere.
+Eftersom konstverket sedan finns i spellistfilen snarare än bara i databasen, överlever det en
+ombyggd databas och reser med filen när du kopierar spellistan någon annanstans.

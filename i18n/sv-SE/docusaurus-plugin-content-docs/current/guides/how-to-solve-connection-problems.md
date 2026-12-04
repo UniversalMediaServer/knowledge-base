@@ -1,12 +1,12 @@
-# How to solve connection problems
+# Hur man löser anslutningsproblem
 
-This page provides solutions for the most common connection problems our users encounter.
+Den här sidan ger lösningar på de vanligaste anslutningsproblemen som våra användare stöter på.
 
-## UMS detects renderer, but renderer does not detect UMS
+## UMS upptäcker renderare, men renderaren upptäcker inte UMS
 
-This usually happens when your computer has more than one active network connection (for example, one wired and one wireless). You can solve it by setting which network interface you want:
+Detta händer vanligtvis när din dator har mer än en aktiv nätverksanslutning (till exempel en trådbunden och en trådlös). Du kan lösa det genom att ställa in vilket nätverksgränssnitt du vill ha:
 
 1. Öppna UMS
-2. Select the `General Settings` tab
-3. Expand the `Force networking on interface:` dropdown and select the interface you want. There might be a lot of options in the dropdown. The one you want will usually have an IP address in brackets after the name, for example:  
-   ![Open the GUI](@site/docs/guides/img/how-to-solve-connection-problems.png)
+2. Välj fliken `Allmänna inställningar`
+3. Expandera `Force-nätverk på gränssnitt:` rullgardinsmenyn och välj det gränssnitt du vill ha. Det kan finnas många alternativ i rullgardinsmenyn. Den du vill ha kommer vanligtvis att ha en IP-adress inom parentes efter namnet, till exempel:  
+   ![Öppna GUI](@site/docs/guides/img/how-to-solve-connection-problems.png)

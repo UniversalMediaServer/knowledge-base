@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-# What's New in v16
+# Cosa c'è di nuovo in v16
 
 ## Overview
 
@@ -74,7 +74,7 @@ See the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
 
 Added support for updating album art for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
 
-See the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Vedi il video usando [NextCP/2](https://sf666.github.io/nextcp2/) qui sotto per saperne di più:
 
 [![a video thumbnail for updating album art](@site/docs/img/whats-new-in-v16-album-art.png)](https://github.com/user-attachments/assets/5f5739b2-77da-43d3-b7e8-a53cd938cdb8)
 
@@ -88,4 +88,4 @@ Backups made prior to v16 will not work after v16, so if you are in the habit of
 
 There are no specific migration steps to be aware of.
 
-As with any major update, if you want to have the ability to go back to your current version before updating, you can make a backup of your profile directory, which contains your configuration and local database. You can find the location of that directory near the top of your program logs. Look for `Profile directory: [some page]/UMS`.
+As with any major update, if you want to have the ability to go back to your current version before updating, you can make a backup of your profile directory, which contains your configuration and local database. You can find the location of that directory near the top of your program logs. Cerca `Directory profilo: [alcune pagine]/UMS`.

@@ -1,87 +1,87 @@
-# Internet Radio and Live Titles
+# Internetradio och livetitlar
 
-An internet radio station does not only send audio, it also announces the track it is playing right
-now. UMS picks that announcement up and passes it on, so your control point can show what is
-currently on air instead of just the station name.
+En internetradiostation skickar inte bara ljud, den meddelar också spåret den spelar rätt
+nu. UMS plockar upp det meddelandet och skickar det vidare, så att din kontrollpunkt kan visa vad som är
+för närvarande i luften istället för bara stationens namn.
 
-This works for radio streams you have added to a playlist and for the stations of the
+Detta fungerar för radioströmmar som du har lagt till i en spellista och för stationerna i
 [Audio Addict Network](./audio-addict).
 
-## How the title reaches your player
+## Hur titeln når din spelare
 
-There are two ways a title can travel, and UMS uses whichever fits:
+Det finns två sätt som en titel kan resa, och UMS använder det som passar:
 
-- Players that ask for in-band metadata get the title woven into the audio stream, the way internet
-  radio has always done it.
-- Players that do not ask : Because UMS reads the announcement itself and pushes it to the control point separately, the live title
-  appears even with players that know nothing about radio metadata.
+- Spelare som ber om in-band metadata får titeln invävd i ljudströmmen, på samma sätt som internet
+  radio har alltid gjort det.
+- Spelare som inte frågar: Eftersom UMS läser själva meddelandet och skjuter det till kontrollpunkten separat, live-titeln
+  visas även med spelare som inte vet något om radiometadata.
 
-There is one case without live titles: if UMS has to **transcode** the stream for your player, the
-title cannot be woven in, because the transcoder produces the audio and knows nothing about the
-station's announcements. Streams that play directly — which is the normal case for MP3 and AAC
-stations — are unaffected.
+Det finns ett fall utan livetitlar: om UMS måste **koda om** strömmen för din spelare
+titel kan inte vävas in, eftersom omkodaren producerar ljudet och inte vet något om
+stationens meddelanden. Strömmar som spelas direkt — vilket är normalfallet för MP3 och AAC
+stationer — är opåverkade.
 
-## Interpreting the announcement
+## Tolkning av meddelandet
 
-Stations announce a single line of text, and there is no rule that says which part is the artist.
-The common convention is:
-
-```text
-Miles Davis - So What
-```
-
-but some stations put the station name at the end instead:
+Stationer meddelar en enda textrad, och det finns ingen regel som säger vilken del som är artisten.
+Den gemensamma konventionen är:
 
 ```text
-So What - Jazz Radio on example.com
+Miles Davis - Så vad
 ```
 
-Taken as "artist first", the second line would list _So What_ as the artist. UMS therefore looks at
-the part after the last dash and treats it as a station name, not an artist, when any of these
-applies:
+men vissa stationer sätter stationsnamnet i slutet istället:
 
-- it contains something that looks like a web address, such as `example.com`
-- it resembles the station name UMS already knows from your playlist
-- it resembles the host name of the stream address, ignoring generic parts like `stream`, `listen`
-  or `radio`
+```text
+So What - Jazz Radio på example.com
+```
 
-If none of them applies, the first part is taken as the artist, which is the usual convention.
+Tagen som "artist first", skulle den andra raden lista _So What_ som artist. UMS tittar därför på
+delen efter det sista strecket och behandlar det som ett stationsnamn, inte en artist, när någon av dessa
+gäller:
 
-## Correcting a station by hand
+- den innehåller något som ser ut som en webbadress, till exempel `example.com`
+- den liknar det stationsnamn som UMS redan känner till från din spellista
+- det liknar värdnamnet för streamadressen, ignorerar generiska delar som "stream", "lyssna".
+  eller "radio".
 
-The rules above get it right for most stations, but a station can always break them — a show name
-at the end, an unusual separator, or an artist whose name happens to contain a domain. For those,
-tell UMS explicitly with an `#EXTICYORDER:` line in the playlist, directly above the stream:
+Om ingen av dem gäller tas den första delen som artist, vilket är den vanliga konventionen.
+
+## Korrigera en station för hand
+
+Reglerna ovan gör det rätt för de flesta stationer, men en station kan alltid bryta mot dem - ett programnamn
+i slutet, en ovanlig separator eller en artist vars namn råkar innehålla en domän. För de,
+berätta för UMS uttryckligen med en `#EXTICYORDER:` rad i spellistan, direkt ovanför strömmen:
 
 ```text
 #EXTM3U
-#EXTINF:-1,Jazz Radio
-#EXTICYORDER:title-first
+#EXTINF:-1,Jazzradio
+#EXTICYORDER:titel-först
 http://stream.example.com/jazz.mp3
 ```
 
-| Value          | Meaning                                                        |
-| -------------- | -------------------------------------------------------------- |
-| `auto`         | Decide automatically, as described above. This is the default. |
-| `artist-first` | Always read the announcement as _Artist - Title_.              |
-| `title-first`  | Always read it as _Title - Station_.                           |
+| Värde           | Menande                                                           |
+| --------------- | ----------------------------------------------------------------- |
+| "auto".         | Beslut automatiskt, enligt beskrivningen ovan. Detta är standard. |
+| "artist-first". | Läs alltid meddelandet som _Artist - Titel_.                      |
+| "titel först".  | Läs det alltid som _Titel - Station_.                             |
 
-An unknown value is treated as `auto`. The setting applies to that one station; see
-[Playlist directives](./playlist-directives) for how such lines work in general.
+Ett okänt värde behandlas som "auto". Inställningen gäller för den ena stationen; se
+[Playlist-direktiv](./playlist-directives) för hur sådana rader fungerar i allmänhet.
 
-If your control point offers a way to switch the order while listening, it can set the same value
-through UMS, and UMS writes it into the playlist file so the choice survives a restart.
+Om din kontrollpunkt erbjuder ett sätt att byta ordning medan du lyssnar, kan den ställa in samma värde
+genom UMS, och UMS skriver in det i spellistfilen så att valet överlever en omstart.
 
-## Audio Addict stations
+## Audio Addict stationer
 
-Stations of the Audio Addict Network do not announce their titles in the stream. UMS asks the
-service for the current track instead and delivers it the same way, so the behaviour is identical
-from the outside.
+Stationer i Audio Addict Network meddelar inte sina titlar i strömmen. UMS frågar
+tjänsten för det aktuella spåret istället och levererar det på samma sätt, så beteendet är identiskt
+från utsidan.
 
 ```
-# Send live titles for Audio Addict stations. On by default.
+# Skicka livetitlar för Audio Addict-stationer. På som standard.
 audio_addict_icy_metadata = TRUE
 ```
 
-Turn this off if a player of yours reacts badly to in-band metadata; the titles pushed to the
-control point are unaffected by it.
+Stäng av detta om en spelare till dig reagerar dåligt på metadata i bandet; titlarna skjuts till
+kontrollpunkten är opåverkad av den.

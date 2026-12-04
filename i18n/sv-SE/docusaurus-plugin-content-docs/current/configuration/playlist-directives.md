@@ -1,92 +1,92 @@
-# Playlist Directives
+# Direktiv för spellistor
 
-A playlist entry is just an address. That is enough for a file on disk, where UMS can read the tags
-and find the cover next to it, but not for an internet radio station: there is no file to read, so
-artwork, rating and other details have nowhere to live.
+En post i spellistan är bara en adress. Det räcker till en fil på disk, där UMS kan läsa taggarna
+och hitta omslaget bredvid, men inte för en internetradiostation: det finns ingen fil att läsa, så
+konstverk, betyg och andra detaljer har ingenstans att bo.
 
-Directives fill that gap. They are comment lines that carry the missing information along with the
-entry, inside the playlist file itself.
+Direktiv fyller denna lucka. De är kommentarsrader som bär den saknade informationen tillsammans med
+posten, i själva spellistfilen.
 
-## How a directive is written
+## Hur ett direktiv skrivs
 
-Put the directive **directly above** the entry it belongs to, the same way `#EXTINF:` works:
+Sätt direktivet **direkt ovan** posten den tillhör, på samma sätt som `#EXTINF:` fungerar:
 
 ```text
 #EXTM3U
-#EXTINF:-1,Jazz Radio
+#EXTINF:-1,Jazzradio
 #EXTIMG:https://example.com/stations/jazz.png
-#EXTRATING:4
+#EXTRATERA:4
 http://stream.example.com/jazz.mp3
 
-#EXTINF:-1,Rock Radio
+#EXTINF:-1,Rockradio
 #EXTIMG:https://example.com/stations/rock.png
 http://stream.example.com/rock.mp3
 ```
 
-The rules are the same for all of them:
+Reglerna är desamma för alla:
 
-- A directive applies to the **next entry only**. Several directives can precede the same entry, as
-  above, and each entry needs its own lines.
-- Only `.m3u` and `.m3u8` playlists. Other playlist formats have no place for them.
-- Capitalisation of the directive name does not matter: `#EXTIMG:` and `#extimg:` both work.
-- Any other comment line is left alone, so your own notes in the file are safe.
+- Ett direktiv gäller endast för **nästa post**. Flera direktiv kan föregå samma inträde, som
+  ovan, och varje post behöver sina egna rader.
+- Endast spellistor ".m3u" och ".m3u8". Andra spellistformat har ingen plats för dem.
+- Versaler i direktivets namn spelar ingen roll: `#EXTIMG:` och `#extimg:` fungerar båda.
+- Alla andra kommentarsrader lämnas ifred, så dina egna anteckningar i filen är säkra.
 
-## The directives
+## Direktiven
 
-| Directive             | Applies to         | Purpose                                               |
-| --------------------- | ------------------ | ----------------------------------------------------- |
-| `#EXTIMG:`            | the next entry     | Artwork for an entry that has no file to take it from |
-| `#EXTRATING:`         | the next entry     | Star rating of that entry                             |
-| `#EXTICYORDER:`       | the next entry     | How to read the live title of a radio station         |
-| `#RADIOBROWSERUUID:`  | the next entry     | Identifies a station in the RadioBrowser directory    |
-| `#EXTPLAYLISTRATING:` | the whole playlist | Star rating of the playlist itself                    |
+| Direktiv              | Gäller          | Ändamål                                                         |
+| --------------------- | --------------- | --------------------------------------------------------------- |
+| `#EXTIMG:`            | nästa post      | Konstverk för en post som inte har någon fil att hämta den från |
+| `#EXTRATERA:`         | nästa post      | Stjärnbetyg för det inlägget                                    |
+| `#EXTICYORDER:`       | nästa post      | Hur man läser livetiteln på en radiostation                     |
+| `#RADIOBROWSERUUID:`  | nästa post      | Identifierar en station i RadioBrowser-katalogen                |
+| `#EXTPLAYLISTRATING:` | hela spellistan | Stjärnbetyg för själva spellistan                               |
 
-### Artwork
+### Konstverk
 
-`#EXTIMG:` takes an absolute address of a picture, which UMS downloads once and then uses for that
-entry. See [How to add artwork](/guides/how-to-add-artwork) for the details and the accepted
-forms.
+`#EXTIMG:` tar en absolut adress till en bild, som UMS laddar ner en gång och sedan använder för det
+inträde. Se [Hur man lägger till konstverk](/guides/how-to-add-artwork) för detaljer och de godkända
+formulär.
 
-### Ratings
+### Betyg
 
-`#EXTRATING:` and `#EXTPLAYLISTRATING:` take a whole number from **0 to 5**. The first rates the
-entry that follows it, the second rates the playlist as a whole and can stand anywhere in the file.
+`#EXTRATING:` och `#EXTPLAYLISTRATING:` tar ett heltal från **0 till 5**. Den första betygsätter
+posten som följer efter den, klassificerar den andra spellistan som en helhet och kan stå var som helst i filen.
 
 ```text
 #EXTPLAYLISTRATING:5
 #EXTM3U
-#EXTINF:-1,Jazz Radio
-#EXTRATING:4
+#EXTINF:-1,Jazzradio
+#EXTRATERA:4
 http://stream.example.com/jazz.mp3
 ```
 
-A rating in the file is the **starting value**, not a running record: UMS applies it when the entry
-is not rated yet and leaves an existing rating alone. So editing the file changes nothing for
-something you have already rated in your control point — rate it there instead, and UMS updates the
-line for you.
+Ett betyg i filen är **startvärdet**, inte ett löpande rekord: UMS tillämpar det när posten
+är inte betygsatt ännu och lämnar ett befintligt betyg ifred. Så att redigera filen ändrar ingenting för
+något du redan har betygsatt i din kontrollpunkt – betygsätt det där istället, så uppdaterar UMS
+linje för dig.
 
-For a file on disk this is a convenience, because the rating is stored in the database and can also
-be written into the file's tags. For a radio station it is the only durable home the rating has: it
-is what lets the rating survive a rebuilt database and travel with the playlist when you copy it.
+För en fil på disk är detta en bekvämlighet, eftersom betyget lagras i databasen och kan också
+skrivas in i filens taggar. För en radiostation är det det enda hållbara hem betyget har: det
+är det som låter betyget överleva en ombyggd databas och resa med spellistan när du kopierar den.
 
-### Radio station identity
+### Radiostations identitet
 
-`#RADIOBROWSERUUID:` holds the identifier a station has in the RadioBrowser directory. With it, UMS
-can look up additional details about the station instead of showing only what the stream itself
-reveals. Control points that offer a station picker write this line themselves when you pick a
-station, so there is rarely a reason to type it by hand.
+`#RADIOBROWSERUUID:` innehåller identifieraren som en station har i RadioBrowser-katalogen. Med den, UMS
+kan slå upp ytterligare detaljer om stationen istället för att bara visa vad själva strömmen
+avslöjar. Kontrollpunkter som erbjuder en stationsväljare skriver denna rad själva när du väljer en
+station, så det finns sällan anledning att skriva det för hand.
 
-### Title order
+### Titelordning
 
-`#EXTICYORDER:` controls whether a station's announcement is read as _Artist - Title_ or as
-_Title - Station_. See [Internet radio and live titles](./internet-radio).
+`#EXTICYORDER:` styr om en stations meddelande läses som _Artist - Titel_ eller som
+_Titel - Station_. Se [Internetradio och livetitlar](./internet-radio).
 
-## Directives UMS writes itself
+## Direktiv UMS skriver själv
 
-You do not have to edit playlists by hand. When your control point sets artwork, a rating or the
-title order, UMS writes the corresponding line into the playlist file. Each directive is replaced
-individually, so setting a cover never disturbs a rating and the other way round, and removing a
-value removes just its line.
+Du behöver inte redigera spellistor för hand. När din kontrollpunkt anger konstverk, ett betyg eller
+titelordning, skriver UMS motsvarande rad i spellistfilen. Varje direktiv ersätts
+individuellt, så att sätta ett skydd stör aldrig ett betyg och tvärtom, och att ta bort en
+värde tar bara bort sin linje.
 
-Artwork is only written after the picture has actually been loaded, so a broken address leaves the
-file untouched instead of storing a dead link.
+Konstverk skrivs först efter att bilden faktiskt har laddats, så en trasig adress lämnar den
+fil orörd istället för att lagra en död länk.

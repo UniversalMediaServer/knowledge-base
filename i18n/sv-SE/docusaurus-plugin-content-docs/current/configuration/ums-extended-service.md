@@ -1,90 +1,90 @@
-# UMS UPnP Service
+# UMS UPnP-tjänst
 
-UMS provides an extended UPnP service that enables external control points to interact with additional system features.
+UMS tillhandahåller en utökad UPnP-tjänst som gör det möjligt för externa kontrollpunkter att interagera med ytterligare systemfunktioner.
 
-## Usage
+## Användande
 
-The service is exposed under namespace `schemas-upnp-org` with service type `UmsExtendedServices`.
+Tjänsten är exponerad under namnutrymmet `schemas-upnp-org` med tjänstetypen `UmsExtendedServices`.
 
-For Java control points using JUPnP, call `findService` on the UMS `RemoteDevice`:
+För Java-kontrollpunkter som använder JUPnP, ring `findService` på UMS `RemoteDevice`:
 
 ```java
 RemoteService umsServicesService = remoteDevice.findService(
     new ServiceType("schemas-upnp-org", "UmsExtendedServices"));
 ```
 
-The following actions are available through this service interface.
+Följande åtgärder är tillgängliga via detta tjänstegränssnitt.
 
-## MyMusic interactions
+## MyMusic-interaktioner
 
-Liked albums can be browsed using the object ID `MYMUSIC$` as a deep link or by navigating to `My Albums` in the root folder.
+Gillade album kan bläddras med hjälp av objekt-ID `MYMUSIC$` som en djuplänk eller genom att navigera till `Mina album` i rotmappen.
 
-Maintaining favorites is especially useful in large album collections, where manually browsing the complete library can become time-consuming. A curated list of liked albums helps users quickly return to relevant content without repeated broad searches or deep folder navigation.
+Att underhålla favoriter är särskilt användbart i stora albumsamlingar, där det kan bli tidskrävande att manuellt bläddra i hela biblioteket. En kurerad lista över gillade album hjälper användare att snabbt återgå till relevant innehåll utan upprepade breda sökningar eller djup mappnavigering.
 
-In practice, favorites provide the following benefits:
+I praktiken ger favoriter följande fördelar:
 
-- Faster access to frequently played albums, even in very large libraries.
-- Better day-to-day navigation by separating preferred content from the full catalog.
-- More consistent playback workflows for clients and automations that depend on stable album selections.
+- Snabbare åtkomst till ofta spelade album, även i mycket stora bibliotek.
+- Bättre navigering från dag till dag genom att separera önskat innehåll från hela katalogen.
+- Mer konsekventa uppspelningsarbetsflöden för klienter och automatiseringar som är beroende av stabila albumval.
 
-### Input Parameters
+### Inmatningsparametrar
 
-All actions in this section require an input parameter. The album must be identified by a MusicBrainz ID or a Discogs release ID. At least one ID is required; otherwise, no action is performed.
+Alla åtgärder i detta avsnitt kräver en indataparameter. Albumet måste identifieras med ett MusicBrainz ID eller ett Discogs release-ID. Minst ett ID krävs; annars utförs ingen åtgärd.
 
-Example for Madonna's release `Like a Virgin`:
+Exempel på Madonnas release "Like a Virgin":
 
-| Attribute     |           Type           |             Example value            |
+| Attribut      |            Typ           |             Exempelvärde             |
 | :------------ | :----------------------: | :----------------------------------: |
-| MusicBrainzId |          String          | b69580b9-7050-3994-b544-4407a22c097a |
+| MusicBrainzId |          Sträng          | b69580b9-7050-3994-b544-4407a22c097a |
 | DiscogsId     | UnsignedIntegerFourBytes |                1069538               |
 
 :::caution
-If both parameters (`MusicBrainzId` and `DiscogsId`) were provided when liking an album, both must also be provided when disliking that album.
+Om båda parametrarna (`MusicBrainzId` och `DiscogsId`) angavs när man gillade ett album, måste båda också anges när man ogillar det albumet.
 :::
 
-### LikeAlbum
+### Gilla album
 
-Marks a music album as liked.
+Markerar ett musikalbum som gillat.
 
-### DislikeAlbum
+### Gillar inte album
 
-Removes the liked status from a music album.
+Tar bort gillade status från ett musikalbum.
 
 ### IsAlbumLikedInput
 
-Checks whether an album is currently marked as liked. If both MusicBrainz and Discogs IDs are provided, the method returns `true` if at least one of the IDs is marked as liked.
+Kontrollerar om ett album för närvarande är markerat som gillat. Om både MusicBrainz och Discogs ID tillhandahålls returnerar metoden "true" om minst ett av ID:n är markerat som gillat.
 
-## Backup Actions
+## Säkerhetskopieringsåtgärder
 
-The service provides backup and restore actions.
+Tjänsten tillhandahåller åtgärder för säkerhetskopiering och återställning.
 
 :::info
-A backup must be created before a restore can be performed.
+En säkerhetskopia måste skapas innan en återställning kan utföras.
 :::
 
 ### BackupAudioLikes
 
-Creates a backup of the `liked` audio albums table identified by MusicBrainz or Discogs IDs.
+Skapar en säkerhetskopia av tabellen "gillade" ljudalbum som identifieras av MusicBrainz eller Discogs ID.
 
 ### RestoreAudioLikes
 
-Restores the liked albums table. Call `BackupAudioLikes` before running this action.
+Återställer tabellen med gillade album. Ring `BackupAudioLikes` innan du kör den här åtgärden.
 
 ### BackupRatings
 
-Writes audio rating data to a backup file containing the file hash and rating value.
+Skriver ljudklassificeringsdata till en säkerhetskopia som innehåller filens hash och klassificeringsvärde.
 
 ### RestoreRatings
 
-Restores rating information from a backup created with `BackupRatings`.
+Återställer betygsinformation från en säkerhetskopia skapad med `BackupRatings`.
 
-## Library Interactions
+## Biblioteksinteraktioner
 
 ### RescanMediaStore
 
-Rescans the entire music library.
+Skannar om hela musikbiblioteket.
 
-### RescanMediaStoreFolder
+### RescanMediaStore Folder
 
-Rescans a specific folder without recursion. The input parameter must be the folder's `ObjectID`.
+Skannar om en specifik mapp utan rekursion. Indataparametern måste vara mappens "ObjectID".
 

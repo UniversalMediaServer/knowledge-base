@@ -1,66 +1,66 @@
-# Ratings and Likes
+# Betyg och likes
 
-UMS can remember how you rate your music, from zero to five stars, and control points that offer
-rating buttons can set and change those values while you listen.
+UMS kan komma ihåg hur du betygsätter din musik, från noll till fem stjärnor, och kontrollpunkter som erbjuder
+betygsknappar kan ställa in och ändra dessa värden medan du lyssnar.
 
-Likes are not a separate mechanism. A **like is a rating of five stars**, a **dislike is zero**. If
-your control point shows a heart instead of stars, it is writing the same value into the same place,
-which is why the two never contradict each other.
+Gillar är inte en separat mekanism. En **gillar är ett betyg på fem stjärnor**, en **ogillar är noll**. Om
+din kontrollpunkt visar ett hjärta istället för stjärnor, den skriver samma värde på samma plats,
+varför de två aldrig motsäger varandra.
 
-## Where a rating is kept
+## Där ett betyg hålls
 
-The rating lives in the UMS database, attached to the item rather than to the file. That has two
-consequences worth knowing:
+Betyget finns i UMS-databasen, bifogat till objektet snarare än till filen. Det har två
+konsekvenser värda att veta:
 
-- It works for things that have nowhere to store a rating of their own — an internet radio station,
-  for instance, or an audio format whose tags have no rating field.
-- It is independent of the file, so re-tagging your collection with another tool does not overwrite
-  what you rated in UMS.
+- Det fungerar för saker som inte har någonstans att lagra sina egna betyg - en internetradiostation,
+  till exempel, eller ett ljudformat vars taggar inte har något betygsfält.
+- Den är oberoende av filen, så att tagga om din samling med ett annat verktyg skrivs inte över
+  vad du betygsatt i UMS.
 
-If you would rather have the rating in the files as well, so that other programs can see it, UMS can
-write it into the tag when you rate something:
+Om du hellre vill ha betyget i filerna också, så att andra program kan se det, så kan UMS
+skriv det i taggen när du betygsätter något:
 
 ```
-# Also write the rating into the file's tag. Off by default.
+# Skriv även betyget i filens tagg. Av som standard.
 audio_update_rating_tag = TRUE
 ```
 
-This only applies to files that can hold a rating, and only from the moment you turn it on — it does
-not go back and write out ratings you set earlier.
+Detta gäller bara för filer som kan ha ett betyg, och bara från det ögonblick du slår på det - det gör det
+inte gå tillbaka och skriv ut betyg du ställt in tidigare.
 
-A rating that has to survive a rebuilt database, or travel with a playlist you copy elsewhere,
-belongs in the playlist file instead. See [Playlist directives](./playlist-directives).
+Ett betyg som måste överleva en ombyggd databas, eller resa med en spellista som du kopierar någon annanstans,
+hör hemma i spellistfilen istället. Se [Playlist-direktiv](./playlist-directives).
 
-## The My Albums folder
+## Mappen Mina album
 
-Albums you have liked are collected in a folder called **My Albums**. It is filled automatically:
-like an album and it appears, remove the like and it is gone again.
+Album du har gillat samlas i en mapp som heter **Mina album**. Den fylls automatiskt:
+gilla ett album och det dyker upp, ta bort liken och det är borta igen.
 
-By default the folder sits inside the Media Library with the other audio folders. If you reach for
-it often, you can have it shown at the top level instead:
+Som standard finns mappen inne i mediebiblioteket med de andra ljudmapparna. Om du sträcker dig efter
+det ofta kan du visa det på översta nivån istället:
 
 ```
-# Show My Albums in the root folder. Off by default.
+# Visa mina album i rotmappen. Av som standard.
 audio_likes_visible_root = TRUE
 ```
 
-## Searching by rating
+## Söker efter betyg
 
-UMS announces the rating as one of the properties it can be searched on, so a control point can ask
-for it the same way it asks for a title or an artist. A request for everything rated five stars
-finds what the My Albums folder shows; any other value works as well.
+UMS tillkännager betyget som en av fastigheterna det går att söka på, så en kontrollpunkt kan fråga
+för det på samma sätt som det ber om en titel eller en artist. En begäran om allt med fem stjärnor
+hittar vad mappen Mina album visar; alla andra värden fungerar också.
 
-The search matches an **exact** value. There is no way to ask for "four stars or better" in one
-request — a control point that offers such a filter has to ask for each value separately and put the
-answers together itself.
+Sökningen matchar ett **exakt** värde. Det finns inget sätt att be om "fyra stjärnor eller bättre" i en
+begäran — en kontrollpunkt som erbjuder ett sådant filter måste fråga efter varje värde separat och sätta
+svarar tillsammans själv.
 
-The ratings are read from the database, so the search also finds items that carry no rating in their
-file, such as radio stations.
+Betygen läses från databasen, så sökningen hittar också objekt som inte har något betyg i sin
+fil, såsom radiostationer.
 
-## Backing them up
+## Säkerhetskopierar dem
 
-Because ratings and likes live in the database, they are worth keeping a copy of before anything
-drastic happens to it. UMS can hand them out and take them back in, which also makes it possible to
-move them to another installation. The
-[UMS UPnP service](./ums-extended-service) lists the actions a control point uses for
-that.
+Eftersom betyg och likes finns i databasen är de värda att ha en kopia av innan något annat
+drastiskt händer med det. UMS kan dela ut och ta in dem igen, vilket också gör det möjligt att
+flytta dem till en annan installation. Den
+[UMS UPnP-tjänst](./ums-extended-service) listar de åtgärder som en kontrollpunkt använder för
+det.

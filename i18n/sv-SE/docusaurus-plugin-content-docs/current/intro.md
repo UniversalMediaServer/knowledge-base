@@ -5,10 +5,10 @@ slug: /
 
 # Introduktion
 
-This website contains the official support documentation for using Universal Media Server.
+Den här webbplatsen innehåller den officiella supportdokumentationen för användning av Universal Media Server.
 
-If you are not a current user, and you are looking to download it or decide whether to use it, you will probably find [our main website](https://www.universalmediaserver.com) more useful.
+Om du inte är en aktuell användare, och du vill ladda ner den eller bestämma dig för om du vill använda den, kommer du förmodligen att finna [our huvudwebbplats](https://www.universalmediaserver.com) mer användbar.
 
-It is split into 3 main sections: Configuration, Guides, and Installation.
+Den är uppdelad i tre huvudsektioner: Konfiguration, Guider och Installation.
 
-If you came here looking for specific information and didn't find it, please let us know on GitHub so we can add it.
+Om du kom hit och letade efter specifik information och inte hittade den, vänligen meddela oss på GitHub så att vi kan lägga till den.

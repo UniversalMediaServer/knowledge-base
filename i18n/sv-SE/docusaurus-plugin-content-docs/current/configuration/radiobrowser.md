@@ -1,59 +1,59 @@
 # RadioBrowser
 
-Adding an internet radio station to a playlist normally means hunting down its stream address
+Att lägga till en internetradiostation i en spellista innebär normalt att man letar efter dess streamadress
 somewhere on the web and pasting it into a file. UMS can take that step off your hands: it is
-connected to **RadioBrowser**, a community-maintained directory of internet radio stations, and can
+ansluten till **RadioBrowser**, en community-underhållen katalog över internetradiostationer, och kan
 search it and add a station for you.
 
-There is nothing to configure. The directory is used on demand, and only when you ask for it.
+Det finns inget att konfigurera. Katalogen används på begäran, och endast när du ber om det.
 
-## Finding a station
+## Att hitta en station
 
-If your control point offers a station search, it is asking UMS, and UMS is asking RadioBrowser.
-Stations can be narrowed down by
+Om din kontrollpunkt erbjuder en stationssökning frågar den UMS och UMS frågar RadioBrowser.
+Stationer kan minskas med
 
-- name
-- country
-- language
-- tag, such as a genre or a theme
+- namn
+- land
+- språk
+- tagg, till exempel en genre eller ett tema
 
-Which of these your control point lets you use, and how it presents them, is up to the control
-point. UMS also supplies the possible values for the country, language and tag filters, so such a
-search box can offer them as a list instead of making you type them.
+Vilken av dessa din kontrollpunkt låter dig använda, och hur den presenterar dem, är upp till kontrollen
+punkt. UMS tillhandahåller även möjliga värden för landet, språk och taggfilter, så en sådan
+sökrutan kan erbjuda dem som en lista istället för att få dig att skriva dem.
 
-Long result lists are fetched in portions, so a broad search does not have to be transferred in one
-go.
+Långa resultatlistor hämtas i portioner, så en bred sökning behöver inte överföras i ett
+gå.
 
-## Adding a station
+## Lägga till en station
 
-When you pick a station, UMS writes a complete entry into the playlist you chose — not just the
-address:
+När du väljer en station, skriver UMS en komplett post i spellistan du valde – inte bara
+adress:
 
-- the **stream address**
-- the **station name**, or a title of your own if your control point lets you enter one
-- the **station logo**, so the entry has a picture instead of a default icon
-- the **station identifier** from the directory
+- **strömningsadressen**
+- **stationsnamnet**, eller en egen titel om din kontrollpunkt låter dig ange en
+- **stationslogotypen**, så att posten har en bild istället för en standardikon
+- **stationsidentifieraren** från katalogen
 
-The last one is the interesting part. It stays in the playlist file as a
-[`#RADIOBROWSERUUID:` directive](./playlist-directives), which means the entry remains connected to
-the directory entry it came from. UMS uses that connection to fill in details the stream itself does
-not reveal, such as the genre and the bitrate.
+Den sista är den intressanta delen. Den stannar i spellistfilen som en
+[`#RADIOBROWSERUUID:` direktiv](./playlist-directives), vilket innebär att posten förblir kopplad till
+katalogposten den kom ifrån. UMS använder den anslutningen för att fylla i detaljer som streamen själv gör
+inte avslöja, såsom genren och bithastigheten.
 
-The result is a playlist file that still reads like a plain playlist and works in any other player:
+Resultatet är en spellistfil som fortfarande läser som en vanlig spellista och fungerar i vilken annan spelare som helst:
 
 ```text
 #EXTM3U
-#EXTINF:-1,Jazz Radio
+#EXTINF:-1,Jazzradio
 #EXTIMG:https://example.com/logos/jazzradio.png
 #RADIOBROWSERUUID:962cf2e0-0601-11e8-ae97-52543be04c81
 http://stream.example.com/jazz.mp3
 ```
 
-You can write such an entry by hand as well, if you know the station's identifier. Leaving the
-directive out costs you only the extra details; the station itself plays either way.
+Du kan skriva en sådan post för hand också, om du känner till stationens identifierare. Lämnar
+Directing out kostar dig bara de extra detaljerna; själva stationen spelar åt båda hållen.
 
-## Afterwards
+## Efteråt
 
-The station behaves like any other entry in the playlist from then on. You can rate it, replace its
-picture, and correct how its live titles are read; see
-[Internet radio and live titles](./internet-radio).
+Stationen beter sig som alla andra poster i spellistan från och med då. Du kan betygsätta den, byta ut den
+bild och korrigera hur dess livetitlar läses; se
+[Internetradio och livetitlar](./internet-radio).

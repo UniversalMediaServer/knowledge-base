@@ -1,8 +1,8 @@
 {
-  "label": "",
+  "label": "Utveckling",
   "position": "",
   "link": {
-    "type": "",
-    "description": ""
+    "type": "genererat index",
+    "description": "Hur man bygger och utvecklar UMS"
   }
 }
