@@ -4,88 +4,88 @@ sidebar_position: 2
 
 # Cosa c'è di nuovo in v16
 
-## Overview
+## Panoramica
 
-The main goals for v16 were to make it easier for people to continue watching TV series, and to improve support for Internet radio.
+Gli obiettivi principali per il v16 consistevano nel rendere più facile per le persone continuare a guardare le serie televisive e migliorare il supporto per la radio Internet.
 
-A quick overview of the changes in this version is:
-- Added a **Continue Watching** folder to the Media Library.
-- Added support for **[DI.fm (AudioAddict)](https://www.di.fm/) Events and Playlists**
-- Added **[RadioBrowser](https://www.radio-browser.info/)** support for finding and adding radio stations to server side playlists.
-- Added support for **3-box configuration**
-- Added support for **liking/rating** and **updating album art** for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
-- Added support for **updating renderers** about specific files and containers that have changed
-- Increased startup performance by **~95%**, as well as server responsiveness while scanning files
-- Improved **server responsiveness** while scanning files
-- Modernized the codebase by updating **8 major dependency versions**
+Una rapida panoramica dei cambiamenti in questa versione è:
+- Aggiunta una cartella **Continua a guardare** alla Media Library.
+- Aggiunto il supporto per **[DI.fm (AudioAddict)](https://www.di.fm/) Eventi e Playlist**
+- Aggiunto il supporto **[RadioBrowser](https://www.radio-browser.info/)** per trovare e aggiungere stazioni radio alle playlist laterali del server.
+- Aggiunto il supporto per la **3-box configuration**
+- Aggiunto il supporto per **liking/rating** e **aggiornare la copertina dell'album** per tutti i tipi di media (come video, playlist, cartelle, ecc.) tramite renderer e media player (prima, era disponibile solo per l'audio)
+- Aggiunto il supporto per **aggiornare i renderer** su file e contenitori specifici che sono cambiati
+- Miglioramento delle prestazioni di avvio del **~95%**, così come la reattività del server durante la scansione dei file
+- Migliorata la **reattività del server** durante la scansione dei file
+- Modernizzato il codebase aggiornando **8 principali dependency versions**
 
-## New features
+## Nuove funzioni
 
-### Continue Watching folder
+### Continua a guardare la cartella
 
-It shows all videos that are in progress, as well as the next episodes for in-progress TV series, ordered by most recently played.
+Mostra tutti i video in corso, così come i prossimi episodi per le serie TV in corso, ordinati da più recenti riprodotti.
 
-The contents of the folder - and the contents of the TV series folders within it - are dynamic.
+I contenuti della cartella - e i contenuti delle cartelle della serie TV al suo interno - sono dinamici.
 
-So if you are up-to-date on your TV series, its folder will disappear, and then when a new episode is added it will reappear.
+Quindi, se siete aggiornati sulla vostra serie TV, la sua cartella scomparirà, e poi quando un nuovo episodio viene aggiunto riapparirà.
 
-The first episode in each TV series folder is the one you are up to; if you're half way through episode S01E02 you will see that, and when it is fully played you'll see S01E03 if it exists.
+Il primo episodio in ogni cartella di serie TV è quello a cui sei; se sei a metà dell'episodio S01E02 lo vedrai e quando sarà completamente riprodotto, vedrai S01E03 se esiste.
 
-![a video showing the Continue Watching folder](@site/docs/img/whats-new-in-v16-continue-watching.gif)
+![un video che mostra la cartella Continue Watch](@site/docs/img/whats-new-in-v16-continue-watching.gif)
 
 ### DI.fm (AudioAddict)
 
-Added support for [DI.fm (AudioAddict)](https://www.di.fm/) Events and Playlists
+Aggiunto il supporto per [DI.fm (AudioAddict)](https://www.di.fm/) Eventi e Playlist
 
-See our documentation for [Audio Addict](./configuration/audio-addict), [Internet Radio](./configuration/internet-radio), and the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Vedi la nostra documentazione per [Audio Addict](./configuration/audio-addict), [Internet Radio](./configuration/internet-radio), e il video che utilizza [NextCP/2](https://sf666.github.io/nextcp2/) qui sotto per ulteriori informazioni:
 
-[![a video thumbnail for DI.fm](@site/docs/img/whats-new-in-v16-difm.png)](https://github.com/user-attachments/assets/61d680d0-911b-4cd6-a564-cffc51b05e83)
+[![una miniatura video per DI.fm](@site/docs/img/whats-new-in-v16-difm.png)](https://github.com/user-attachments/assets/61d680d0-911b-4cd6-a564-cffc51b05e83)
 
 ### RadioBrowser
 
-Added [RadioBrowser](https://www.radio-browser.info/) support for finding and adding radio stations to server side playlists. Search supports:
-- Station name
-- Country
-- Language
-- Genre
+Aggiunto il supporto [RadioBrowser](https://www.radio-browser.info/) per trovare e aggiungere stazioni radio alle playlist lato server. Supporto per ricerca:
+- Nome stazione
+- Nazione
+- Lingua
+- Genere
 
-See our [RadioBrowser](./configuration/radiobrowser) documentation and the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Vedi la nostra documentazione [RadioBrowser](./configuration/radiobrowser) e il video usando [NextCP/2](https://sf666.github.io/nextcp2/) qui sotto per saperne di più:
 
 [![a video thumbnail for RadioBrowser support](@site/docs/img/whats-new-in-v16-radiobrowser.png)](https://github.com/user-attachments/assets/38193429-f478-4284-aa67-de2fd5a3da6e)
 
-### 3-box Configuration
+### Configurazione 3-box
 
-Added support for running in 3-box mode, which is when there are 3 devices (boxes) involved in playback:
-1. The server (UMS)
-2. A control point (often a phone or browser interface)
-3. A renderer / media player
+Aggiunto il supporto per l'esecuzione in modalità 3-box, che è quando ci sono 3 dispositivi (boxes) coinvolti nella riproduzione:
+1. Il server (UMS)
+2. Un punto di controllo (spesso un telefono o un'interfaccia del browser)
+3. Un visualizzatore / lettore multimediale
 
-See [Two-Box and Three-Box Setups](./configuration/control-point-setups) for more.
+Vedi [Configurazione a due e tre boxes](./configuration/control-point-setups) per ulteriori informazioni.
 
-### Liking/rating via renderers
+### Liking/rating tramite renderer
 
-Added support for liking/rating for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
-
-See the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
-
-[![a video thumbnail for liking and rating support](@site/docs/img/whats-new-in-v16-like.png)](https://github.com/user-attachments/assets/f6c6085c-dbf0-491b-afd3-ef7bc490caaa)
-
-### Updating album art via renderers
-
-Added support for updating album art for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
+Aggiunto il supporto per liking/rating per tutti i tipi di media (come video, playlist, cartelle, ecc.) tramite renderer e media player (prima, era disponibile solo per l'audio)
 
 Vedi il video usando [NextCP/2](https://sf666.github.io/nextcp2/) qui sotto per saperne di più:
 
-[![a video thumbnail for updating album art](@site/docs/img/whats-new-in-v16-album-art.png)](https://github.com/user-attachments/assets/5f5739b2-77da-43d3-b7e8-a53cd938cdb8)
+[![a video thumbnail for liking and rating support](@site/docs/img/whats-new-in-v16-like.png)](https://github.com/user-attachments/assets/f6c6085c-dbf0-491b-afd3-ef7bc490caaa)
+
+### Aggiornamento della copertina dell'album tramite i renderer
+
+Aggiunto il supporto per l'aggiornamento dell'album per tutti i tipi di media (come video, playlist, cartelle, ecc.) tramite renderer e media player (prima, era disponibile solo per l'audio)
+
+Vedi il video usando [NextCP/2](https://sf666.github.io/nextcp2/) qui sotto per saperne di più:
+
+[![a video thumbnail for update album art](@site/docs/img/whats-new-in-v16-album-art.png)](https://github.com/user-attachments/assets/5f5739b2-77da-43d3-b7e8-a53cd938cdb8)
 
 ## Breaking Changes
 
-We no longer support x86 or i586 (32-bit) architectures. This means we are not doing the following 4 releases: Linux ARMel, Linux ARMhf, Linux x86, and Windows x86.
+Non supportiamo più architetture x86 o i586 (32-bit). Questo significa che non stiamo facendo le seguenti 4 versioni: Linux ARMel, Linux ARMhf, Linux x86 e Windows x86.
 
-Backups made prior to v16 will not work after v16, so if you are in the habit of maintaining backups, make sure you store your v15 one separately to the v16 one until you are confident the automatic migration worked.
+I backup effettuati prima della v16 non funzioneranno dopo la v16, quindi se hai l'abitudine di mantenere i backup, assicurarsi di memorizzare il v15 uno separatamente per il v16 fino a quando non si è sicuri della migrazione automatica lavorata.
 
-## Migration
+## Trasferimento
 
-There are no specific migration steps to be aware of.
+Non ci sono passi migratori specifici di cui essere consapevoli.
 
-As with any major update, if you want to have the ability to go back to your current version before updating, you can make a backup of your profile directory, which contains your configuration and local database. You can find the location of that directory near the top of your program logs. Cerca `Directory profilo: [alcune pagine]/UMS`.
+Come con qualsiasi aggiornamento importante, se si desidera avere la possibilità di tornare alla versione corrente prima di aggiornare, è possibile fare un backup della directory del profilo, che contiene la configurazione e il database locale. È possibile trovare la posizione di quella directory vicino alla parte superiore dei log del programma. Cerca `Directory profilo: [alcune pagine]/UMS`.
