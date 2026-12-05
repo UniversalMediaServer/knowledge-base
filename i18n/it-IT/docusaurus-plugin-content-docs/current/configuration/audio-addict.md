@@ -27,64 +27,54 @@ audio_addict_pass = PASSWORD
 
 La cartella di **Radio Audio Addict Network** è posiziona all'interno della tua libreria dei contenuti. Da lì puoi navigare e accedere direttamente a tutte le stazioni disponibili.
 
-## Shows and episodes
+## Programmi ed episodi
 
-Besides the live stations, DI.fm network offers an **Events** folder. It lists the upcoming shows, and
-for a show that has already been broadcast it also offers the recording, so you can listen to it
-afterwards.
+Oltre alle stazioni live, la rete DI.fm offre una cartella **Eventi**. Elenca i programmi in onda prossimamente e, per quelli già trasmessi, mette a disposizione anche la registrazione, che può essere ascoltata in un secondo momento.
 
-Shows with a back catalogue get a folder of their own holding the older episodes. Some shows have
-hundreds of them, so the folder is split into smaller groups, each labelled with the episode numbers
-and dates it contains.
+I programmi che dispongono di un archivio delle puntate precedenti hanno una cartella dedicata che le raccoglie. Alcuni programmi ne hanno centinaia, ragion per cui le cartelle sono divise in gruppi più piccoli, ognuno etichettato con il numero di episodi contenuti e le date.
 
 ```
-# How many episodes one group holds before it is split. Default 20, minimum 1.
+# Quanti episodi sono in ogni gruppo prima di essere diviso. Il default è 20, il minimo è 1.
 audio_addict_episodes_per_container = 20
 ```
 
-Building this list means asking the service for the events and for each show's episodes, which takes
-a moment. UMS remembers the answer so that browsing and starting playback do not each pay for it
-again:
+Costruire questa lista significa chiedere al servizio tutti gli eventi e tutti gli episodi di ogni programma, il che richiede un minimo di tempo. UMS memorizza la risposta, in maniera da non doverla richiedere durante la navigazione e riproduzione:
 
 ```
-# How long the show and episode lists are reused, in minutes.
-# Default 60. Set to 0 to ask the service every time.
+# Quanto a lungo la lista di programmi ed episodi sono riutilizzate, in minuti.
+# Default è 60. Impostalo a 0 per far partire sempre nuove richieste.
 audio_addict_tree_cache_ttl_minutes = 60
 ```
 
-A longer time makes browsing snappier, a shorter one picks up newly published episodes sooner. The
-addresses UMS receives stay valid far longer than the default hour, so there is no need to keep this
-value small.
+Un tempo più lungo rende la navigazione più rapida, uno più corto riesce ad intercettare prima i nuovi episodi pubblicati. Gli indirizzi che UMS riceve è valida più a lungo della selezione di default, quindi non c'è bisogno di mantenere questo valore molto piccolo.
 
-## Live titles
+## Titoli in diretta
 
-Audio Addict stations do not announce the current track inside the audio stream. UMS asks the
-service instead and delivers the result to your player, so you still see what is playing. This is
-described in [Internet radio and live titles](./internet-radio).
+Le stazioni non espongono il titolo della traccia dentro lo stream audio. UMS chiede invece al servizio e consegna il risultato al tuo player per far si che tu lo possa vedere. Questo comportamento è descritto in [Internet radio and live titles](./internet-radio).
 
 ```
-# Send live titles for Audio Addict stations. On by default.
+# Invia i titoli live per le stazioni Audio Addict. Acceso di default.
 audio_addict_icy_metadata = TRUE
 ```
 
-## Curated playlists
+## Playlist selezionate
 
-Curated playlists play one track after another from your account. When the playlist reaches its end,
-UMS can start over instead of stopping:
+Le playlist selezionate riproducono le tracce una dopo l'altra dal tuo account. Quando la playlist arriva alla fine,
+UMS può farla ricominciare da capo invece di fermarla:
 
 ```
-# Start a curated playlist again when it ends. Off by default.
+# Ricomincia da capo una playlist selezionata quando la riproduzione arriva alla fine. Di default impostato su OFF.
 audio_addict_playlist_loop = FALSE
 ```
 
-## All settings at a glance
+## Tutte le impostazioni
 
-| Setting                               | Default | Purpose                                    |
-| ------------------------------------- | ------- | ------------------------------------------ |
-| `audio_addict_user`                   | —       | Your account name                          |
-| `audio_addict_pass`                   | —       | Your password                              |
-| `audio_addict_europe`                 | `TRUE`  | Prefer the European streaming server       |
-| `audio_addict_icy_metadata`           | `TRUE`  | Send live titles to the player             |
-| `audio_addict_episodes_per_container` | `20`    | Episodes per group before splitting        |
-| `audio_addict_tree_cache_ttl_minutes` | `60`    | How long show and episode lists are reused |
-| `audio_addict_playlist_loop`          | `FALSE` | Repeat a curated playlist when it ends     |
+| Parametri                             | Default | Cos'è                                                     |
+| ------------------------------------- | ------- | --------------------------------------------------------- |
+| `audio_addict_user`                   |         | Il tuo account                                            |
+| `audio_addict_pass`                   | —       | La tua password                                           |
+| `audio_addict_europe`                 | `TRUE`  | Preferisci il server streaming europeo                    |
+| `audio_addict_icy_metadata`           | `TRUE`  | Invia i titoli al player                                  |
+| `audio_addict_episodes_per_container` | `20`    | Episodi nel gruppo prima della divisione                  |
+| `audio_addict_tree_cache_ttl_minutes` | `60`    | Permanenza della lista episodi e programmi                |
+| `audio_addict_playlist_loop`          | `FALSE` | Riproduci da capo una playlist selezionata quando finisce |
