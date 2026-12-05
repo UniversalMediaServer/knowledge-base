@@ -1,26 +1,26 @@
 # Docker
 
-Some of these steps may not apply to your installation.  Understand what they do, and ignore, or customize as necessary.
+Alcuni di questi passaggi potrebbero non applicarsi alla vostra installazione.  Capisci cosa fanno e ignorali o personalizzali come necessario.
 
-## Preparation
+## Preparazione
 
-For operating system support and service packages.
+Per il supporto del sistema operativo e pacchetti di servizi.
 
 ### Debian Linux
 
-Install Docker (Engine): https://docs.docker.com/engine/install/debian/
+Installa Docker (Engine): https://docs.docker.com/engine/install/debian/
 
 ### Fedora Linux
 
-Install Docker (Engine): https://docs.docker.com/engine/install/fedora/
+Installa Docker (Engine): https://docs.docker.com/engine/install/fedora/
 
-#### Extra instructions
+#### Istruzioni Extra
 
 ```
 sudo usermod -a -G docker <username>;
 ```
 
-Re-login or restart the machine.
+Rilogga o riavvia la macchina.
 
 ```
 sudo su -;
@@ -30,65 +30,65 @@ chgrp docker /srv/UMS;
 chmod -R g+w /srv/UMS;
 ```
 
-Mount storage to host and link into that directory, probably read-only. `mount <Videos-Share> '/srv/UMS/Videos'`
+Monta l'archivio su host e collega quella directory, probabilmente in sola lettura. `mount <Videos-Share> '/srv/UMS/Videos'`
 
-Test example: Simple symlinking to another path on the host system may not work, since there will be no access to it outside of the mounted volume path for the docker container.  Try copying files inside this location instead.
+Esempio di prova: Il collegamento symlink ad un altro percorso del sistema host potrebbe non funzionare, poiché non ci sarà alcun accesso ad esso al di fuori del percorso del volume montato per il contenitore docker.  Prova a copiare i file all'interno di questa posizione.
 
 ## Container Setup
 
-Mount the following volumes:
-- Media folder `/root/media`
-- Profile folder containing UMS.conf `/root/.config/UMS`
+Monta i seguenti volumi:
+- Cartella multimediale `/root/media`
+- Cartella del profilo contenente UMS.conf `/root/.config/UMS`
 
-Expose/forward these ports from the host: 1044, 5001, 9001.
+Esposizione / avanti questi porti dal host: 1044, 5001, 9001.
 
-The following scripts accomplish that (using the fish shell):
+I seguenti script compiono questo (usando il fish shell):
 ```
 sudo su -;
-set rootDir "$HOME/.config/UMS";
+imposta rootDir "$HOME/. onfig/UMS";
 mkdir -p "$rootDir/data";
-​
+<unk>
 docker pull universalmediaserver/ums;
-​
+<unk>
 docker create --name UMS \
   -p 1044:1044 -p 5001:5001 -p 9001:9001 \
   -v /srv/UMS:/root/media \
-  -v "$HOME/.config/UMS":/root/.config/UMS \
+  -v "$HOME/. onfig/UMS":/root/.config/UMS \
   universalmediaserver/ums \
 ;
-​
+<unk>
 docker start UMS;
 ```
 
-## Investigating Problems/Issues
+## Troubleshooting
 
-### General
+### Generale
 
 ```
 docker ps -a;
-#docker attach [--no-stdin] UMS; # Still unintentionally stops container when done inspecting..
+#docker allega [--no-stdin] UMS; # Ferma ancora involontariamente il contenitore quando è finita l'ispezione..
 docker container logs [-f] UMS;
 docker exec -it UMS /bin/sh;
 docker diff UMS;
 ```
 
-For detailed logs in the terminal: `echo -e '\nlog_level=ALL' >> UMS.conf`
+Per i log dettagliati nel terminale: `echo -e '\nlog_level=ALL' >> UMS.conf`
 
 ```
 docker cp <containerName>:/var/log/UMS/root/debug.log ./;
 ```
 
-### Mount trouble
+### Problemi di mounting
 
-Using Fedora CoreOS, I had access/permission denied problems trying to use bind mounts.
+Utilizzando Fedora CoreOS, ho avuto problemi di accesso/permesso negati nel tentativo di usare i bind mounts.
 
-It may be recommended to use the Docker-managed, named-volumes capability instead, but to avoid that complexity, I found that the additional `:Z` as a suffix to the bind mount's descriptor option value allowed container write access to host files. `:z` can also be used instead, but security advice may suggest keeping resources more isolated between application/service environments, rather than shared.
+Si può raccomandare di utilizzare invece la capacità Docker-managed con il nome di volumi; ma per evitare quella complessità ho trovato che l'ulteriore `:Z` come un suffisso per il valore dell'opzione del descrittore del bind consente al contenitore di scrivere l'accesso ai file host. `:z` può anche essere utilizzato al contrario, ma i consigli sulla sicurezza possono suggerire di mantenere le risorse più isolate tra ambienti applicativi e servizi, piuttosto che condivise.
 
-Matching error messages can be seen using journalctl, so it is an SELinux problem. The solution for that would be to run `chcon -Rt svirt_sandbox_file_t` host_dir, but that also seems discouraged.
+I messaggi di errore corrispondenti possono essere visti usando journalctl, quindi è un problema SELinux. La soluzione per questo sarebbe quella di eseguire `chcon -Rt svirt_sandbox_file_t` host_dir, ma anche questo sembra scoraggiato.
 
-Strangely this is not an issue on Fedora Workstation, but I guess installing it manually added a package to deal with this. Seems to be container-selinux.
+Stranamente questo non è un problema su Fedora Workstation, ma immagino installandolo manualmente ha aggiunto un pacchetto per affrontare questo problema. Sembra essere container-selinux.
 
-## References
+## Referenze
 
 - https://docs.docker.com/storage/bind-mounts/#configure-the-selinux-label
 - https://drive.google.com/file/d/1ORNc113a8is1K1ZZtp1r3iz44uzJDeRp/view
