@@ -1,17 +1,17 @@
-# How to add artwork
+# So fügen Sie Bildmaterial hinzu
 
-You can add your own artwork for folders and playlists so your frontend shows custom thumbnails instead of generic default images.
+Sie können eigene Grafiken für Ordner und Wiedergabelisten hinzufügen, damit Ihr Frontend individuelle Miniaturansichten anstelle von generischen Standardbildern anzeigt.
 
-This guide explains:
+In dieser Anleitung wird erklärt:
 
-- which image formats are supported
-- how to name artwork files
-- where to place those files
-- what happens when a playlist image is missing
+- Welche Bildformate werden unterstützt?
+- Wie man Bilddateien benennt
+- Wo sollen diese Dateien abgelegt werden?
+- Was passiert, wenn das Bild einer Wiedergabeliste fehlt?
 
-## Supported image formats
+## Unterstützte Bildformate
 
-UMS supports these image formats for folder and playlist artwork:
+UMS unterstützt folgende Bildformate für Ordner- und Wiedergabelisten-Cover:
 
 - `webp`
 - `png`
@@ -20,56 +20,54 @@ UMS supports these image formats for folder and playlist artwork:
 - `bmp`
 - `gif`
 
-## Folder
+## Ordner
 
-To set artwork for a folder, place an image file named `folder.ext` inside that folder.
+Um ein Titelbild für einen Ordner festzulegen, legen Sie eine Bilddatei mit dem Namen `folder.ext` in diesem Ordner ab.
 
-Replace `.ext` with one of the supported extensions.
+Ersetzen Sie `.ext` durch eine der unterstützten Dateiendungen.
 
-Examples:
+Beispiele:
 
 - `folder.webp`
 - `folder.jpg`
 - `folder.png`
 
-### Use existing filenames such as `cover.jpg`
+### Verwende vorhandene Dateinamen wie beispielsweise `cover.jpg`
 
-You can define alternative names for folder artwork. To look for
-`cover.jpg` or `front.png`, add this line to `UMS.conf` in your UMS profile folder, then restart UMS.
+Sie können alternative Namen für Ordnercover festlegen. Um nach `cover.jpg` oder `front.png` zu suchen, fügen Sie diese Zeile in die Datei `UMS.conf` in Ihrem UMS-Profilordner ein und starten Sie anschließend UMS neu.
 
 ```ini
 folder_thumbnail_names = cover, front
 ```
 
-Enter the names without file extensions and separate them with commas. Matching ignores
-capitalization, so `cover` also matches `Cover.JPG`.
+Geben Sie die Namen ohne Dateiendungen ein und trennen Sie sie durch Kommas. Bei der Suche wird die Groß-/Kleinschreibung nicht berücksichtigt, daher passt `cover` auch zu `Cover.JPG`.
 
-With this setting, UMS looks for `folder.*` first, then `cover.*`, then `front.*`, and finally
-supported images with `albumart` in the filename. Leave the setting empty to use the standard
-folder artwork lookup.
+Bei dieser Einstellung sucht UMS zuerst nach `folder.*`, dann nach `cover.*`, anschließend nach `front.*` und schließlich nach
+unterstützten Bildern, deren Dateiname `albumart` enthält. Lassen Sie das Feld leer, um die standardmäßige Suche nach
+Ordner-Grafiken zu verwenden.
 
-The selected image can also serve as fallback artwork for tracks in the folder and for local
-playlists in the same directory.
+Das ausgewählte Bild kann auch als Ersatzbild für Titel im Ordner und für lokale
+Wiedergabelisten im selben Verzeichnis dienen.
 
 ## Playlists
 
-To set artwork for a playlist, use the same base filename as the playlist file.
+Um ein Titelbild für eine Wiedergabeliste festzulegen, verwenden Sie denselben Basisdateinamen wie für die Wiedergabelistendatei.
 
-Example:
+Beispiel:
 
 - Playlist file: `Jazz.m3u8`
 - Artwork file: `Jazz.jpg` (or `Jazz.webp`, `Jazz.png`, and so on)
 
-For a local playlist, UMS checks these sources in order.
+Bei einer lokalen Wiedergabeliste überprüft UMS diese Quellen der Reihe nach.
 
-1. An image with exactly the same base filename as the playlist, such as `Jazz.jpg` for `Jazz.m3u8`.
-2. Artwork assigned to that playlist through a compatible control point.
-3. The directory's artwork, which can come from `folder.*`, a name in
-   `folder_thumbnail_names`, or an `albumart` image.
+1. Ein Bild mit genau dem gleichen Basisdateinamen wie die Wiedergabeliste, wie `Jazz.jpg` für `Jazz.m3u8`.
+2.
+3. Das Artwork des Verzeichnisses, das von `Ordner.*` kommen kann, ein Name in
+   `folder_thumbnail_names`, oder ein `albumart` Bild.
 
-## Example folder structure
+## Beispiel-Ordnerstruktur
 
-Use this as a reference:
+Als Referenz verwenden:
 
 ```text
 Music/
@@ -86,21 +84,21 @@ Music/
     `-- track01.mp3
 ```
 
-In this example:
+In diesem Beispiel:
 
-- `Music/folder.jpg` is the artwork for the top-level `Music` folder.
+- `Music/folder.jpg` ist das Artwork für den `Music` Ordner oberster Ebene.
 - `Music/Jazz/folder.png` is the artwork for the `Jazz` folder.
 - `Music/Jazz/Jazz.jpg` is used for the `Jazz.m3u8` playlist.
 - `Music/Jazz/Smooth.m3u8` has no matching `Smooth.*` image, so the `Jazz` folder artwork is used.
 
-## Web streams inside a playlist
+## Webstreams in einer Wiedergabeliste
 
-The naming rules above work because there is a file to put the image next to. An internet radio
+Die obigen Namensregeln funktionieren, weil es eine Datei gibt, die das Bild nebeneinander stellt. An internet radio
 station or any other web address listed in a playlist has no such file, so it needs a different way
 to carry its artwork: a `#EXTIMG:` line that points at the picture.
 
-Put the line directly **above** the entry it belongs to, the same way `#EXTINF:` works. It applies to
-the next entry only, so each stream gets its own line:
+Füge die Zeile direkt **über** den Eintrag ein, zu dem sie gehört – genau so, wie es bei `#EXTINF:` funktioniert. Es gilt nur für
+den nächsten Eintrag, so dass jeder Stream seine eigene Linie erhält:
 
 ```text
 #EXTM3U
@@ -113,23 +111,21 @@ http://stream.example.com/jazz.mp3
 http://stream.example.com/rock.mp3
 ```
 
-UMS downloads the image once, stores it, and uses it for that stream from then on. It does not fetch
-it again on every start.
+UMS lädt das Bild einmal herunter, speichert es und verwendet es für diesen Stream von nun an. Es wird nicht bei jedem Start erneut abgerufen.
 
 What the line accepts:
 
 - An **absolute** address. `https://example.com/cover.png` works, `cover.png` and `../art/cover.png`
   do not — a relative path is ignored and the stream keeps the default image.
-- A `data:` URI, if you would rather keep the picture inside the playlist file than host it somewhere.
-- Only `.m3u` and `.m3u8` playlists. Other playlist formats have no place to put the line.
+- Eine `data:`-URI, falls Sie das Bild lieber in der Wiedergabelistendatei behalten möchten, anstatt es irgendwo zu hosten.
+- Nur Wiedergabelisten im Format `.m3u` und `.m3u8`. Bei anderen Playlist-Formaten gibt es keinen Platz, um diese Zeile einzufügen.
 
-Capitalization of the directive itself does not matter, `#EXTIMG:` and `#extimg:` both work.
+Die Groß- und Kleinschreibung der Anweisung selbst spielt keine Rolle, sowohl `#EXTIMG:` als auch `#extimg:` funktionieren.
 
-### Letting UMS write the line for you
+### UMS die Zeile für Sie schreiben lassen
 
-If your control point can set the artwork of an entry, you do not have to edit the playlist by hand.
-UMS writes the `#EXTIMG:` line into the playlist file itself, and only after it has successfully
-loaded the picture — so a broken address leaves the file untouched instead of storing a dead link.
+Wenn Ihr Steuerelement das Coverbild eines Eintrags festlegen kann, müssen Sie die Wiedergabeliste nicht manuell bearbeiten.
+UMS schreibt die Zeile `#EXTIMG:` erst dann in die Wiedergabelistendatei selbst, wenn das Bild erfolgreich geladen wurde — sodass bei einer fehlerhaften Adresse die Datei unverändert bleibt und kein toter Link gespeichert wird.
 
-Because the artwork then lives in the playlist file rather than only in the database, it survives a
-rebuilt database and travels with the file when you copy the playlist elsewhere.
+Da das Bildmaterial dann in der Wiedergabelisten-Datei und nicht nur in der Datenbank gespeichert ist, bleibt es auch bei einer
+Neuerstellung der Datenbank erhalten und wird mit der Datei mitgenommen, wenn Sie die Wiedergabeliste an einen anderen Ort kopieren.
