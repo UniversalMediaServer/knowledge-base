@@ -17,7 +17,7 @@ Pokud UMS nerozpozná vaše zařízení, znamená to, že žádné konfiguračn�
 
 1. Přejděte v UMS na kartu `Protokoly` a vyhledejte text `Media renderer was not recognized. Possible identifying HTTP headers:`. Tyto informace jsou potřebné k tomu, aby UMS rozpoznal váš přehrávač.
 
-1. Ve vašem novém .conf souboru hledejte řádek, který definuje `UserAgentSearch` a/nebo `UpnpDetailsSearch` a nahraďte hodnoty těmito identifikačními informacemi.
+1. V novém souboru .conf vyhledejte řádek, který definuje `UserAgentSearch` a/nebo `UpnpDetailsSearch`, a nahraďte hodnoty těmito identifikačními informacemi.
 
 1. Na svém zařízení projděte nabídku médií a zkuste některá přehrát. Poznamenejte si, u kterých médií nastal problém s přehráváním. Nyní můžete přejít do další sekce pro zlepšení podpory pro váš přehrávač.
 
