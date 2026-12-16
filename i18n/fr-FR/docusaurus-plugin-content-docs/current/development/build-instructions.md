@@ -18,7 +18,7 @@ Si tous les paquets logiciels nécessaires sont installés, les commandes suivan
 téléchargeront les dernières sources et compileront les UMS :
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -69,7 +69,7 @@ Rien à faire.
 ## 5. Télécharger le code source UMS
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
