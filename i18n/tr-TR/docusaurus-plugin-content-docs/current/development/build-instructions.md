@@ -17,7 +17,7 @@ Aşağıdaki yazılım paketleri gerekir:
 Eğer gerekli tüm yazılım paketleri yüklüyse aşağıdaki komutlar en son kaynakları indirecek ve UMS’yi oluşturacaktır:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -68,7 +68,7 @@ Yapacak bir şey yok.
 ## 5. UMS kaynak kodunu indirin
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
