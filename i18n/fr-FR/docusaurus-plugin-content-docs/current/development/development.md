@@ -33,9 +33,12 @@ Si vous souhaitez apporter des modifications aux interfaces de notre navigateur 
 
 Dans VS Code, vous pouvez accéder à la `Palette de commandes`, filtrer sur `Débogage : Sélectionner et démarrer le débogage` et sélectionner `Lancer l'interface Web`. Il rechargera automatiquement toutes les modifications que vous apportez aux fichiers React.
 
-Pour un flux de travail manuel, vous pouvez aller dans le dossier `react-client` et exécuter `yarn` pour télécharger les dépendances nécessaires. Ensuite, il suffit d'exécuter `yarn dev` qui devrait ouvrir le lecteur web dans le navigateur et compiler automatiquement tous les changements de code que vous effectuez.
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-Pour l'interface des paramètres web, vous pouvez ouvrir `react-client/package.json` et changer le port proxy de `9002` à `9001`. Maintenant, `yarn dev` devrait servir les paramètres web au lieu du lecteur web.
+- `npm run dev` starts the web settings interface.
+- `npm run dev:player` starts the web player.
+
+Each command opens the interface in your browser and reloads it when you edit the React files.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -74,15 +77,15 @@ Vous pouvez construire des UMS depuis Eclipse:
 
 - Créez une nouvelle configuration d'exécution dans « Exécuter > Configurations d'exécution... », cliquez avec le bouton droit
   de la souris sur « Maven Build », sélectionnez « Nouveau », Nom : `Build UMS`, Objectifs :
-  `package`. Sélectionnez l'onglet "JRE" et ajoutez les arguments VM suivants
-  `-Xmx1500m -XX:MaxPermSize=256m`. Enfin, appuyez sur le bouton « Appliquer ».
+  `package`. Select the tab "JRE" and add the VM argument
+  `-Xmx1500m`. Enfin, appuyez sur le bouton « Appliquer ».
 
 Vous voudrez exécuter UMS depuis Eclipse en cours de développement. Voici comment vous le faîtes :
 
 - Créez une nouvelle configuration sous "Exécuter > Exécuter les Configurations... , bouton droit
   de la souris sur "Maven Build", sélectionnez "New", Nom: `Run UMS`, Répertoire de base
   : `${project_loc}`, Goals: "test", Profiles: `run-from-eclipse`.
-  Sélectionnez l'onglet "JRE" et ajoutez les arguments VM `-Xmx1500m -XX:MaxPermSize=256m`.
+  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
   Enfin, appuyez sur le bouton « Appliquer ».
 
 Vous êtes maintenant prêt à commencer à développer !
