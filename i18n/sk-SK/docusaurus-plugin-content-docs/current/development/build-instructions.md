@@ -17,7 +17,7 @@ Vyžadujú sa nasledujúce softvérové balíky:
 Ak máte nainštalované všetky potrebné balíky, nasledujúce príkazy stiahnu najnovšie zdrojové kódy a zostavia UMS:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -68,7 +68,7 @@ Netreba nič nastavovať.
 ## 5. Stiahnite zdrojový kód UMS
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
