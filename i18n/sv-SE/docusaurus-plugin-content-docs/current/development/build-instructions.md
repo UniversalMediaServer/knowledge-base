@@ -18,9 +18,9 @@ När de nödvändiga paketen är installerade kan du hämta den senaste källkod
 och bygga UMS med följande kommandon:
 
 ```bash
-git-klon https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
-mvn-paket -P PACKAGENAME
+mvn package -P PACKAGENAME
 ```
 
 Ersätt `PACKAGENAME` med målplattformen: `windows`, `macos`, `macos-arm`, `macos-pre1015` eller `linux-*`. För Linux ersätter du `*` med processorarkitekturen: `x86`, `x86_64`, `arm64`, `armel` eller `armhf`.
@@ -69,7 +69,7 @@ Inget att göra.
 ## 5. Ladda ner UMS-källkoden
 
 ```bash
-git-klon https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
