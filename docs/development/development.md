@@ -35,12 +35,9 @@ If you want to make changes to our web browser interfaces, you will also need to
 
 In VS Code, you can go into the `Command Palette` and filter on `Debug: Select and Start Debugging` and select `Launch web interface`. It will automatically reload any changes you make to the React files.
 
-With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
+For a manual workflow, you can go into the `react-client` folder and run `yarn` to download the necessary dependencies. Then just run `yarn dev` which should open the web player in the browser and automatically compile any code changes you make.
 
-* `npm run dev` starts the web settings interface.
-* `npm run dev:player` starts the web player.
-
-Each command opens the interface in your browser and reloads it when you edit the React files.
+For the web settings interface, you can open `react-client/package.json` and change the proxy port from `9002` to `9001`. Now `yarn dev` should serve the web settings instead of web player.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -79,15 +76,15 @@ You can build UMS from Eclipse:
 
 * Create a new run configuration under "Run > Run Configurations...", right
    mouse button on "Maven Build", select "New", Name: `Build UMS`, Goals:
-   `package`. Select the tab "JRE" and add the VM argument
-   `-Xmx1500m`. Finally, press the "Apply" button.
+   `package`. Select the tab "JRE" and add the following VM arguments
+   `-Xmx1500m -XX:MaxPermSize=256m`. Finally, press the "Apply" button.
 
 You will want to run UMS from Eclipse while developing. This is how you do it:
 
 * Create a new run configuration under "Run > Run Configurations...", right
    mouse button on "Maven Build", select "New", Name: `Run UMS`, Base
    directory: `${project_loc}`, Goals: "test", Profiles: `run-from-eclipse`.
-   Select the tab "JRE" and add the VM argument `-Xmx1500m`.
+   Select the tab "JRE" and add VM arguments `-Xmx1500m -XX:MaxPermSize=256m`.
    Finally, press the "Apply" button.
 
 You are now ready to start developing!
