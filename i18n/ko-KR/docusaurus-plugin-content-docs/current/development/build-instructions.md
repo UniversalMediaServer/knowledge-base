@@ -17,7 +17,7 @@ _중요한 참고 사항:_:
 모든 필수 소프트웨어 패키지가 설치되면 다음 명령어가 최신 소스를 다운로드하고 UMS를 구축합니다:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -68,7 +68,7 @@ http://maven.apache.org/ 을 참조하세요
 ## 5. UMS 소스 코드 다운로드
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
