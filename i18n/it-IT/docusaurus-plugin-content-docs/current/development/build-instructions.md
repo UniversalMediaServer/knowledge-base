@@ -18,7 +18,7 @@ Se tutti i software richiesti sono installati, i seguenti comandi
 scaricheranno gli ultimi sorgenti e genereranno UMS:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -69,7 +69,7 @@ Niente da fare.
 ## 5. Scarica il codice sorgente UMS
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
