@@ -17,7 +17,7 @@ _Важное примечание:_
 Если все необходимые пакеты установлены, следующие команды загрузят последние версии исходных файлов и соберут UMS:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -68,7 +68,7 @@ mvn package -P PACKAGENAME
 ## 5. Скачать исходный код UMS
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
