@@ -1,55 +1,48 @@
-# How to add artist images
+# Lägg till artistbilder
 
-When you browse your library by artist, UMS can show a picture for each artist instead of a generic
-folder icon. The picture does not come from the audio files — it comes from the folder that carries
-the artist's name.
+När du bläddrar i ditt bibliotek efter artist kan UMS visa en bild för varje artist istället för en generisk
+mappikon. Bilden hämtas från mappen med artistens namn och behöver alltså inte finnas i ljudfilerna.
 
-## How UMS finds the picture
+## Hur UMS hittar bilden
 
-You tell UMS **one** directory: the one whose subfolders are named after your artists. For an artist,
-UMS then looks for a subfolder with exactly that name and uses that folder's artwork.
+Ange **en** katalog i UMS, nämligen den som innehåller undermapparna med artisternas namn. För varje artist söker UMS efter en undermapp med samma namn och använder den mappens omslagsbild.
 
 ```
-# The directory whose subfolders are named after the artists.
+# Katalogen med en undermapp för varje artist.
 audio_artist_dir = /music/Albums
 ```
 
-So with a library like this:
+Om biblioteket till exempel ser ut så här:
 
 ```text
 /music/Albums/
 |-- Frank Sinatra/
-|   |-- folder.jpg          <- the picture shown for "Frank Sinatra"
+|   |-- folder.jpg          <- bilden som visas för "Frank Sinatra"
 |   `-- Come Fly with Me/
 |-- Miles Davis/
 |   |-- folder.jpg
 |   `-- Kind of Blue/
 `-- Zaz/
-    `-- Paris/              <- no folder.jpg, so Zaz gets the default icon
+    `-- Paris/              <- folder.jpg saknas, så Zaz får standardikonen
 ```
 
-_Frank Sinatra_ and _Miles Davis_ get their pictures, _Zaz_ does not.
+Då visas artistbilder för _Frank Sinatra_ och _Miles Davis_, medan _Zaz_ får standardikonen.
 
-The artwork inside the artist folder follows the ordinary rules, so the file is called `folder.jpg`,
-`folder.png`, `folder.webp` and so on. See [How to add artwork](/guides/how-to-add-artwork) for the full
-list of supported formats.
+Bilden i artistmappen följer de vanliga namnreglerna. Filen kan till exempel heta `folder.jpg`, `folder.png` eller `folder.webp`. Hela listan över format som stöds finns i [Lägg till omslagsbilder](/guides/how-to-add-artwork).
 
-## Two conditions
+## Två villkor
 
-An artist picture appears only when both are true:
+En artistbild visas när båda villkoren är uppfyllda:
 
-1. A subfolder of the artist directory is named **exactly** like the artist, ignoring capitalisation.
-   _Frank Sinatra_ finds the folder `Frank Sinatra`, and also `frank sinatra`, but not
-   `Sinatra, Frank`. The name has to match the whole folder name, not a part of it.
-2. That folder has artwork of its own.
+1. En undermapp i artistkatalogen har **exakt** samma namn som artisten. Stora och små bokstäver räknas som lika.
+   För _Frank Sinatra_ hittas både `Frank Sinatra` och `frank sinatra`, men inte `Sinatra, Frank`. Namnet måste matcha hela mappnamnet, inte en del av det.
+2. Mappen innehåller en egen bild.
 
-If either is missing, UMS falls back to the default icon. Nothing is broken — there is simply no
-picture to show.
+Om något av villkoren inte är uppfyllt visar UMS standardikonen. Det betyder bara att UMS inte hittade någon bild att visa.
 
-## Finding out which artists have none
+## Hitta artister som saknar bild
 
-The quickest check is on the file system: list the subfolders of your artist directory and look for
-those without an image file. On Linux or macOS:
+Snabbast är att titta direkt i filsystemet. Lista undermapparna i artistkatalogen och se vilka som saknar bildfil. På Linux eller macOS:
 
 ```bash
 cd /music/Albums
@@ -58,15 +51,10 @@ for d in */; do
 done
 ```
 
-Everything it prints is an artist that will show the default icon.
+Varje rad som skrivs ut motsvarar en artist som kommer att visas med standardikonen.
 
-Two causes are common. Either the folder really has no picture yet, or the folder name and the
-artist name in the tags have drifted apart — a guest artist, a different spelling, or a name written
-as _Surname, First name_ on disk but the other way round in the tags. The second case is worth
-checking before you go looking for a picture that is already there.
+Två orsaker är vanliga. Antingen saknar mappen en bild eller så skiljer sig mappnamnet från artistnamnet i taggarna. Det kan bero på en gästartist, en annan stavning eller att mappnamnet har formen _Efternamn, Förnamn_ medan taggarna har omvänd namnordning. Kontrollera först om namnen stämmer överens, så slipper du leta efter en bild som redan finns.
 
-## Setting the directory from your control point
+## Ange artistkatalogen från kontrollpunkten
 
-If your control point supports it, you can point UMS at the artist directory by browsing to it and
-choosing it there, instead of editing the configuration file. UMS stores the path itself, so the
-setting survives a restart either way.
+Om kontrollpunkten har stöd för det kan du bläddra fram till artistkatalogen och välja den där. Då behöver du inte redigera konfigurationsfilen. UMS sparar sökvägen i båda fallen, så inställningen finns kvar även efter omstart.

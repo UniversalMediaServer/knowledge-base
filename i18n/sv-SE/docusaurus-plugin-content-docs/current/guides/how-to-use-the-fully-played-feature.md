@@ -1,33 +1,33 @@
-# How to use the "Fully played" feature
+# Använd funktionen för helt uppspelade filer
 
-The "Fully played" feature lets you keep track of files you have fully played; for a video it means you have watched at least 92%, and for audio you have listened to at least 92%.
+Med den här funktionen kan du hålla reda på vilka filer du har spelat upp i sin helhet. En video räknas som helt uppspelad när du har sett minst 92 % av den. För en ljudfil behöver du ha lyssnat på minst 92 %.
 
-## Setup
+## Inställningar
 
-This feature is enabled by default, so if you have not changed anything, you can use it. If the feature is not working, please check that these steps have not been undone:
+Funktionen är aktiverad som standard och kan användas direkt om du inte har ändrat inställningarna. Kontrollera följande inställningar om funktionen inte fungerar:
 
-1. On the **Navigation Settings** tab, choose your **Fully played action**. In particular, make sure you have not selected **Do nothing**. This is **Mark media** by default, which will overlay an icon on the thumbnail to indicate it has been watched.
-2. On the **Shared Content** tab, find the folder you want to track, and select the **Monitor played status of files** checkbox on that row.
-3. If you want played status to be tracked separately for different renderers, you can link renderers to different user accounts. Each account will store its own played statuses.
+1. Öppna fliken **Navigeringsinställningar** och välj **Åtgärd efter fullständig uppspelning**. Kontrollera särskilt att **Gör ingenting** inte är valt. Standardvalet **Markera media** lägger en ikon på miniatyrbilden för att visa att filen har spelats upp.
+2. Leta upp mappen på fliken **Delat innehåll** och markera kryssrutan **Håll reda på vilka filer som har spelats** på samma rad.
+3. Om du vill hålla reda på vad som har spelats upp separat för olika enheter kan du koppla dem till olika användarkonton. Varje konto sparar sin egen uppspelningshistorik.
 
-## Marking files as fully played automatically
+## Markera filer som helt uppspelade automatiskt
 
-After you have completed the setup steps, you just need to play 92% or more of a file.
+Efter att du har gjort inställningarna räcker det att spela upp minst 92 % av en fil.
 
-## Mark TV series, videos, or directories as fully played manually
+## Markera tv-serier, videor eller mappar som helt uppspelade manuellt
 
-You can mark TV series and videos as fully played directly via the web player:
+Du kan markera tv-serier och videor som helt uppspelade direkt i webbspelaren:
 
-![Example of how to mark TV series and videos as fully played](@site/docs/img/whats-new-in-v14-mark-tv-series-fully-played.png)
+![Exempel på hur du markerar tv-serier och videor som helt uppspelade](@site/docs/img/whats-new-in-v14-mark-tv-series-fully-played.png)
 
-To mark all files within a shared directory as fully played on the _old_ Settings interface, on the **Shared Content** tab, right-click on the directory you want to mark as fully played, and then click **Mark contents fully played**
+Om du vill markera alla filer i en delad mapp som helt uppspelade i det _äldre_ inställningsgränssnittet öppnar du fliken **Delat innehåll**. Högerklicka på mappen och välj **Markera innehållet som färdigspelat**.
 
-![Example of how to mark a directory as fully played](@site/docs/guides/img/how-to-use-the-fully-played-feature.png)
+![Exempel på hur du markerar en mapp som helt uppspelad](@site/docs/guides/img/how-to-use-the-fully-played-feature.png)
 
-## Removing fully played status / unplaying
+## Ta bort markeringen för helt uppspelade filer
 
-To "unplay" a file, you can do one of the following options:
+Du kan markera en fil som ospelad på något av följande sätt:
 
-- Rename the file in any way. You can put it back to its original name after that, because UMS will have cleared the entry from its cache when you changed the name.
-- Move the file to another directory. You can put it back to its original directory after that, because UMS will have cleared the entry from its cache when you moved the file.
-- To "unplay" a whole shared directory, on the **Shared Content** tab, right-click on the directory to mark as unplayed, and then click **Mark contents unplayed**.
+- Ge filen ett annat namn. Du kan sedan byta tillbaka till det ursprungliga namnet. UMS tog bort posten ur cachen när du ändrade namnet.
+- Flytta filen till en annan katalog. Du kan sedan flytta tillbaka filen. UMS tog bort posten ur cachen när du flyttade den.
+- Om du vill markera alla filer i en delad mapp som ospelade öppnar du fliken **Delat innehåll**. Högerklicka på mappen och välj **Markera innehållet som ospelat**.

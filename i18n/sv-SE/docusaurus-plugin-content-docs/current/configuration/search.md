@@ -1,80 +1,64 @@
-# Search
+# Sökning
 
-When a control point offers a search box, it does not filter the list it already has. It sends the
-search to UMS as a UPnP criterion such as `dc:title contains "beatles"`, and UMS answers with the
-matching items. How that criterion is turned into a query is what the settings on this page control.
+När du söker från en kontrollpunkt filtrerar den inte bara den lista som redan visas. Den skickar ett sökvillkor till UMS via UPnP, till exempel `dc:title contains "beatles"`. UMS svarar med de objekt som matchar. Inställningarna på den här sidan styr hur UMS omvandlar villkoret till en sökfråga.
 
-## The two search engines
+## De två sökmotorerna
 
-UMS can answer a search in two ways:
+UMS kan svara på en sökning på två sätt:
 
-- **Full-text index (default).** UMS keeps a Lucene index next to the database and searches that.
-  It is fast even on large libraries and it is what makes partial words and typo tolerance possible.
-- **Plain database search.** A straight SQL query. Slower on large libraries and it only matches
-  what is literally there, but it has no index to go out of date.
+- **Fulltextindex (standard).** UMS använder ett separat Lucene-index för att söka i biblioteket.
+  Det ger snabba sökningar även i stora bibliotek och gör det möjligt att hitta delar av ord och ord som har stavats fel.
+- **Vanlig databassökning.** Sökningen görs direkt i databasen med en SQL-fråga. Det går långsammare i stora bibliotek och kräver att texten matchar exakt. I gengäld finns inget separat index som kan bli inaktuellt.
 
-The full-text index covers the file name of every media file, and for audio also the song title,
-album, artist, album artist, composer, conductor and genre.
+Fulltextindexet omfattar filnamnet för alla mediefiler. För ljud indexeras även låttitel, album, artist, albumartist, kompositör, dirigent och genre.
 
-UMS switches to the database search on its own when a control point sends a criterion the index
-cannot answer, so turning the index off is rarely necessary.
+UMS växlar automatiskt till databassökning när en kontrollpunkt anger ett villkor som indexet inte kan hantera. Därför behöver du sällan stänga av indexet.
 
 ```
-# Use the full-text index. FALSE falls back to a plain database search.
+# Använd fulltextindexet. Välj FALSE för att söka direkt i databasen.
 search_lucene_use_engine = TRUE
 ```
 
-## Searching for part of a word
+## Sök efter en del av ett ord
 
-Most search boxes send a `contains` criterion while you are still typing. UMS turns each word of
-your input into two alternatives at once:
+De flesta sökrutor skickar villkoret `contains` medan du skriver. För varje ord du skriver söker UMS efter två slags träffar samtidigt:
 
-- a **prefix** match, so `beat` already finds _Beatles_ before you finish the word
-- a **fuzzy** match, so `beatlse` still finds _Beatles_ despite the typo
+- träffar på ordets **början**. Om du skriver `beat` hittar du _Beatles_ redan innan du har skrivit färdigt ordet
+- **ungefärliga** träffar. Även `beatlse` hittar _Beatles_, trots stavfelet
 
 ```
-# Tolerate typos in addition to matching prefixes.
+# Tolerera stavfel utöver matchande prefix.
 search_lucene_contains_fuzzy = TRUE
 ```
 
-Both settings match prefixes. They differ in what else they match:
+Oavsett inställning söker UMS efter ord som börjar med söktexten. Skillnaden gäller övriga träffar:
 
-|                                  | `TRUE` (default) | `FALSE` |
-| -------------------------------- | ---------------- | ------- |
-| `beat` finds _Beatles_           | yes              | yes     |
-| `beatlse` finds _Beatles_        | yes              | no      |
-| unrelated results on short input | possible         | no      |
+|                                       | `TRUE` (standard) | "FALSKT". |
+| ------------------------------------- | ----------------- | --------- |
+| `beat` hittar _Beatles_               | ja                | ja        |
+| `beatlse` hittar _Beatles_            | ja                | nej       |
+| ovidkommande träffar vid korta sökord | kan förekomma     | nej       |
 
-The last row is the reason the setting exists. Typo tolerance allows up to two wrong, missing or
-extra letters, and on a short word that reaches surprisingly far: searching for `ranz` also returns
-everything called _Jazz_, because two substitutions get you from one to the other. If that noise
-bothers you more than the typo tolerance helps, set it to `FALSE`.
+Den sista raden förklarar varför inställningen finns. Upp till två bokstäver kan vara felaktiga, saknas eller ha lagts till. För korta ord kan det ge oväntade träffar. Exempelvis hittar `ranz` allt som heter _Jazz_ eftersom det bara krävs två bokstavsbyten. Om du hellre slipper de ovidkommande träffarna än får hjälp med stavfel kan du ange `FALSE`.
 
-Two details worth knowing:
+Två detaljer värda att veta:
 
-- A prefix is only used from **three characters** on. One or two letters would match a large part of
-  the library without telling you anything the typo tolerance does not already find.
-- Putting your input in quotation marks searches for the **words next to each other** instead, which
-  is useful when the individual words are common but the combination is not.
+- Ett prefix används endast från och med **tre tecken**. Ett prefix på en eller två bokstäver skulle ge träff på en stor del av biblioteket utan att tillföra något utöver den ungefärliga matchningen.
+- Sätt söktexten inom citattecken för att hitta **ord som står intill varandra**. Det är användbart när orden är vanliga var för sig men ovanliga tillsammans.
 
-## Searching for an exact value
+## Sök efter ett exakt värde
 
-Some criteria ask for an exact value rather than a part of one — a control point browsing by genre
-sends `upnp:genre = "Jazz"`, for instance. By default that is taken literally.
+Vissa villkor anger ett exakt värde. När du bläddrar efter genre kan en kontrollpunkt exempelvis skicka `upnp:genre = "Jazz"`. Som standard söker UMS då efter precis det värdet.
 
 ```
-# Tolerate typos in exact matches as well. Off by default.
+# Tillåt stavfel även vid sökning efter exakta värden. Av som standard.
 search_lucene_equal_fuzzy = FALSE
 ```
 
-Turning this on makes exact comparisons tolerate typos too. That is rarely what you want, because
-these criteria usually come from the control point itself rather than from something you typed, and
-a value that is nearly right is then quietly treated as right.
+Om du aktiverar inställningen tolereras stavfel även vid sökning efter exakta värden. Det är sällan önskvärt eftersom kontrollpunkten vanligtvis skapar villkoren själv. Då kan ett snarlikt värde godtas som en träff utan att du märker det.
 
-## Notes
+## Att tänka på
 
-Search ignores capitalization. `chapitre`, `Chapitre` and `CHAPITRE` return the same results.
+Sökningen gör ingen skillnad mellan stora och små bokstäver. `chapitre`, `Chapitre` och `CHAPITRE` ger samma resultat.
 
-If a search does not return what you expect, the debug log shows the query UMS built from your
-input, on a line beginning with `lucene search string is`. Comparing it with what you typed usually
-explains the result on the spot.
+Om du får oväntade resultat kan du se vilken fråga UMS skapade av din sökning. Leta i felsökningsloggen efter en rad som börjar med `lucene search string is`. Om du jämför frågan med det du skrev brukar det bli tydligt varför du fick just de träffarna.

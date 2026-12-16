@@ -8,7 +8,7 @@ Tato funkce je ve výchozím nastavení povolena, takže pokud jste nic nezměni
 
 1. Na kartě **Nastavení navigace** zvolte **Akci po úplném přehrání**. Zejména se ujistěte, že jste nevybrali **Nic**. Ve výchozím nastavení je zvoleno **Označit média**: na miniaturu se přidá ikona oznamující, že médium již bylo přehráno.
 2. Na kartě **Sdílený obsah** najděte požadovanou složku a na jejím řádku zaškrtněte **Sledovat stav přehrání souborů**.
-3. Pokud chcete, aby byl stav přehrávání sledován zvlášť pro různé přehrávače, můžete propojit přehrávače s různými uživatelskými účty. Každý účet si uchovává vlastní údaje o přehrání.
+3. Pokud chcete sledovat stav přehrání souborů zvlášť pro různé přehrávače, můžete přehrávače propojit s různými uživatelskými účty. Každý účet si uchovává vlastní údaje o přehrání.
 
 ## Automatické označení souborů jako plně přehraných
 

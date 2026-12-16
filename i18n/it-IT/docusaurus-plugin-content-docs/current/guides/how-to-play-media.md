@@ -35,5 +35,5 @@ Similar to above in option 2, you can push your media to a renderer via our web 
 
 1. Clicking the little cast icon for a file when browsing a directory. It is on the lower right of the thumbnail.  
    ![Cast icon](@site/docs/guides/img/how-to-play-media-6.png)
-2. That will make a mini floating control panel appear, which you can use to control playback of the file, and manage dynamic playlists if you choose.  
+2. Farà apparire un mini pannello di controllo galleggiante, che è possibile utilizzare per controllare la riproduzione del file e gestire playlist dinamiche se si sceglie di farlo.  
    ![Floating control panel](@site/docs/guides/img/how-to-play-media-7.png)

@@ -1,78 +1,58 @@
-# Performance
+# Prestanda
 
-The defaults are chosen to be safe on modest hardware. On a machine with a large library and cores
-to spare, a few settings are worth revisiting — and one of them matters more than the rest.
+Standardinställningarna är valda för att fungera bra även på enklare datorer. Om du har ett stort bibliotek och lediga processorkärnor kan det löna sig att se över några inställningar. En av dem har särskilt stor betydelse.
 
-Change one thing at a time and watch the result. Every setting here trades one resource for another,
-so a value that helps one installation can hurt the next.
+Ändra en sak i taget och följ resultatet. Varje inställning innebär en avvägning mellan resurser. Ett värde som hjälper en installation kan försämra prestandan i en annan.
 
-## Reading the library in parallel
+## Läs in biblioteket parallellt
 
-Before UMS can present a file, it has to work out what it is: read the metadata, find the artwork,
-determine what the requesting device needs. This is the single biggest factor in how long a scan
-takes and how quickly a large folder opens, and it is done by a pool of worker threads.
+Innan UMS kan visa en fil behöver servern läsa dess metadata, hitta omslagsbilden och avgöra vad den enhet som begär filen behöver. Arbetet utförs av flera arbetstrådar och är det som främst avgör hur lång tid en genomsökning tar och hur snabbt en stor mapp öppnas.
 
 ```
-# How many files UMS works on at once. Default 4, allowed 1 to 64.
+# Antal filer som UMS bearbetar samtidigt. Standardvärdet är 4 och tillåtna värden är 1 till 64.
 media_resolve_threads = 4
 ```
 
-The work is dominated by waiting — for the disk, for the database, occasionally for the network — so
-more threads help well beyond the number of cores you have. On a server with a large library, a
-value in the region of the core count or above is reasonable. On a small machine, or one where UMS
-shares the disk with something else, leave it alone.
+Arbetstrådarna väntar ofta på disken, databasen eller ibland nätverket. Därför kan fler trådar ge bättre prestanda även när du redan har fler trådar än processorkärnor. På en server med ett stort bibliotek är antalet processorkärnor, eller ett något högre värde, en rimlig utgångspunkt. Behåll standardvärdet på en mindre dator eller om UMS delar disk med andra program.
 
-This setting also sizes the pool of database connections, which is kept at twice the number of
-threads and never below ten. That is deliberate: worker threads need connections, and raising the
-threads without the connections to go with them would leave them queueing for one another. Because
-the two move together, there is nothing separate to adjust.
+Inställningen styr även antalet databasanslutningar. Det är dubbla antalet trådar, men aldrig färre än tio anslutningar. Varje arbetstråd behöver kunna ansluta till databasen. Om du bara ökade antalet trådar skulle de behöva vänta på lediga anslutningar. Antalet anslutningar anpassas automatiskt, så du behöver inte ändra det separat.
 
-## Database memory
+## Databasminne
 
-The database keeps recently used pages in memory. How much it may use is decided automatically, and
-that is normally the right answer:
+Databasen lagrar nyligen använda sidor i minnet. UMS avgör automatiskt hur mycket minne databasen får använda. Det fungerar bra i de flesta fall:
 
 ```
-# Database cache in KB. Default -1, which lets UMS decide.
+# Databasens cache i kB. Med standardvärdet -1 väljer UMS storleken.
 database_media_cache_size = -1
 ```
 
-Two further switches trade memory for speed. Both are off by default and both are worth a
-measurement rather than a guess:
+Ytterligare två inställningar påverkar avvägningen mellan minnesanvändning och hastighet. Båda är avstängda som standard. Mät gärna vilken skillnad de gör på din server:
 
 ```
-# Hold database indexes in memory.
+# Behåll databasindex i minnet.
 database_media_use_memory_indexes = FALSE
 
-# Let the cache give memory back under pressure instead of holding it.
+# Låt cachen släppa ifrån sig minne när det behövs.
 database_media_use_cache_soft = FALSE
 ```
 
-Memory indexes make lookups faster at the cost of memory that is then unavailable for anything else.
-The soft cache is the opposite trade: it releases memory when the system needs it, which keeps UMS
-out of trouble on a machine that is short of memory, at the price of having to read those pages
-again afterwards.
+Index i minnet gör uppslagningar snabbare men tar upp minne som då inte kan användas till annat.
+Med en cache som kan släppa ifrån sig minne blir avvägningen den omvända. Systemet får tillbaka minne när det behövs, vilket hjälper på datorer med lite minne. I gengäld kan databasen behöva läsa in sidorna igen.
 
-## Logging
+## Loggning
 
-By default UMS writes each log line out as it happens. Buffering makes logging cheaper:
+Som standard skriver UMS varje rad till loggen direkt. Buffring minskar arbetet med att skriva loggen:
 
 ```
-# Collect log lines before writing them out. Off by default.
+# Samla loggrader i en buffert före skrivning. Av som standard.
 logging_buffered = FALSE
 ```
 
-The catch shows up exactly when you need the log most. If UMS is killed or crashes, whatever is
-still in the buffer is lost, so the log can stop short of the event you are investigating — and an
-abruptly ending log then looks like a freeze that never happened. Leave buffering off while chasing
-a problem.
+Nackdelen märks just när du behöver loggen som mest. Om UMS tvångsavslutas eller kraschar går allt som finns kvar i bufferten förlorat. Loggen kan därför sluta före den händelse du undersöker och felaktigt ge intryck av att programmet hängt sig. Låt buffringen vara avstängd vid felsökning.
 
-## What to measure
+## Vad du kan mäta
 
-Two numbers tell you whether a change helped:
+Två mätvärden visar om ändringen hjälpte:
 
-- How long a full scan of your library takes. It is in the log, as a line reporting the media scan
-  completed and the number of seconds it needed.
-- How long it takes to open your largest folder in a control point, once after a restart and once
-  again straight afterwards. The first time includes the work of building the folder, the second
-  does not, and the difference is what these settings act on.
+- Tiden det tar att söka igenom hela biblioteket. I loggen finns en rad som anger att genomsökningen är klar och hur många sekunder den tog.
+- Tiden det tar att öppna den största mappen från en kontrollpunkt. Mät först efter en omstart och sedan en gång till direkt efteråt. Första gången måste UMS bygga upp mappen. Andra gången är det redan gjort. Det är den tidsskillnaden som inställningarna påverkar.

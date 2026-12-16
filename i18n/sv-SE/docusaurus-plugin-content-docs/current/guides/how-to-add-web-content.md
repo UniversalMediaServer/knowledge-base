@@ -1,49 +1,49 @@
-# How to add web content
+# Lägg till webbinnehåll
 
-This article will explain how to add web content.
+Här får du lära dig att lägga till webbinnehåll.
 
-## Video feeds
+## Videoflöden
 
-You can subscribe to video feeds/channels by adding the RSS feed links, or in the case of YouTube, just input the link to the channel.
+Du kan prenumerera på videoflöden och kanaler genom att ange länken till RSS-flödet. För YouTube räcker länken till kanalen.
 
-### 1: Go to the Shared Content section
+### 1: Gå till avsnittet Delat innehåll
 
-In the UMS settings in your web browser, open the menu and select Shared Content  
-![Settings menu](@site/docs/guides/img/how-to-add-web-content-1-shared-content.png)
+Öppna menyn i UMS-inställningarna i webbläsaren och välj Delat innehåll.  
+![Inställningsmenyn](@site/docs/guides/img/how-to-add-web-content-1-shared-content.png)
 
-### 2: Open the "Add new shared content" modal
+### 2: Öppna dialogrutan ”Lägg till nytt delat innehåll”
 
-When you select the "Add new shared content" button, it will open a modal that allows you to add any type of media. The first step is to choose the "Video feed" type  
-![New shared content options modal](@site/docs/guides/img/how-to-add-web-content-2-add-modal.png)
+Klicka på ”Lägg till nytt delat innehåll”. I dialogrutan som öppnas kan du lägga till olika typer av medieinnehåll. Välj först typen ”Videoflöde”.  
+![Dialogrutan där du väljer typ av delat innehåll](@site/docs/guides/img/how-to-add-web-content-2-add-modal.png)
 
-### 3: Add your feed
+### 3: Lägg till ditt flöde
 
-Here you can add your feed
+Här kan du lägga till ditt flöde
 
-#### Name
+#### Namn
 
-The "Name" field is disabled for video feeds, because the feeds define their own names.
+Fältet ”Namn” går inte att ändra för videoflöden eftersom namnet hämtas från själva flödet.
 
-#### Path
+#### Sökväg
 
-The "Path" field defines the directory structure that will be displayed by UMS. For example, if you enter `Web/YouTube Channels`, your feed will be inside the `YouTube Channels` directory, nested within the `Web` directory. This lets you organize your content however you want, and is especially useful when you have different feed providers, and you are using UMS have them all in the same place.
+Fältet ”Sökväg” anger var i mappstrukturen som UMS ska visa flödet. Om du till exempel anger `Web/YouTube Channels` visas flödet i mappen `YouTube Channels` under `Web`. På så vis kan du ordna innehållet som du vill. Det är särskilt praktiskt om du använder UMS för att samla flöden från olika källor.
 
-#### Source/URL
+#### Källa/URL
 
-This is the link to the video feed. It will usually end in `.xml`, but we handle YouTube differently to accept a channel URL directly, allowing you to enter e.g. `https://www.youtube.com/@kurzgesagt`
+Det här är länken till videoflödet. Länken brukar sluta på `.xml`. För YouTube kan du ange kanalens adress direkt, till exempel `https://www.youtube.com/@kurzgesagt`.
 
-#### Authorized groups
+#### Auktoriserade grupper
 
-The "Authorized groups" field lets you make this feed only available to certain groups defined in UMS that are associated with different users and/or devices. See [Security and Privacy](../configuration/security-and-privacy.md#link-person-to-renderer) for more details.
+I fältet ”Auktoriserade grupper” kan du begränsa åtkomsten till vissa grupper i UMS. Grupperna är kopplade till användare eller enheter. Se [Säkerhet och integritet](../configuration/security-and-privacy.md#link-person-to-renderer) för mer information.
 
-When you are happy with the options you entered, select the "Add" button.
+När du är klar klickar du på ”Lägg till”.
 
-### Feed order
+### Flödenas ordning
 
-If the feed link was valid, you should now see the "Name" field populated, and now you can drag the feed up or down to control the order  
-![Shared content list and ordering ability](@site/docs/guides/img/how-to-add-web-content-3-see-name-and-sort.png)
+Om länken är giltig fylls fältet ”Namn” i automatiskt. Dra flödet uppåt eller nedåt för att ändra ordningen.  
+![Listan över delat innehåll där du kan ändra ordningen](@site/docs/guides/img/how-to-add-web-content-3-see-name-and-sort.png)
 
-### Save changes
+### Spara ändringar
 
-You can repeat the previous steps to add/edit more content, and when you are happy with your changes, select the "Save" button at the bottom of the page. Now you can see your content on your devices:  
-![Example of a video feed on the web player](@site/docs/guides/img/how-to-add-web-content-4-feed-player.png)
+Upprepa stegen för att lägga till eller ändra mer innehåll. Klicka sedan på ”Spara” längst ner på sidan. Nu kan du se innehållet på dina enheter:  
+![Exempel på ett videoflöde i webbspelaren](@site/docs/guides/img/how-to-add-web-content-4-feed-player.png)

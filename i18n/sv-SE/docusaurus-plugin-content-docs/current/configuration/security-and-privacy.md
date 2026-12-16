@@ -1,47 +1,47 @@
-# Säkerhet och sekretess
+# Säkerhet och integritet
 
-## Introduction
+## Introduktion
 
-UMS serves media in two main ways - via DLNA/UPnP to be consumed via media player apps, and via HTTP(S) to be consumed via web browsers.
+UMS delar mediefiler på två sätt: via DLNA/UPnP till mediespelare och via HTTP(S) till webbläsare.
 
-Web browsers have easy security and privacy control by having user accounts with logins.
+I webbgränssnittet kan du enkelt styra åtkomsten och skydda integriteten genom att använda konton med inloggning.
 
-Media player apps do not generally support the concept of a "user", so usually every device gets the same content. This might not be what you want. For example if you have two folders kids_safe and kids_unsafe you might want to restrict the renderers in the kids' room to only have access to the kids_safe folder. Another common situation is you are on the same network as people you do not want to have access to your media, like flatmates, so you want to block certain renderers completely.
+Mediespelare har i regel inget stöd för användarkonton, så alla enheter får vanligtvis tillgång till samma innehåll. Ibland vill du kunna begränsa åtkomsten. Om du till exempel har mapparna kids_safe och kids_unsafe kanske du vill att uppspelningsenheterna i barnens rum bara ska ha tillgång till kids_safe. Du kanske också delar nätverk med andra som inte ska ha tillgång till dina mediefiler, till exempel någon du bor med. Då kan du vilja blockera vissa uppspelningsenheter helt.
 
-UMS provides a number of methods to control access in those situations.
+UMS erbjuder flera sätt att styra åtkomsten i sådana situationer.
 
-## Allow or block renderers or network devices by default
-You can choose the default strategy for renderers and network devices. You can allow or deny by default, with denylists and allowlists, for complete control.
+## Tillåt eller blockera uppspelningsenheter och nätverksenheter som standard
+Du kan välja vad som ska gälla som standard för uppspelningsenheter och nätverksenheter. Välj om åtkomst ska tillåtas eller nekas som standard. Ange sedan eventuella undantag i en lista över blockerade eller tillåtna enheter.
 
-This is useful for shared living situations or wide/low-trust local networks. It is also useful for those of you using powerline adapters for your network since that can result in unwanted access from neighbors.
+Det är användbart om du delar bostad med andra, har ett stort lokalt nätverk eller inte litar på alla som kan ansluta till det. Det är också användbart om ditt nätverk går via elnätet, eftersom grannarna då kan få oönskad åtkomst.
 
-![Example of how to set network allow preference](@site/docs/img/whats-new-in-v14-network-allowblock-preference.png)
+![Exempel på hur du ställer in åtkomst för nätverksenheter](@site/docs/img/whats-new-in-v14-network-allowblock-preference.png)
 
-![Example of how to set renderer allow preference](@site/docs/img/whats-new-in-v14-renderer-allow-preference.png)
+![Exempel på hur du ställer in åtkomst för uppspelningsenheter](@site/docs/img/whats-new-in-v14-renderer-allow-preference.png)
 
-## Block/allow renderers and network devices
+## Blockera eller tillåt uppspelningsenheter och nätverksenheter
 
-When you have chosen whether to allow or block unrecognized renderers by default, you can build your denylist or allowlist from the Home screen in the settings area.
+När du har valt om okända uppspelningsenheter ska tillåtas eller blockeras som standard kan du skapa en lista över blockerade eller tillåtna enheter på startsidan i inställningarna.
 
-![Example of how to block a renderer](@site/docs/img/whats-new-in-v14-block-renderer.png)
+![Exempel på hur du blockerar en uppspelningsenhet](@site/docs/img/whats-new-in-v14-block-renderer.png)
 
-## Link person to renderer
+## Koppla en användare till en uppspelningsenhet
 
-You can link user accounts to renderers/devices, allowing you to have independent content access and playback tracking.
+Du kan koppla användarkonton till uppspelningsenheter för att styra åtkomsten till innehåll och hålla reda på vad som spelats upp separat för varje konto.
 
-For example, if you have a TV in the living room and another in your bedroom, the living room TV doesn't need to be affected by what you watch in your bedroom.
+Om du till exempel har en tv i vardagsrummet och en i sovrummet behöver det du tittar på i sovrummet inte påverka vad som visas på tv:n i vardagsrummet.
 
-![Example of how to assign an account to a renderer](@site/docs/img/whats-new-in-v14-assign-account-to-renderer.png)
+![Exempel på hur du kopplar ett konto till en uppspelningsenhet](@site/docs/img/whats-new-in-v14-assign-account-to-renderer.png)
 
-## Restrict shared content to certain groups
+## Begränsa delat innehåll till vissa grupper
 
-You can now choose to share directories or online content with certain groups. For example, if you have a person (or a device that is assigned to a person) who is a child, you can assign them to the "Kids" group, and give that group access to the "Family" directory, but not the "Horror" or "Adult Only" content. Or give them access to the Kurzgesagt web feed, but not the history podcasts.
+Du kan välja att dela mappar eller webbinnehåll med vissa grupper. Du kan till exempel lägga till ett barn eller barnets enhet i gruppen ”Barn” och ge gruppen tillgång till mappen ”Familj”, men hålla innehållet i ”Skräck” och ”Endast för vuxna” utanför gruppen. Du kan också ge gruppen tillgång till webbflödet från Kurzgesagt och hålla historiepoddarna utanför.
 
-![Example of shared content groups](@site/docs/img/whats-new-in-v14-shared-content-group.png)
+![Exempel på hur innehåll delas med grupper](@site/docs/img/whats-new-in-v14-shared-content-group.png)
 
-## Döljer mappar
+## Dölj mappar
 
-Control the visibility of the virtual folders. These settings can be found in UMS.conf file. To hide some folders while browsing, just set their value to true or tick them in the Navigation/Share Settings tab from the advanced GUI mode.
+Välj vilka virtuella mappar som ska visas. Dessa inställningar finns i filen UMS.conf. För att dölja vissa mappar när du bläddrar bland innehållet kan du ange värdet true för dem eller kryssa för dem på fliken Navigeringsinställningar i det avancerade gränssnittet.
 
 ```
 hide_recently_played_folder =true
@@ -53,32 +53,32 @@ hide_media_library_folder =true
 hide_live_subtitles_folder =true
 ```
 
-To hide the Web folder, you will need to untick Enable external network in General Configuration tab from the advanced GUI mode or change the `external_network =' value to false in your UMS.conf file. This will have the side effect that the automatic updater won't work. The change(s) made from the GUI will be effective after a restart.
+För att dölja webbmappen avmarkerar du Aktivera externt nätverk på fliken Allmänna inställningar i gränssnittets avancerade läge. Du kan också ange external_network = false i filen UMS.conf. Då slutar även den automatiska uppdateringen att fungera. Ändringar som görs i gränssnittet börjar gälla efter omstart.
 
 ## PIN-kod
 
-All the above methods restricts access from various renderers. But if you can get access to a render that is allowed to see a folder those methods will not help you (if the kids has access to the living room tv which have access to all media then they have access to that media). The PIN code solves this issue. It allows you to hide folders/media behind a PIN code which you must enter FROM the render. By default the input is a sequence of digits (0-9) just like an ATM code. I strongly suggests that you use digit based codes as it becomes hard to type in from the renderer. But if you are extra paranoid you can add letters. It works as follows: Add a file called UMS.code to the same directory as your UMS.conf and to that file add regexp,code where regexp is a regular expression just like in "UMS.deny" file and code is the code that will grant access to the folder/media. There is no length regulation on the code. For example:
+Metoderna ovan begränsar åtkomsten för olika uppspelningsenheter. Den som kan använda en enhet som har tillgång till en mapp kan ändå öppna mappen. Om barnen kan använda vardagsrums-tv:n och den har tillgång till alla mediefiler kan även barnen komma åt dem. PIN-koden löser detta problem. Du kan skydda mappar och mediefiler med en PIN-kod som måste anges på själva uppspelningsenheten. Som standard anger du en följd av siffror (0–9), precis som med koden till ett bankkort. Vi rekommenderar en kod som bara innehåller siffror, eftersom andra tecken kan vara svåra att skriva på uppspelningsenheten. Om du vill ha en starkare kod kan du även använda bokstäver. Gör så här: Skapa filen UMS.code i samma mapp som UMS.conf. Lägg till regexp,code i filen. Här är regexp ett reguljärt uttryck, precis som i filen UMS.deny, och code är koden som ger tillgång till mappen eller mediefilen. Koden kan vara hur lång som helst. Till exempel:
 ```
 .*private.*,1234
 ```
 
-Will force you to enter a code if the folder/media contains the word "private" and the correct code is 1234. The code then stays valid for 4 hours (if you don't change that time).
+Med det här exemplet måste du ange koden 1234 om mappens eller mediefilens namn innehåller ordet ”private”. Koden gäller sedan i fyra timmar, om du inte ändrar giltighetstiden.
 
-## Custom Device Configuration
+## Anpassad enhetskonfiguration
 
-Any configuration property can also be set on a per-device basis by creating a custom device configuration to override the default UMS settings (for full details see Creating a Custom Device Configuration).
+Du kan även ändra varje inställning för en viss enhet genom att skapa en egen enhetskonfiguration som ersätter UMS standardinställningar. Mer information finns i avsnittet om att skapa en anpassad enhetskonfiguration.
 
-For example, to customize the kids' TV:
-- Click the 'Customize this device' button in the top right of the renderer's GUI popup panel and specify a name for the configuration.
-- In the new conf file that opens up add any settings you wish to override for the TV, e.g. to change the server name and specify different folders:
+Så här kan du till exempel anpassa barnens tv:
+- Klicka på knappen ”Anpassa enheten” uppe till höger i uppspelningsenhetens panel och ge konfigurationen ett namn.
+- I den nya konfigurationsfilen som öppnas anger du de inställningar som ska gälla för tv:n. Så här kan du till exempel ändra servernamnet och välja andra mappar:
 ```
 #----------------------------------------------------------------------------
-# Custom Device profile
-# See DefaultRenderer.conf for descriptions of all possible renderer options
-# and UMS.conf for program options.
+# Anpassad enhetsprofil
+# Se DefaultRenderer.conf för beskrivningar av alla möjliga renderingsalternativ
+# och UMS.conf för programalternativ.
 
-# Options in this file override the default settings for the specific Sony Bravia EX device(s) listed below.
-# Specify devices by uuid (or address if no uuid), separated by commas if more than one.
+# Inställningarna i den här filen ersätter standardinställningarna för de Sony Bravia EX-enheter som anges nedan.
+# Ange enheternas UUID (eller adress om UUID saknas). Skilj flera enheter åt med kommatecken.
 
 device = uuid:7744ff6c-541f-48a8-0878-05fdebf240db
 server_name = Kid Stuff

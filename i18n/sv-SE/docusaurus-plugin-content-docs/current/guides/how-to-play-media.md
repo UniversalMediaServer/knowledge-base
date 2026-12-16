@@ -1,39 +1,39 @@
-# How to play media
+# Spela upp mediefiler
 
-This article will explain the 4 main ways to play video, audio and images via UMS.
+Här beskrivs fyra sätt att spela upp video och ljud och att visa bilder med UMS.
 
-## 1: Play from a renderer interface
+## 1: Spela upp från uppspelningsenhetens gränssnitt
 
-When your renderer is connected to UMS via DLNA/UPnP, often it will display in a menu called "Media Servers" or something similar, depending on the renderer. From there, you can enter UMS and browse to the media you want to access.
+När en uppspelningsenhet är ansluten till UMS via DLNA/UPnP visas servern ofta i en meny som heter ”Medieservrar” eller liknande, beroende på enheten. Välj UMS i menyn och bläddra till det du vill spela upp.
 
-The implementation of this varies greatly per renderer, but the core functionality is the same; navigate to your chosen media and select it to play.
+Menyerna kan se helt olika ut på olika enheter, men de fungerar på samma sätt: leta upp det du vill spela upp och välj det.
 
-## 2: Push from the UMS interface to a renderer
+## 2: Skicka innehåll från UMS till en uppspelningsenhet
 
-The UMS interface itself has the ability to "push" media to renderers if they support the UPnP feature. It is a similar concept to casting.
+Du kan skicka mediefiler direkt från UMS-gränssnittet till uppspelningsenheter som stöder den här UPnP-funktionen. Det fungerar ungefär som att casta till en annan enhet.
 
-1. Open the UMS UI and identify the renderer you want to push media to. In this case it is the Panasonic VIERA VT60 Series TV.  
-   ![Open the GUI](@site/docs/guides/img/how-to-play-media-1.png)
-2. Click on the renderer image to open the control panel  
-   ![Renderer control](@site/docs/guides/img/how-to-play-media-2.png)
-3. Choose the file you want to push by clicking the folder icon on the lower right, and it will be filled in on the lower left. If you do not see the player controls in this window, your renderer does not support this functionality. Be sure to check for firmware/software updates to your renderer as they may have added support for it  
-   ![File selected](@site/docs/guides/img/how-to-play-media-3.png)
-4. Now you can either create a playlist by clicking the plus icon to the immediate right of the input box, or you can push the file to your renderer by clicking the play icon just above the middle of the input box, which will start it playing on your renderer.
+1. Öppna UMS-gränssnittet och leta upp enheten som du vill spela upp innehållet på. I det här exemplet är det en tv i serien Panasonic VIERA VT60.  
+   ![Öppna det grafiska gränssnittet](@site/docs/guides/img/how-to-play-media-1.png)
+2. Klicka på bilden av uppspelningsenheten för att öppna kontrollpanelen  
+   ![Styr uppspelningsenheten](@site/docs/guides/img/how-to-play-media-2.png)
+3. Klicka på mappikonen nere till höger och välj filen som du vill skicka. Filnamnet visas då nere till vänster. Om det inte finns några uppspelningskontroller i fönstret saknar enheten stöd för funktionen. Kontrollera om det finns uppdateringar av enhetens programvara eller fasta programvara. En nyare version kan ha stöd för funktionen.  
+   ![Fil vald](@site/docs/guides/img/how-to-play-media-3.png)
+4. Klicka på plusikonen direkt till höger om inmatningsfältet för att skapa en spellista. Vill du spela upp filen direkt på enheten klickar du i stället på uppspelningsikonen strax ovanför fältets mitt.
 
-## 3: Play on the web interface
+## 3: Spela upp i webbgränssnittet
 
-The web interface can be accessed anywhere within your local network, including on computers and renderers. In many ways it offers our most advanced UI and features.
+Du kan öppna webbgränssnittet var som helst i det lokala nätverket, även på datorer och uppspelningsenheter. Här finns många av våra mest avancerade gränssnittsfunktioner.
 
-1. Open the web interface. If you know the address you can go to that, otherwise an easy way is to click the Web interface button on our UI  
+1. Öppna webbgränssnittet. Om du känner till adressen kan du öppna den direkt. Annars kan du klicka på knappen för webbgränssnittet i UMS.  
    ![Öppna webbgränssnittet](@site/docs/guides/img/how-to-play-media-4.png)
-2. Clicking that will open the web interface in your default browser. From there you can navigate to your file and click to play it  
-   ![Video on the web interface](@site/docs/guides/img/how-to-play-media-5.png)
+2. Knappen öppnar webbgränssnittet i din standardwebbläsare. Leta upp filen och klicka på den för att spela upp den.  
+   ![Video i webbgränssnittet](@site/docs/guides/img/how-to-play-media-5.png)
 
-## 4: Push from the web interface to a renderer
+## 4: Skicka innehåll från webbgränssnittet till en uppspelningsenhet
 
-Similar to above in option 2, you can push your media to a renderer via our web interface.
+Precis som i alternativ 2 kan du skicka innehåll till en uppspelningsenhet, men här gör du det från webbgränssnittet.
 
-1. Clicking the little cast icon for a file when browsing a directory. It is on the lower right of the thumbnail.  
-   ![Cast icon](@site/docs/guides/img/how-to-play-media-6.png)
-2. That will make a mini floating control panel appear, which you can use to control playback of the file, and manage dynamic playlists if you choose.  
-   ![Floating control panel](@site/docs/guides/img/how-to-play-media-7.png)
+1. När du bläddrar i en mapp klickar du på den lilla cast-ikonen för filen. Ikonen finns nere till höger på miniatyrbilden.  
+   ![Cast-ikon](@site/docs/guides/img/how-to-play-media-6.png)
+2. Då visas en liten flytande kontrollpanel där du kan styra uppspelningen och hantera dynamiska spellistor.  
+   ![Flytande kontrollpanel](@site/docs/guides/img/how-to-play-media-7.png)

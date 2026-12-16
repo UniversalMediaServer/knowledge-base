@@ -1,51 +1,47 @@
-# Change Notifications
+# Notifica di modifica
 
-When something in your library changes, connected apps should notice without you pressing refresh —
-and without asking UMS every few seconds whether anything happened. UPnP solves this with
-subscriptions: an app registers its interest once, and UMS tells it when there is news.
+Quando qualcosa nella tua libreria cambia, le applicazioni collegate dovrebbero notarlo senza che si lanci un aggiornamento —
+e senza chiedere a UMS ogni pochi secondi se qualcosa è accaduto. UPnP risolve questo problema con gli abbonamenti
+: un'app registra il suo interesse una volta e UMS gli dice quando c'è una notizia.
 
-This works in both directions, and the two are controlled separately.
+Questo funziona in entrambe le direzioni, e i due sono controllati separatamente.
 
-## What UMS announces about your library
+## Cosa UMS comunica sulla tua biblioteca
 
-UMS publishes two pieces of information whenever the library changes:
+UMS pubblica due informazioni ogni volta che la biblioteca cambia:
 
-- a **counter** that goes up on any change, which tells a subscriber that something happened
-- a **list of the containers that changed**, which tells it what
+- un **contatore** che sale su qualsiasi cambiamento, che dice a un abbonato che qualcosa è successo
+- un **elenco dei contenitori che sono cambiati**, che dice cosa
 
-The second one is what keeps things quick. An app that learns only "something changed" has to
-reload; one that learns "this folder changed" reloads that folder and leaves the rest alone.
+Il secondo è quello che mantiene le cose veloci. Un'app che apprende solo "qualcosa è cambiato" deve ricaricare; una che impara "questa cartella è cambiata" ricarica solo quella cartella.
 
-Both are announced at most a few times per second. A scan that imports a thousand files therefore
-does not produce a thousand notifications — the changes are collected and reported as a handful of
-messages.
+Entrambi sono annunciati al massimo un paio di volte al secondo. Una scansione che importa un migliaio di file quindi
+non produce un migliaio di notifiche — le modifiche sono raccolte e riportate come una manciata di messaggi.
 
-Typical moments when this happens:
+Momenti tipici in cui ciò accade:
 
-- a file appears in, or disappears from, a shared folder
-- you [edit a playlist](./playlist-editing) from a control point
-- you rate something, because that changes what the ratings folders contain
-- artwork is added for a station or a folder
+- un file appare, o scompare, da una cartella condivisa
+- [modifichi una playlist](./playlist-editing) da un punto di controllo
+- valuti qualcosa, perché questo cambia ciò che le cartelle di rating contengono
+- grafica aggiunta per una stazione o una cartella
 
-Whether your app acts on the news is up to the app. Most refresh the view you are looking at; some
-only use the information when you open a folder again. If a change does not appear, it is worth
-opening the folder anew before assuming it was not delivered.
+Come la tua app reagisce alla notizia è proprietario dell'app stessa. La maggior parte aggiorna la vista che stai guardando; alcuni
+usano le informazioni solo quando apri di nuovo una cartella. Se non appare una modifica, vale la pena
+aprire nuovamente la cartella prima di presumere che non sia stata consegnata.
 
-## What UMS listens to on your players
+## Cosa ascolta UMS sui tuoi player
 
-The other direction is UMS subscribing to your **players**, so it can show what they are doing —
-what is playing, whether they are paused, how loud they are — and offer controls for them.
+L'altra direzione è la sottoscrizione UMS ai tuoi **player**, in modo che possa mostrare cosa stanno facendo —
+cosa è in riproduzione, se sono in pausa, quanto è alto l'audio  — ed offrire dei controlli.
 
 ```
-# Follow the players on the network. On by default.
+# Segui i player sulla rete. Come impostazione predefinita.
 upnp_subscribe_services = TRUE
 ```
 
-Leave this on when UMS is the place you control playback from.
+Lascialo acceso se UMS è l'app da cui controlli la riproduzione.
 
-Turn it off when playback is driven by a separate control point. In that arrangement UMS has no
-business following and claiming control of the players: the control point is doing that, and two
-parties steering the same device is a good way to get confusing results. Switching this off makes
-UMS keep its hands off and simply serve the media.
+Spegnilo quando la riproduzione è guidata da un punto di controllo separato. In tale caso, UMS non ha necessità di controllare o seguire l'attività del player: l'altro eventuale  controller lo sta facendo, e due sistemi che dirigono lo stesso dispositivo è un buon modo per ottenere risultati confusi. Spegnendo questo,
+UMS semplicemente condivide i media.
 
-See [Two-box and three-box setups](./control-point-setups) for what that arrangement looks like.
+Vedi [Two-box and three-box setups](./control-point-setups) per come si presenta questa disposizione.

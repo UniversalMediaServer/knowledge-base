@@ -1,75 +1,75 @@
-# How to add artwork
+# Lägg till omslagsbilder
 
-You can add your own artwork for folders and playlists so your frontend shows custom thumbnails instead of generic default images.
+Du kan lägga till egna omslagsbilder för mappar och spellistor. Då visas dina bilder som miniatyrbilder i spelaren i stället för standardbilderna.
 
-This guide explains:
+Den här guiden beskriver:
 
-- which image formats are supported
-- how to name artwork files
-- where to place those files
-- what happens when a playlist image is missing
+- vilka bildformat som stöds
+- hur du namnger bildfilerna
+- var dessa filer ska placeras
+- vad som händer när en spellista saknar omslagsbild
 
-## Supported image formats
+## Bildformat som stöds
 
-UMS supports these image formats for folder and playlist artwork:
+UMS stöder följande bildformat för omslagsbilder till mappar och spellistor:
 
 - `webp`
 - `png`
-- `jpeg`
+- "jpeg".
 - `jpg`
-- `bmp`
+- "bmp".
 - `gif`
 
-## Folder
+## Mapp
 
-To set artwork for a folder, place an image file named `folder.ext` inside that folder.
+Om du vill ge en mapp en omslagsbild lägger du en bildfil med namnet `folder.ext` i mappen.
 
-Replace `.ext` with one of the supported extensions.
+Ersätt `.ext` med en filändelse som stöds.
 
-Examples:
+Exempel:
 
 - `folder.webp`
 - `folder.jpg`
 - `folder.png`
 
-### Use existing filenames such as `cover.jpg`
+### Använd befintliga filnamn som `cover.jpg`
 
-You can define alternative names for folder artwork. To look for
-`cover.jpg` or `front.png`, add this line to `UMS.conf` in your UMS profile folder, then restart UMS.
+Du kan ange alternativa filnamn för mapparnas omslagsbilder. Om du vill att UMS ska leta efter `cover.jpg` eller `front.png` lägger du till följande rad
+i `UMS.conf` i din profilmapp och startar sedan om UMS.
 
 ```ini
 folder_thumbnail_names = cover, front
 ```
 
-Enter the names without file extensions and separate them with commas. Matching ignores
-capitalization, so `cover` also matches `Cover.JPG`.
+Ange namnen utan filtillägg och separera dem med kommatecken. Sökningen skiljer inte på stora och små bokstäver.
+Därför matchar `cover` också `Cover.JPG`.
 
-With this setting, UMS looks for `folder.*` first, then `cover.*`, then `front.*`, and finally
-supported images with `albumart` in the filename. Leave the setting empty to use the standard
-folder artwork lookup.
+Med den här inställningen söker UMS först efter `folder.*`, sedan efter `cover.*` och därefter efter `front.*`. Sist söker UMS efter
+bilder i format som stöds och med `albumart` i filnamnet. Lämna inställningen tom om du vill att UMS ska använda det vanliga sättet
+att söka efter mappens omslagsbild.
 
-The selected image can also serve as fallback artwork for tracks in the folder and for local
-playlists in the same directory.
+Mappens bild kan också användas för spår och lokala spellistor i samma mapp
+om de saknar egna omslagsbilder.
 
-## Playlists
+## Spellistor
 
-To set artwork for a playlist, use the same base filename as the playlist file.
+Ge omslagsbilden och spellistfilen samma namn före filändelsen.
 
-Example:
+Exempel:
 
-- Playlist file: `Jazz.m3u8`
-- Artwork file: `Jazz.jpg` (or `Jazz.webp`, `Jazz.png`, and so on)
+- Spellistfil: `Jazz.m3u8`
+- Bildfil: `Jazz.jpg` (eller `Jazz.webp`, `Jazz.png` och så vidare)
 
-For a local playlist, UMS checks these sources in order.
+För en lokal spellista söker UMS efter en bild i följande ordning.
 
-1. An image with exactly the same base filename as the playlist, such as `Jazz.jpg` for `Jazz.m3u8`.
-2. Artwork assigned to that playlist through a compatible control point.
-3. The directory's artwork, which can come from `folder.*`, a name in
-   `folder_thumbnail_names`, or an `albumart` image.
+1. En bild med exakt samma namn före filändelsen som spellistan, till exempel `Jazz.jpg` för `Jazz.m3u8`.
+2. En omslagsbild som har tilldelats spellistan via en kompatibel kontrollpunkt.
+3. Mappens omslagsbild. Den kan komma från `folder.*`, ett namn i
+   `folder_thumbnail_names` eller en bild med `albumart` i filnamnet.
 
-## Example folder structure
+## Exempel på mappstruktur
 
-Use this as a reference:
+Använd detta som referens:
 
 ```text
 Music/
@@ -86,21 +86,21 @@ Music/
     `-- track01.mp3
 ```
 
-In this example:
+I det här exemplet:
 
-- `Music/folder.jpg` is the artwork for the top-level `Music` folder.
-- `Music/Jazz/folder.png` is the artwork for the `Jazz` folder.
-- `Music/Jazz/Jazz.jpg` is used for the `Jazz.m3u8` playlist.
-- `Music/Jazz/Smooth.m3u8` has no matching `Smooth.*` image, so the `Jazz` folder artwork is used.
+- `Music/folder.jpg` är omslagsbilden för den överordnade mappen `Music`.
+- `Music/Jazz/folder.png` är omslagsbilden för mappen `Jazz`.
+- `Music/Jazz/Jazz.jpg` används för spellistan `Jazz.m3u8`.
+- Det finns ingen matchande `Smooth.*`-bild för `Music/Jazz/Smooth.m3u8`. Därför används omslagsbilden för mappen `Jazz`.
 
-## Web streams inside a playlist
+## Webbströmmar i en spellista
 
-The naming rules above work because there is a file to put the image next to. An internet radio
-station or any other web address listed in a playlist has no such file, so it needs a different way
-to carry its artwork: a `#EXTIMG:` line that points at the picture.
+Namnreglerna ovan fungerar eftersom det finns en fil att lägga bilden bredvid. För en internetradiostation eller en annan webbadress i en spellista finns ingen lokal fil
+att lägga bilden bredvid. Ange då omslagsbilden på en rad med `#EXTIMG:`
+som pekar på bilden.
 
-Put the line directly **above** the entry it belongs to, the same way `#EXTINF:` works. It applies to
-the next entry only, so each stream gets its own line:
+Sätt raden direkt **ovanför** posten den tillhör, på samma sätt som `#EXTINF:` fungerar. Raden gäller bara nästa post.
+Varje ström behöver därför en egen rad:
 
 ```text
 #EXTM3U
@@ -113,23 +113,23 @@ http://stream.example.com/jazz.mp3
 http://stream.example.com/rock.mp3
 ```
 
-UMS downloads the image once, stores it, and uses it for that stream from then on. It does not fetch
-it again on every start.
+UMS laddar ner bilden en gång, sparar den och använder den sedan för strömmen. Bilden behöver alltså inte hämtas
+varje gång UMS startas.
 
-What the line accepts:
+Vad du kan ange på raden:
 
-- An **absolute** address. `https://example.com/cover.png` works, `cover.png` and `../art/cover.png`
-  do not — a relative path is ignored and the stream keeps the default image.
-- A `data:` URI, if you would rather keep the picture inside the playlist file than host it somewhere.
-- Only `.m3u` and `.m3u8` playlists. Other playlist formats have no place to put the line.
+- En **absolut** adress. `https://example.com/cover.png` fungerar, men `cover.png` och `../art/cover.png` är relativa sökvägar.
+  Om du anger en sådan sökväg ignoreras den och strömmen behåller standardbilden.
+- En URI med schemat `data:` om du vill lagra bilden i själva spellistfilen.
+- Funktionen stöds bara för spellistor i formaten `.m3u` och `.m3u8`. I andra spellistformat går det inte att lägga in en sådan rad.
 
-Capitalization of the directive itself does not matter, `#EXTIMG:` and `#extimg:` both work.
+Direktivet kan skrivas med stora eller små bokstäver. Både `#EXTIMG:` och `#extimg:` fungerar.
 
-### Letting UMS write the line for you
+### Låt UMS skriva raden åt dig
 
-If your control point can set the artwork of an entry, you do not have to edit the playlist by hand.
-UMS writes the `#EXTIMG:` line into the playlist file itself, and only after it has successfully
-loaded the picture — so a broken address leaves the file untouched instead of storing a dead link.
+Om du kan välja en omslagsbild för en post via din kontrollpunkt behöver du inte redigera spellistan för hand.
+UMS lägger till raden `#EXTIMG:` i spellistfilen först när bilden har lästs in.
+Om adressen inte fungerar lämnas filen orörd.
 
-Because the artwork then lives in the playlist file rather than only in the database, it survives a
-rebuilt database and travels with the file when you copy the playlist elsewhere.
+Eftersom omslagsbilden anges direkt i spellistfilen finns hänvisningen kvar även om databasen byggs om.
+Den följer också med när du kopierar spellistan.

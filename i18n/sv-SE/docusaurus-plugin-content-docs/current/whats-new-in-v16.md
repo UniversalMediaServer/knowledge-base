@@ -2,90 +2,90 @@
 sidebar_position: 2
 ---
 
-# What's New in v16
+# Nyheter i version 16
 
-## Overview
+## Översikt
 
-The main goals for v16 were to make it easier for people to continue watching TV series, and to improve support for Internet radio.
+De viktigaste målen för version 16 var att göra det enklare att fortsätta titta på tv-serier och att förbättra stödet för internetradio.
 
-A quick overview of the changes in this version is:
-- Added a **Continue Watching** folder to the Media Library.
-- Added support for **[DI.fm (AudioAddict)](https://www.di.fm/) Events and Playlists**
-- Added **[RadioBrowser](https://www.radio-browser.info/)** support for finding and adding radio stations to server side playlists.
-- Added support for **3-box configuration**
-- Added support for **liking/rating** and **updating album art** for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
-- Added support for **updating renderers** about specific files and containers that have changed
-- Increased startup performance by **~95%**, as well as server responsiveness while scanning files
-- Improved **server responsiveness** while scanning files
-- Modernized the codebase by updating **8 major dependency versions**
+Några nyheter i versionen:
+- Mediebiblioteket har fått mappen **Fortsätt titta**.
+- Stöd för **evenemang och spellistor från [DI.fm (AudioAddict)](https://www.di.fm/)**.
+- Med **[RadioBrowser](https://www.radio-browser.info/)** kan du hitta radiostationer och lägga till dem i spellistor på servern.
+- Stöd för **system med tre enheter**.
+- Du kan nu **gilla och betygsätta** alla slags medier och **byta omslagsbilder** för exempelvis videor, spellistor och mappar via uppspelningsenheter och mediespelare. Tidigare var det bara möjligt för ljud.
+- UMS **meddelar uppspelningsenheterna** vilka filer och behållare som har ändrats.
+- Prestandan vid start har förbättrats med **cirka 95 %**, och servern svarar snabbare medan filer genomsöks.
+- **Servern svarar snabbare** under genomsökningen av filer.
+- Åtta beroenden har uppdaterats till **nya huvudversioner**.
 
-## New features
+## Nya funktioner
 
-### Continue Watching folder
+### Mappen Fortsätt titta
 
-It shows all videos that are in progress, as well as the next episodes for in-progress TV series, ordered by most recently played.
+Här visas alla videor du börjat titta på samt nästa avsnitt av de serier du följer. Det senast spelade visas först.
 
-The contents of the folder - and the contents of the TV series folders within it - are dynamic.
+Innehållet i både huvudmappen och undermapparna för tv-serier uppdateras automatiskt.
 
-So if you are up-to-date on your TV series, its folder will disappear, and then when a new episode is added it will reappear.
+När du har sett alla tillgängliga avsnitt försvinner seriens mapp. Den visas igen när ett nytt avsnitt läggs till.
 
-The first episode in each TV series folder is the one you are up to; if you're half way through episode S01E02 you will see that, and when it is fully played you'll see S01E03 if it exists.
+Det första avsnittet i varje seriemapp är det du ska fortsätta med. Om du har sett halva S01E02 visas det avsnittet. När du har sett klart det visas S01E03, om det finns.
 
-![a video showing the Continue Watching folder](@site/docs/img/whats-new-in-v16-continue-watching.gif)
+![en video som visar mappen Fortsätt titta](@site/docs/img/whats-new-in-v16-continue-watching.gif)
 
 ### DI.fm (AudioAddict)
 
-Added support for [DI.fm (AudioAddict)](https://www.di.fm/) Events and Playlists
+Stöd för evenemang och spellistor från [DI.fm (AudioAddict)](https://www.di.fm/).
 
-See our documentation for [Audio Addict](./configuration/audio-addict), [Internet Radio](./configuration/internet-radio), and the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Läs mer om [Audio Addict](./configuration/audio-addict) och [internetradio](./configuration/internet-radio), eller se videon nedan där [NextCP/2](https://sf666.github.io/nextcp2/) används:
 
-[![a video thumbnail for DI.fm](@site/docs/img/whats-new-in-v16-difm.png)](https://github.com/user-attachments/assets/61d680d0-911b-4cd6-a564-cffc51b05e83)
+[![Miniatyrbild för videon om DI.fm](@site/docs/img/whats-new-in-v16-difm.png)](https://github.com/user-attachments/assets/61d680d0-911b-4cd6-a564-cffc51b05e83)
 
 ### RadioBrowser
 
-Added [RadioBrowser](https://www.radio-browser.info/) support for finding and adding radio stations to server side playlists. Search supports:
-- Station name
-- Country
-- Language
+Med [RadioBrowser](https://www.radio-browser.info/) kan du hitta radiostationer och lägga till dem i spellistor på servern. Du kan söka efter:
+- Stationens namn
+- Land
+- Språk
 - Genre
 
-See our [RadioBrowser](./configuration/radiobrowser) documentation and the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Läs mer i [dokumentationen om RadioBrowser](./configuration/radiobrowser) eller se videon nedan med [NextCP/2](https://sf666.github.io/nextcp2/):
 
-[![a video thumbnail for RadioBrowser support](@site/docs/img/whats-new-in-v16-radiobrowser.png)](https://github.com/user-attachments/assets/38193429-f478-4284-aa67-de2fd5a3da6e)
+[![Miniatyrbild för videon om RadioBrowser](@site/docs/img/whats-new-in-v16-radiobrowser.png)](https://github.com/user-attachments/assets/38193429-f478-4284-aa67-de2fd5a3da6e)
 
-### 3-box Configuration
+### System med tre enheter
 
-Added support for running in 3-box mode, which is when there are 3 devices (boxes) involved in playback:
-1. The server (UMS)
-2. A control point (often a phone or browser interface)
-3. A renderer / media player
+UMS kan nu användas i ett system där uppspelningen är fördelad på tre enheter:
+1. Servern (UMS)
+2. En kontrollpunkt (ofta en mobilapp eller ett webbgränssnitt)
+3. En uppspelningsenhet eller mediespelare
 
-See [Two-Box and Three-Box Setups](./configuration/control-point-setups) for more.
+Läs mer i [System med två eller tre enheter](./configuration/control-point-setups).
 
-### Liking/rating via renderers
+### Gilla och betygsätt från uppspelningsenheter
 
-Added support for liking/rating for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
+Du kan nu gilla och betygsätta alla slags medier, exempelvis videor, spellistor och mappar, via uppspelningsenheter och mediespelare. Tidigare var det bara möjligt för ljud.
 
-See the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Se hur det fungerar i videon nedan, där [NextCP/2](https://sf666.github.io/nextcp2/) används:
 
-[![a video thumbnail for liking and rating support](@site/docs/img/whats-new-in-v16-like.png)](https://github.com/user-attachments/assets/f6c6085c-dbf0-491b-afd3-ef7bc490caaa)
+[![Miniatyrbild för videon om gillamarkeringar och betyg](@site/docs/img/whats-new-in-v16-like.png)](https://github.com/user-attachments/assets/f6c6085c-dbf0-491b-afd3-ef7bc490caaa)
 
-### Updating album art via renderers
+### Byt omslagsbilder från uppspelningsenheter
 
-Added support for updating album art for all media types (like videos, playlists, folders, etc.) via renderers and media players (before, it was only available for audio)
+Du kan nu byta omslagsbilder för alla slags medier, exempelvis videor, spellistor och mappar, via uppspelningsenheter och mediespelare. Tidigare var det bara möjligt för ljud.
 
-See the video using [NextCP/2](https://sf666.github.io/nextcp2/) below for more:
+Se hur det fungerar i videon nedan, där [NextCP/2](https://sf666.github.io/nextcp2/) används:
 
-[![a video thumbnail for updating album art](@site/docs/img/whats-new-in-v16-album-art.png)](https://github.com/user-attachments/assets/5f5739b2-77da-43d3-b7e8-a53cd938cdb8)
+[![Miniatyrbild för videon om att byta omslagsbild](@site/docs/img/whats-new-in-v16-album-art.png)](https://github.com/user-attachments/assets/5f5739b2-77da-43d3-b7e8-a53cd938cdb8)
 
-## Breaking Changes
+## Ändringar som påverkar kompatibiliteten
 
-We no longer support x86 or i586 (32-bit) architectures. This means we are not doing the following 4 releases: Linux ARMel, Linux ARMhf, Linux x86, and Windows x86.
+Vi stöder inte längre 32-bitarsarkitekturerna x86 och i586. Därför ger vi inte längre ut versioner för Linux ARMel, Linux ARMhf, Linux x86 eller Windows x86.
 
-Backups made prior to v16 will not work after v16, so if you are in the habit of maintaining backups, make sure you store your v15 one separately to the v16 one until you are confident the automatic migration worked.
+Säkerhetskopior från äldre versioner fungerar inte efter uppgraderingen till version 16. Spara kopian från version 15 separat från kopian för version 16 tills du har kontrollerat att den automatiska migreringen gick bra.
 
-## Migration
+## Migrering
 
-There are no specific migration steps to be aware of.
+Migreringen kräver inga särskilda åtgärder.
 
-As with any major update, if you want to have the ability to go back to your current version before updating, you can make a backup of your profile directory, which contains your configuration and local database. You can find the location of that directory near the top of your program logs. Look for `Profile directory: [some page]/UMS`.
+Om du vill kunna återgå till din nuvarande version kan du, som inför alla större uppdateringar, säkerhetskopiera profilkatalogen innan du uppdaterar. Den innehåller dina inställningar och din lokala databas. Sökvägen till katalogen står i början av programmets loggar. Leta efter `Profile directory: [some page]/UMS`.
