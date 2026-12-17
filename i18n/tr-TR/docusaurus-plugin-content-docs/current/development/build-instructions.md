@@ -19,7 +19,7 @@ Eğer gerekli tüm yazılım paketleri yüklüyse aşağıdaki komutlar en son k
 ```bash
 git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
-mvn package -P PACKAGENAME
+mvn package -P PAKETADI
 ```
 
 Burada `PACKAGENAME` hedef işletim sisteminin adıdır: `windows`, `macos`, `macos-arm`, `macos-pre1015` veya `linux-*`, burada `*` mimaridir; şunlardan biri: `x86`, `x86_64`, `arm64`, `armel` veya `armhf`
