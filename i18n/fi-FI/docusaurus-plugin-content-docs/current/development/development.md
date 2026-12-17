@@ -35,12 +35,12 @@ If you want to make changes to our web browser interfaces, you will also need to
 
 In VS Code, you can go into the `Command Palette` and filter on `Debug: Select and Start Debugging` and select `Launch web interface`. It will automatically reload any changes you make to the React files.
 
-With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
+Kun Java-palvelin on käynnissä, avaa komentokehoite `react-client`-kansioon ja suorita `npm i` asentaaksesi riippuvuudet. Suorita sitten komento rajapinnalle, jota haluat käyttää:
 
-- `npm run dev` starts the web settings interface.
-- `npm run dev:player` starts the web player.
+- `npm run dev` käynnistää web-asetuskäyttöliittymän.
+- `npm run dev:player` käynnistyy verkkosoittimen.
 
-Each command opens the interface in your browser and reloads it when you edit the React files.
+Jokainen komento avaa käyttöliittymän selaimessasi ja lataa sen uudelleen, kun muokkaat React-tiedostoja.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -79,7 +79,7 @@ You can build UMS from Eclipse:
 
 - Create a new run configuration under "Run > Run Configurations...", right
   mouse button on "Maven Build", select "New", Name: `Build UMS`, Goals:
-  `package`. Select the tab "JRE" and add the VM argument
+  `package`. Valitse välilehti "JRE" ja lisää VM argumentti
   `-Xmx1500m`. Finally, press the "Apply" button.
 
 You will want to run UMS from Eclipse while developing. This is how you do it:
@@ -87,7 +87,7 @@ You will want to run UMS from Eclipse while developing. This is how you do it:
 - Create a new run configuration under "Run > Run Configurations...", right
   mouse button on "Maven Build", select "New", Name: `Run UMS`, Base
   directory: `${project_loc}`, Goals: "test", Profiles: `run-from-eclipse`.
-  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
+  Valitse välilehti "JRE" ja lisää VM argumentti `-Xmx1500m`.
   Finally, press the "Apply" button.
 
 You are now ready to start developing!
