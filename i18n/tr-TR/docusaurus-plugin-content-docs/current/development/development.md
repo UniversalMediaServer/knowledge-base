@@ -33,9 +33,12 @@ Eğer web tarayıcı arayüzlerimizde değişiklik yapmak istiyorsanız, TypeScr
 
 VS Kodunda, `Komut Paleti`’ne gidebilir ve `Hata Ayıklama: Hata Ayıklamayı Seç ve Başlat`’ta süzebilir ve `Web arayüzünü başlat`’ı seçebilirsiniz. React dosyalarında yaptığınız değişiklikleri otomatik olarak yeniden yükleyecektir.
 
-Elle bir iş akışı için `react-client` klasörüne gidebilir ve gerekli bağımlılıkları indirmek için `yarn` komutunu çalıştırabilirsiniz. Daha sonra web oynatıcısını tarayıcıda açacak ve yaptığınız kod değişikliklerini otomatik olarak derleyecek olan `yarn dev` komutunu çalıştırın.
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-Web ayarları arayüzü için `react-client/package.json` dosyasını açabilir ve proksi bağlantı noktasını `9002`’den `9001`’e değiştirebilirsiniz. Artık `yarn dev`, web oynatıcısı yerine web ayarlarına hizmet etmelidir.
+- `npm run dev` starts the web settings interface.
+- `npm run dev:player` starts the web player.
+
+Each command opens the interface in your browser and reloads it when you edit the React files.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -69,15 +72,15 @@ You can build UMS from Eclipse:
 
 - Create a new run configuration under "Run > Run Configurations...", right
   mouse button on "Maven Build", select "New", Name: `Build UMS`, Goals:
-  `package`. Select the tab "JRE" and add the following VM arguments
-  `-Xmx1500m -XX:MaxPermSize=256m`. Finally, press the "Apply" button.
+  `package`. Select the tab "JRE" and add the VM argument
+  `-Xmx1500m`. Finally, press the "Apply" button.
 
 You will want to run UMS from Eclipse while developing. This is how you do it:
 
 - Create a new run configuration under "Run > Run Configurations...", right
   mouse button on "Maven Build", select "New", Name: `Run UMS`, Base
   directory: `${project_loc}`, Goals: "test", Profiles: `run-from-eclipse`.
-  Select the tab "JRE" and add VM arguments `-Xmx1500m -XX:MaxPermSize=256m`.
+  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
   Finally, press the "Apply" button.
 
 You are now ready to start developing!

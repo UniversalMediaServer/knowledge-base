@@ -35,9 +35,12 @@ Als u wijzigingen wilt aanbrengen in onze webbrowserinterfaces, moet u ook de Re
 
 In VS Code kun je naar de `Command Palette` gaan en filteren op `Debug: Selecteer en Start Debugging` en selecteer `Start web interface`. Het zal alle wijzigingen die u aanbrengt in de React bestanden automatisch herladen.
 
-Voor een handmatige workflow, kunt u naar de `react-client` map gaan en `yarn` starten om de benodigde afhankelijkheden te downloaden. Voer dan `yarn dev` uit die de webspeler in de browser moet openen en automatisch codewijzigingen moet compileren.
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-Voor de webinstellingen interface kunt u `react-client/package.json` openen en de proxypoort veranderen van `9002` naar `9001`. Nu `yarn dev` moet de webinstellingen gebruiken in plaats van de webspeler.
+- `npm run dev` starts the web settings interface.
+- `npm run dev:player` starts the web player.
+
+Each command opens the interface in your browser and reloads it when you edit the React files.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -76,15 +79,15 @@ U kunt UMS bouwen vanuit Eclipse:
 
 - Maak een nieuwe run configuratie onder "Run > Configuraties uitvoeren...", rechter
   muisknop op "Maven Build", selecteer "Nieuw", Naam: `Build UMS`, Goals:
-  `package`. Selecteer het tabblad "JRE" en voeg de volgende VM argumenten toe
-  `-Xmx1500m -XX:MaxPermSize=256m`. Druk tenslotte op de knop "Toepassen".
+  `package`. Select the tab "JRE" and add the VM argument
+  `-Xmx1500m`. Druk tenslotte op de knop "Toepassen".
 
 Je wilt UMS uitvoeren vanaf Eclipse tijdens de ontwikkeling. Zo doe je het:
 
 - Maak een nieuwe run configuratie onder "Run > Configuratie Uitvoeren... , rechter
   muisknop op "Maven Build", selecteer "Nieuw", Naam: `Run UMS`, Basis
   directory: `${project_loc}`, Bestemming: "test", Profiles: `run-from-eclipse`.
-  Selecteer het tabblad "JRE" en voeg VM-argumenten "-Xmx1500m -XX:MaxPermSize=256m" toe.
+  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
   Druk tenslotte op de knop "Toepassen".
 
 Je bent nu klaar om te beginnen met ontwikkelen!

@@ -33,9 +33,12 @@ Om du vill ändra webbgränssnitten behöver du också köra React-servern, som 
 
 Öppna kommandopaletten (`Command Palette`) i VS Code, sök efter `Debug: Select and Start Debugging` och välj `Launch web interface`. När du ändrar React-filerna läses de automatiskt in på nytt.
 
-Om du vill göra detta manuellt kan du gå till mappen `react-client` och köra `yarn` för att hämta de beroenden som behövs. Kör sedan `yarn dev`. Då öppnas webbspelaren i webbläsaren och dina kodändringar kompileras automatiskt.
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-Om du vill arbeta med inställningarna i webbgränssnittet kan du öppna `react-client/package.json` och ändra proxyporten från `9002` till `9001`. Nu bör `yarn dev` visa webbinställningarna i stället för webbspelaren.
+- `npm run dev` starts the web settings interface.
+- `npm run dev:player` starts the web player.
+
+Each command opens the interface in your browser and reloads it when you edit the React files.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -60,12 +63,13 @@ Kontrollera att projektet nu versionshanteras med Git. Högerklicka på projekte
 
 Du kan bygga UMS från Eclipse:
 
-- Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Build UMS` som namn och `package` under ”Goals”. Öppna fliken ”JRE” och lägg till följande VM-argument: `-Xmx1500m -XX:MaxPermSize=256m`. Klicka till sist på ”Apply”.
+- Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Build UMS` som namn och `package` under ”Goals”. Select the tab "JRE" and add the VM argument
+  `-Xmx1500m`. Klicka till sist på ”Apply”.
 
 Under utvecklingen kan du även köra UMS direkt från Eclipse. Så här gör du:
 
 - Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Run UMS` som namn, `${project_loc}` under ”Base directory”, ”test” under ”Goals” och `run-from-eclipse` under ”Profiles”.
-  Öppna fliken ”JRE” och lägg till VM-argumenten `-Xmx1500m -XX:MaxPermSize=256m`.
+  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
   Klicka till sist på ”Apply”.
 
 Nu kan du börja utveckla!

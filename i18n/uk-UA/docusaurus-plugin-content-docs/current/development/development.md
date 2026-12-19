@@ -35,9 +35,12 @@ GitHub значно спрощує розробникам створення в�
 
 У VS Code можете перейти до `Command Palette`, відфільтрувати за `Debug: Select and Start Debugging` та обрати `Launch web interface`. Він автоматично оновлюватиме усі зміни, які ви вноситимете у файли React.
 
-Для ручної обробки можна перейти до теки `react-client` і запустити `yarn`, аби завантажити необхідні модулі. Далі просто запустіть команду `yarn dev` – вона відкриє вебпрогравач у браузері та автоматично скомпілює всі зміни, внесені вами в код.
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-Щоб налаштувати параметри вебінтерфейсу, відкрийте файл `react-client/package.json` і змініть порт проксі з `9002` на `9001`. Тепер команда `yarn dev` має запускати вебінтерфейс налаштувань замість вебпрогравача.
+- `npm run dev` starts the web settings interface.
+- `npm run dev:player` starts the web player.
+
+Each command opens the interface in your browser and reloads it when you edit the React files.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -70,14 +73,15 @@ GitHub значно спрощує розробникам створення в�
 Ви можете зібрати UMS за допомогою Eclipse:
 
 - Створіть нову конфігурацію запуску в меню «Run → Run Configurations...», клацніть
-  правою кнопкою миші на «Maven Build», оберіть «New», назва: `Build UMS`, цілі: `package`. Перейдіть до вкладки «JRE» та додайте такі аргументи віртуальної машини: `-Xmx1500m -XX:MaxPermSize=256m`. Наостанок натисніть кнопку «Apply».
+  правою кнопкою миші на «Maven Build», оберіть «New», назва: `Build UMS`, цілі: `package`. Select the tab "JRE" and add the VM argument
+  `-Xmx1500m`. Наостанок натисніть кнопку «Apply».
 
 Під час розробки вам, ймовірно, знадобиться запускати UMS з Eclipse. Ось як це можна робити:
 
 - Створіть нову конфігурацію запуску в меню «Run → Run Configurations...», клацніть
   правою кнопкою миші на «Maven Build», виберіть «New», назва: `Run UMS`, базовий
   каталог: `${project_loc}`, цілі: «test», профілі: `run-from-eclipse`.
-  Перейдіть до вкладки «JRE» та додайте такі аргументи віртуальної машини: `-Xmx1500m -XX:MaxPermSize=256m`.
+  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
   Наостанок натисніть кнопку «Apply».
 
 Тепер ви готові розпочати розробку!

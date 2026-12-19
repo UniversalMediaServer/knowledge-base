@@ -16,7 +16,7 @@ _Важлива примітка:_ попередньо скомпільован
 Якщо всі необхідні програмні пакети встановлено, за допомогою наведених нижче команд можна завантажити найновіші вихідні коди та зібрати UMS:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -67,7 +67,7 @@ mvn package -P PACKAGENAME
 ## 5. Завантажте вихідний код UMS
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 

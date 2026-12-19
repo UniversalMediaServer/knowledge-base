@@ -33,9 +33,12 @@ Ak chcete upravovať webové rozhrania, musíte spustiť aj server React, ktorý
 
 Vo VS Code otvorte `Command Palette`, vyhľadajte `Debug: Select and Start Debugging` a vyberte `Launch web interface`. Zmeny v súboroch React sa budú automaticky načítavať.
 
-Pri ručnom postupe prejdite do priečinka `react-client` a spustením `yarn` stiahnite potrebné závislosti. Potom spustite `yarn dev`. Mal by otvoriť webový prehrávač v prehliadači a automaticky kompilovať zmeny kódu.
+With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
 
-Pre webové rozhranie nastavení otvorte `react-client/package.json` a zmeňte port proxy z `9002` na `9001`. Príkaz `yarn dev` by teraz mal poskytovať webové nastavenia namiesto webového prehrávača.
+- `npm run dev` starts the web settings interface.
+- `npm run dev:player` starts the web player.
+
+Each command opens the interface in your browser and reloads it when you edit the React files.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -60,12 +63,13 @@ Overte, že projekt je teraz spravovaný Gitom. Po kliknutí pravým tlačidlom 
 
 UMS môžete zostaviť priamo z Eclipse:
 
-- V ponuke „Run > Run Configurations...“ vytvorte novú konfiguráciu: pravým tlačidlom kliknite na „Maven Build“ a vyberte „New“. Ako Name zadajte `Build UMS` a ako Goals `package`. Vyberte kartu „JRE“ a pridajte nasledujúce argumenty virtuálneho stroja: `-Xmx1500m -XX:MaxPermSize=256m`. Nakoniec kliknite na tlačidlo „Apply“.
+- V ponuke „Run > Run Configurations...“ vytvorte novú konfiguráciu: pravým tlačidlom kliknite na „Maven Build“ a vyberte „New“. Ako Name zadajte `Build UMS` a ako Goals `package`. Select the tab "JRE" and add the VM argument
+  `-Xmx1500m`. Nakoniec kliknite na tlačidlo „Apply“.
 
 Počas vývoja budete chcieť spúšťať UMS priamo z Eclipse. Postup je nasledujúci:
 
 - V ponuke „Run > Run Configurations...“ vytvorte novú konfiguráciu: pravým tlačidlom kliknite na „Maven Build“ a vyberte „New“. Nastavte Name na `Run UMS`, Base directory na `${project_loc}`, Goals na „test“ a Profiles na `run-from-eclipse`.
-  Vyberte kartu „JRE“ a pridajte argumenty virtuálneho stroja `-Xmx1500m -XX:MaxPermSize=256m`.
+  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
   Nakoniec kliknite na tlačidlo „Apply“.
 
 Teraz môžete začať vyvíjať!

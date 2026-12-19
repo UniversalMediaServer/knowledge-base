@@ -18,7 +18,7 @@ Als alle benodigde softwarepakketten zijn geïnstalleerd, zullen de volgende com
 de nieuwste broncode downloaden en UMS compileren:
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 mvn package -P PACKAGENAME
 ```
@@ -69,7 +69,7 @@ Niets te doen.
 ## 5. Download de UMS broncode
 
 ```bash
-git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git
+git clone https://github.com/UniversalMediaServer/UniversalMediaServer.git universalmediaserver
 cd universalmediaserver
 ```
 
