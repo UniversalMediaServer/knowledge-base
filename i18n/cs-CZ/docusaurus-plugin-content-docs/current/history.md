@@ -123,7 +123,7 @@ Již není třeba instalovat Javu!
 
 ### v8 (2019-03-29)
 
-Tato verze přidala kartu Sdílený obsah, která usnadnila přehrávání streamovaného webového obsahu, například video podcastů, podcastů, internetových rádií a kanálů YouTube.
+Tato verze přidala kartu Sdílený obsah, která usnadnila přehrávání streamovaného webového obsahu, například videopodcastů, podcastů, internetových rádií a kanálů YouTube.
 
 [Více informací v oznámení vydání](https://www.universalmediaserver.com/forum/viewtopic.php?t=13523)
 
@@ -157,7 +157,7 @@ Přidali jsme také první podporu metadat IMDb, ale vlastní API jsme ještě n
 
 ### v4 (2014-07-25)
 
-Bylo přidáno první webové rozhraní, konečně jsme UMS komunitě umožnili přístup k obsahu prostřednictvím jejich webových prohlížečů!
+Přidali jsme první webové rozhraní. Uživatelé UMS tak konečně získali přístup k obsahu přímo z webového prohlížeče!
 
 Přidali jsme také podporu odesílání médií na jiná zařízení (casting) a možnost překódování zvuku do AAC.
 
