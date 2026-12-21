@@ -37,10 +37,10 @@ audio_likes_visible_root = TRUE
 
 UMS uvádí hodnocení mezi vlastnostmi, podle kterých lze vyhledávat, takže se na ně může řídicí bod dotazovat stejně jako na název nebo interpreta. Dotaz na vše s hodnocením pěti hvězdiček najde obsah zobrazovaný ve složce Moje alba; fungují i ostatní hodnoty.
 
-Vyhledávání hledá **přesnou** hodnotu. Jedním dotazem nelze požádat o „čtyři hvězdičky nebo více“. Řídicí bod, který takový filtr nabízí, se musí na každou hodnotu zeptat zvlášť a výsledky sám spojit.
+Hodnocení se musí **přesně** shodovat se zadanou hodnotou. Jedním dotazem nelze požádat o „čtyři hvězdičky nebo více“. Řídicí bod, který takový filtr nabízí, se musí na každou hodnotu zeptat zvlášť a výsledky sám spojit.
 
 Hodnocení se čtou z databáze, takže vyhledávání najde i položky, které nemají hodnocení uložené v souboru, například rozhlasové stanice.
 
 ## Zálohování hodnocení
 
-Protože hodnocení i označení oblíbených položek jsou uloženy v databázi, vyplatí se je zálohovat před jakýmkoli zásadním zásahem do databáze. UMS je umí exportovat i znovu importovat, což umožňuje také jejich přenesení do jiné instalace. Akce, které k tomu řídicí bod používá, jsou uvedeny v části [Služba UPnP v UMS](./ums-extended-service).
+UMS ukládá hodnocení i označení oblíbených položek do databáze. Před každým zásadním zásahem do databáze se proto vyplatí tyto údaje zálohovat. UMS je umí exportovat i znovu importovat, což umožňuje také jejich přenesení do jiné instalace. Akce, které k tomu řídicí bod používá, jsou uvedeny v části [Služba UPnP v UMS](./ums-extended-service).
