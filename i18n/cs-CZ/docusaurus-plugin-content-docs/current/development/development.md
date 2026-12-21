@@ -33,12 +33,12 @@ Pokud chcete upravovat naše webová rozhraní, musíte spustit také server Rea
 
 Ve VS Code otevřete `Command Palette`, vyhledejte `Debug: Select and Start Debugging` a vyberte `Launch web interface`. Změny v souborech Reactu se budou automaticky znovu načítat.
 
-With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
+Za běhu serveru Java otevřete ve složce `react-client` terminál a příkazem `npm i` nainstalujte závislosti. Poté spusťte příkaz pro rozhraní, na kterém chcete pracovat:
 
-- `npm run dev` starts the web settings interface.
-- `npm run dev:player` starts the web player.
+- Příkaz `npm run dev` spustí webové rozhraní pro nastavení.
+- Příkaz `npm run dev:player` spustí webový přehrávač.
 
-Each command opens the interface in your browser and reloads it when you edit the React files.
+Každý z těchto příkazů otevře příslušné rozhraní v prohlížeči a při změně souborů Reactu ho znovu načte.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -63,13 +63,13 @@ Ověřte, že váš projekt je nyní pod kontrolou Gitu. Klikněte pravým tlač
 
 UMS můžete sestavit přímo z Eclipse:
 
-- V nabídce „Run > Run Configurations...“ vytvořte novou konfiguraci: klikněte pravým tlačítkem na „Maven Build“, zvolte „New“, do pole „Name“ zadejte `Build UMS` a do pole „Goals“ zadejte `package`. Select the tab "JRE" and add the VM argument
+- V nabídce „Run > Run Configurations...“ vytvořte novou konfiguraci: klikněte pravým tlačítkem na „Maven Build“, zvolte „New“, do pole „Name“ zadejte `Build UMS` a do pole „Goals“ zadejte `package`. Na kartě „JRE“ přidejte argument JVM
   `-Xmx1500m`. Nakonec stiskněte tlačítko „Apply“.
 
 Při vývoji budete chtít spustit UMS z Eclipse. Postupujte takto:
 
 - V nabídce „Run > Run Configurations...“ vytvořte novou konfiguraci: klikněte pravým tlačítkem na „Maven Build“ a zvolte „New“. Nastavte „Name“ na `Run UMS`, „Base directory“ na `${project_loc}`, „Goals“ na „test“ a „Profiles“ na `run-from-eclipse`.
-  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
+  Na kartě „JRE“ přidejte argument JVM `-Xmx1500m`.
   Nakonec stiskněte tlačítko „Apply“.
 
 Nyní můžete začít vyvíjet!
