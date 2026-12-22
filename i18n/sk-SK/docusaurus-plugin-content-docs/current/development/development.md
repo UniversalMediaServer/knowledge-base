@@ -33,7 +33,7 @@ Ak chcete upravovať webové rozhrania, musíte spustiť aj server React, ktorý
 
 Vo VS Code otvorte `Command Palette`, vyhľadajte `Debug: Select and Start Debugging` a vyberte `Launch web interface`. Zmeny v súboroch React sa budú automaticky načítavať.
 
-With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
+Keď je server Java spustený, otvorte terminál v priečinku `react-client` a príkazom `npm i` nainštalujte závislosti. Then run the command for the interface you want to work on:
 
 - `npm run dev` starts the web settings interface.
 - `npm run dev:player` starts the web player.
