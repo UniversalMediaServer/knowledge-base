@@ -7,7 +7,7 @@ Om du bara vill använda Universal Media Server behöver du inte följa stegen n
 
 Följande programvarupaket krävs:
 
-- Java JDK 17 (JRE räcker inte)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -35,9 +35,15 @@ De färdiga filerna finns i katalogen ”target”:
 
 Först måste all nödvändig programvara installeras:
 
-## 1. Ladda ner och installera Java JDK 17
+## 1. Set up Java
 
-Se https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Ladda ner och installera Git
 
@@ -85,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Ersätt `PACKAGENAME` med målplattformen: `windows`, `macos`, `macos-arm`, `macos-pre1015` eller `linux-*`. För Linux ersätter du `*` med processorarkitekturen: `x86`, `x86_64`, `arm64`, `armel` eller `armhf`.
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 Du kan lägga till en flagga för att hoppa över nedladdningen av binärfiler. Det kan förkorta byggtiden, särskilt på Windows och Linux:
 
