@@ -7,7 +7,7 @@ _중요한 참고 사항:_:
 
 다음 소프트웨어 패키지가 필요합니다:
 
-- Java JDK 17 (JRE로는 충분하지 않습니다)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -34,9 +34,15 @@ mvn package -P PACKAGENAME
 
 먼저 필요한 모든 소프트웨어를 설치해야 합니다:
 
-## 1. Java JDK 17 다운로드 및 설치
+## 1. Set up Java
 
-https://bell-sw.com/pages/downloads/ #/java-17-lts 참조
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Git 다운로드 및 설치
 
@@ -84,7 +90,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-여기서 'PACKAGENAME'는 대상 운영 체제의 이름입니다: 'window', 'macos', 'macos-arm', 'macos-pre1015' 또는 'linux-_', 여기서 '_'는 아키텍처입니다. 'x86', 'x86_64', 'arm64', 'armel' 또는 'armhf' 중 하나입니다
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 바이너리 다운로드를 건너뛰고 싶다면 선택적 플래그를 지정할 수도 있으며, 이 플래그는 특히 Windows와 Linux에서 빌드 시간을 단축하는 데 유용할 수 있습니다:
 

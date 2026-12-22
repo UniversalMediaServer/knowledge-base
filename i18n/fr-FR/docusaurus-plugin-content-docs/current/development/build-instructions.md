@@ -7,7 +7,7 @@ Les versions précompilées de Universal Media Server peuvent être télécharg�
 
 Les progiciels suivants sont requis :
 
-- Le JDK Java 17 (le JRE ne suffit pas)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -35,9 +35,15 @@ Le résultat sera compilé dans le répertoire « target » :
 
 Tout d'abord, le logiciel requis doit être installé :
 
-## 1. Télécharger et installer Java JDK 17
+## 1. Set up Java
 
-Voir https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Télécharger et installer Git
 
@@ -85,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Où `PACKAGENAME` est le nom du système d'exploitation cible: `windows`, `macos`, `macos-arm`, `macos-pre1015` ou `linux-*`, où `*` est l'architecture ; un des : `x86`, `x86_64`, `arm64`, `armel`, ou `armhf`
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 Vous pouvez également spécifier un indicateur facultatif si vous voulez ignorer le téléchargement de binaires, qui peut être utile pour accélérer le temps de compilation, en particulier sous Windows et Linux:
 

@@ -7,7 +7,7 @@ Hotová vydání Universal Media Serveru si můžete stáhnout z http://www.univ
 
 Jsou vyžadovány následující balíčky programů:
 
-- Java JDK 17 (JRE nestačí)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -35,9 +35,15 @@ Výsledné soubory se vytvoří v adresáři „target“:
 
 Nejprve musí být nainstalován požadovaný software:
 
-## 1. Stáhněte a nainstalujte Java JDK 17
+## 1. Set up Java
 
-Viz https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Stáhněte a nainstalujte Git
 
@@ -85,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-`PACKAGENAME` označuje cílový operační systém: `windows`, `macos`, `macos-arm`, `macos-pre1015` nebo `linux-*`. Hvězdičku `*` nahraďte jednou z architektur: `x86`, `x86_64`, `arm64`, `armel` nebo `armhf`.
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 Pomocí volitelného přepínače můžete přeskočit stahování binárních souborů. To může urychlit sestavení, zejména ve Windows a Linuxu:
 

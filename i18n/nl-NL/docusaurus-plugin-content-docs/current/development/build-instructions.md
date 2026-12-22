@@ -7,7 +7,7 @@ Vooraf gebouwde Universal Media Server releases kunnen worden gedownload van: ht
 
 De volgende softwarepakketten zijn vereist:
 
-- De Java JDK 17 (de JRE is niet genoeg)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -35,9 +35,15 @@ Het resultaat zal worden opgebouwd in de "target"-map:
 
 Eerst moet alle vereiste software worden geïnstalleerd:
 
-## 1. Download en installeer de Java JDK 17
+## 1. Set up Java
 
-Zie https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Download en installeer Git
 
@@ -85,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Waar `PACKAGENAME` de naam is van het doel besturingssysteem: `windows`, `macos-arm`, `macos-pre1015` of `linux-*`, waar `*` de architectuur is; één van: `x86`, `x86_64`, `arm64`, `armel`, or `armhf`
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 Je kunt ook een optionele vlag opgeven als je het downloaden  van binaries wilt overslaan, dit kan handig kunnen zijn om de bouwtijd te versnellen, vooral op Windows en Linux:
 
