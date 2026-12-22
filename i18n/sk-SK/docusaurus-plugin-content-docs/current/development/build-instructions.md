@@ -7,7 +7,7 @@ Hotové vydania programu Universal Media Server si môžete stiahnuť z http://w
 
 Vyžadujú sa nasledujúce softvérové balíky:
 
-- The Java JDK 25 (the JRE is not enough)
+- Java JDK 25 (samotné JRE nestačí)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
