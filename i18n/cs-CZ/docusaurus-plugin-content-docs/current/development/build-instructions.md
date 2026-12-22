@@ -35,7 +35,7 @@ Výsledné soubory se vytvoří v adresáři „target“:
 
 Nejprve musí být nainstalován požadovaný software:
 
-## 1. Nastavit Java
+## 1. Nastavení Javy
 
 ### Windows & Linux
 
@@ -91,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Kde `PACKAGENAME` je název cílového operačního systému: `windows`, `macos-arm`, `macos-pre1015` nebo `linux-*`, kde `*` je architektura; jeden z: `x86_64`, `arm64`
+`PACKAGENAME` označuje cílový operační systém: `windows`, `macos`, `macos-arm`, `macos-pre1015` nebo `linux-*`. Hvězdičku `*` nahraďte označením architektury `x86_64` nebo `arm64`.
 
 Pomocí volitelného přepínače můžete přeskočit stahování binárních souborů. To může urychlit sestavení, zejména ve Windows a Linuxu:
 
