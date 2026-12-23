@@ -34,15 +34,15 @@ Výsledok zostavenia bude v priečinku „target“:
 
 Najprv nainštalujte všetok potrebný softvér:
 
-## 1. Set up Java
+## 1. Nastavenie Javy
 
-### Windows & Linux
+### Windows a Linux
 
-Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+Nainštalujte príslušnú verziu JDK zo stránky https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ### macOS
 
-Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+Nainštalujte príslušné verzie JDK **aj** JRE zo stránky https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Stiahnite a nainštalujte Git
 
@@ -90,7 +90,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
+`PACKAGENAME` označuje cieľový operačný systém: `windows`, `macos`, `macos-arm`, `macos-pre1015` alebo `linux-*`. Hviezdičku `*` nahraďte označením architektúry `x86_64` alebo `arm64`.
 
 Môžete tiež pridať voliteľný parameter, ktorý preskočí sťahovanie binárnych súborov. To môže zrýchliť zostavenie, najmä v systémoch Windows a Linux:
 
