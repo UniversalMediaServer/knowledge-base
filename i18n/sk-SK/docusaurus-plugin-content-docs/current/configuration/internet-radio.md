@@ -59,7 +59,7 @@ Ak váš ovládací bod umožňuje počas počúvania zmeniť poradie, môže t�
 
 ## Stanice Audio Addict
 
-Stanice siete Audio Addict Network neposielajú názvy skladieb v samotnom prúde. UMS si namiesto toho vyžiada aktuálnu skladbu od služby a odovzdá ju rovnakým spôsobom, takže navonok je správanie rovnaké.
+Stanice siete Audio Addict Network neposielajú názvy skladieb v samotnom prúde. UMS si namiesto toho od služby vyžiada údaje o aktuálnej skladbe a odovzdá ich rovnakým spôsobom, takže navonok sa správa rovnako.
 
 ```
 # Posielať názvy práve prehrávaných skladieb staníc Audio Addict. Predvolene zapnuté.
