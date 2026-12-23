@@ -35,12 +35,12 @@ Als u wijzigingen wilt aanbrengen in onze webbrowserinterfaces, moet u ook de Re
 
 In VS Code kun je naar de `Command Palette` gaan en filteren op `Debug: Selecteer en Start Debugging` en selecteer `Start web interface`. Het zal alle wijzigingen die u aanbrengt in de React bestanden automatisch herladen.
 
-With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
+Als de Java server draait, open een terminal in de `react-client` map en voer `npm i` uit om de dependencies te installeren. Voer vervolgens de opdracht uit voor de interface waar je aan wilt werken:
 
-- `npm run dev` starts the web settings interface.
-- `npm run dev:player` starts the web player.
+- `npm run dev` start de webinstellingen interface.
+- `npm run dev:player` start de webspeler.
 
-Each command opens the interface in your browser and reloads it when you edit the React files.
+Elke opdracht opent de interface in uw browser en laadt deze opnieuw op wanneer u de React bestanden bewerkt.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -79,7 +79,7 @@ U kunt UMS bouwen vanuit Eclipse:
 
 - Maak een nieuwe run configuratie onder "Run > Configuraties uitvoeren...", rechter
   muisknop op "Maven Build", selecteer "Nieuw", Naam: `Build UMS`, Goals:
-  `package`. Select the tab "JRE" and add the VM argument
+  `package`. Selecteer het tabblad "JRE" en voeg het VM argument toe
   `-Xmx1500m`. Druk tenslotte op de knop "Toepassen".
 
 Je wilt UMS uitvoeren vanaf Eclipse tijdens de ontwikkeling. Zo doe je het:
@@ -87,7 +87,7 @@ Je wilt UMS uitvoeren vanaf Eclipse tijdens de ontwikkeling. Zo doe je het:
 - Maak een nieuwe run configuratie onder "Run > Configuratie Uitvoeren... , rechter
   muisknop op "Maven Build", selecteer "Nieuw", Naam: `Run UMS`, Basis
   directory: `${project_loc}`, Bestemming: "test", Profiles: `run-from-eclipse`.
-  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
+  Selecteer het tabblad "JRE" en voeg het VM-argument "-Xmx1500m" toe.
   Druk tenslotte op de knop "Toepassen".
 
 Je bent nu klaar om te beginnen met ontwikkelen!
