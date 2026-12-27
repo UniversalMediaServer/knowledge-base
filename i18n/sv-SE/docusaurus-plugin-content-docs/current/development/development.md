@@ -33,12 +33,12 @@ Om du vill ändra webbgränssnitten behöver du också köra React-servern, som 
 
 Öppna kommandopaletten (`Command Palette`) i VS Code, sök efter `Debug: Select and Start Debugging` och välj `Launch web interface`. När du ändrar React-filerna läses de automatiskt in på nytt.
 
-With the Java server running, open a terminal in the `react-client` folder and run `npm i` to install the dependencies. Then run the command for the interface you want to work on:
+Med Java-servern igång öppnar du en terminal i mappen `react-client` och kör `npm i` för att installera beroendena. Kör sedan kommandot för det gränssnitt du vill arbeta med:
 
-- `npm run dev` starts the web settings interface.
-- `npm run dev:player` starts the web player.
+- `npm run dev` startar webbgränssnittet för inställningar.
+- `npm run dev:player` startar webbspelaren.
 
-Each command opens the interface in your browser and reloads it when you edit the React files.
+Varje kommando öppnar gränssnittet i webbläsaren och läser in det på nytt när du redigerar React-filerna.
 
 ### [Eclipse](http://www.eclipse.org/downloads/)
 
@@ -63,13 +63,13 @@ Kontrollera att projektet nu versionshanteras med Git. Högerklicka på projekte
 
 Du kan bygga UMS från Eclipse:
 
-- Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Build UMS` som namn och `package` under ”Goals”. Select the tab "JRE" and add the VM argument
+- Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Build UMS` som namn och `package` under ”Goals”. Välj fliken ”JRE” och lägg till VM-argumentet
   `-Xmx1500m`. Klicka till sist på ”Apply”.
 
 Under utvecklingen kan du även köra UMS direkt från Eclipse. Så här gör du:
 
 - Gå till ”Run > Run Configurations...”, högerklicka på ”Maven Build” och välj ”New”. Ange `Run UMS` som namn, `${project_loc}` under ”Base directory”, ”test” under ”Goals” och `run-from-eclipse` under ”Profiles”.
-  Select the tab "JRE" and add the VM argument `-Xmx1500m`.
+  Välj fliken ”JRE” och lägg till VM-argumentet `-Xmx1500m`.
   Klicka till sist på ”Apply”.
 
 Nu kan du börja utveckla!
