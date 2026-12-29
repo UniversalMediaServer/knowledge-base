@@ -1,8 +1,6 @@
 # Változásértesítések
 
-When something in your library changes, connected apps should notice without you pressing refresh —
-and without asking UMS every few seconds whether anything happened. UPnP solves this with
-subscriptions: an app registers its interest once, and UMS tells it when there is news.
+Ha valami megváltozik a médiatáradban, a csatlakoztatott alkalmazásoknak frissítés gomb megnyomása nélkül is értesülniük kell róla — anélkül, hogy néhány másodpercenként megkérdeznék az UMS-t, történt-e valami. Az UPnP ezt feliratkozásokkal oldja meg: az alkalmazás egyszer jelzi, hogy értesítéseket szeretne kapni, az UMS pedig szól neki, ha újdonság történik.
 
 Ez mindkét irányban működik, és a két irány külön-külön szabályozható.
 
@@ -13,7 +11,7 @@ A médiatár változásakor az UMS kétféle információt tesz közzé:
 - egy **számlálót**, amely minden változáskor növekszik, jelezve a feliratkozónak, hogy történt valami
 - a **megváltozott tárolók listáját**, amely megmutatja, pontosan mi változott
 
-The second one is what keeps things quick. An app that learns only "something changed" has to
+Ez mindkét irányban működik, és a két irány külön-külön szabályozható. An app that learns only "something changed" has to
 reload; one that learns "this folder changed" reloads that folder and leaves the rest alone.
 
 Both are announced at most a few times per second. A scan that imports a thousand files therefore
