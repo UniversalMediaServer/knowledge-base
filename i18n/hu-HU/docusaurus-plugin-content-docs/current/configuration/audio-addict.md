@@ -79,12 +79,12 @@ audio_addict_playlist_loop = FALSE
 
 ## All settings at a glance
 
-| Setting                               | Default | Purpose                                    |
-| ------------------------------------- | ------- | ------------------------------------------ |
-| `audio_addict_user`                   | —       | Your account name                          |
-| `audio_addict_pass`                   | —       | Your password                              |
-| `audio_addict_europe`                 | `TRUE`  | Prefer the European streaming server       |
-| `audio_addict_icy_metadata`           | `TRUE`  | Send live titles to the player             |
-| `audio_addict_episodes_per_container` | `20`    | Episodes per group before splitting        |
-| `audio_addict_tree_cache_ttl_minutes` | `60`    | How long show and episode lists are reused |
-| `audio_addict_playlist_loop`          | `FALSE` | Repeat a curated playlist when it ends     |
+| Setting                               | Default | Purpose                                             |
+| ------------------------------------- | ------- | --------------------------------------------------- |
+| `audio_addict_user`                   | —       | Your account name                                   |
+| `audio_addict_pass`                   | —       | Your password                                       |
+| `audio_addict_europe`                 | `TRUE`  | Prefer the European streaming server                |
+| `audio_addict_icy_metadata`           | `TRUE`  | Send live titles to the player                      |
+| `audio_addict_episodes_per_container` | `20`    | Episodes per group before splitting                 |
+| `audio_addict_tree_cache_ttl_minutes` | `60`    | How long show and episode lists are reused          |
+| `audio_addict_playlist_loop`          | `FALSE` | Válogatott lejátszási lista ismétlése a végére érve |
