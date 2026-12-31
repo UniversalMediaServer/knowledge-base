@@ -53,7 +53,7 @@ done
 
 Varje rad som skrivs ut motsvarar en artist som kommer att visas med standardikonen.
 
-Två orsaker är vanliga. Antingen saknar mappen en bild eller så skiljer sig mappnamnet från artistnamnet i taggarna. Det kan bero på en gästartist, en annan stavning eller att mappnamnet har formen _Efternamn, Förnamn_ medan taggarna har omvänd namnordning. Kontrollera först om namnen stämmer överens, så slipper du leta efter en bild som redan finns.
+Två orsaker är vanliga. Antingen saknar mappen en bild eller så skiljer sig mappnamnet från artistnamnet i taggarna. Det kan bero på en gästartist, en annan stavning eller att mappnamnet har formen _Efternamn, Förnamn_ medan taggarna har omvänd namnordning. Det andra fallet är värt att kontrollera innan du letar efter en bild som redan finns där.
 
 ## Ange artistkatalogen från kontrollpunkten
 
