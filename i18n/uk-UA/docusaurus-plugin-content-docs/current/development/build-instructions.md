@@ -6,7 +6,7 @@ _Важлива примітка:_ попередньо скомпільован
 
 Необхідні наступні програмні пакети:
 
-- Java JDK 17 (JRE буде недостатньо)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -33,9 +33,15 @@ mvn package -P PACKAGENAME
 
 Спершу необхідно встановити все потрібне ПЗ:
 
-## 1. Завантажте та встановіть Java JDK 17
+## 1. Set up Java
 
-Зверніться до → https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### Для MacOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Завантажте та встановіть Git
 
@@ -60,7 +66,7 @@ mvn package -P PACKAGENAME
 
 Нічого не потрібно робити.
 
-### Для MacOS
+### macOS
 
 Нічого не потрібно робити.
 
@@ -83,7 +89,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Де `PACKAGENAME` – це назва цільової операційної системи: `windows`, `macos`, `macos-arm`, `macos-pre1015` або `linux-*`, а `*` – одна з таких архітектур: `x86`, `x86_64`, `arm64`, `armel` або `armhf`
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 Ви також можете вказати додатковий прапорець, якщо бажаєте пропустити завантаження бінарних файлів, що може прискорити час складання, особливо в системах Windows та Linux:
 

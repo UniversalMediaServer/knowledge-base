@@ -7,7 +7,7 @@ slug: /
 
 Deze website bevat de officiële documentatie voor het gebruik van Universal Media Server.
 
-Als je geen huidige gebruiker bent en je zoekt om hem te downloaden of te beslissen of het te gebruiken je vindt [onze belangrijkste website](https://www.universalmediaserver.com) waarschijnlijk nuttig.
+Als je geen huidige gebruiker bent, en je wilt het downloaden of je wilt beslissen of je het wilt gebruiken, dan vind je [onze hoofdwebsite](https://www.universalmediaserver.com) waarschijnlijk nuttiger.
 
 Het is opgesplitst in 3 hoofdsecties: Configuratie, handleidingen en installatie.
 

@@ -1,6 +1,6 @@
-# Two-Box and Three-Box Setups
+# Két- és három eszközös felépítés
 
-UPnP knows two ways of arranging the parts of a media system, and UMS behaves differently in each.
+Az UPnP kétféle módon képes felépíteni egy médiarendszert, és az UMS mindkét esetben másképp működik.
 
 In a **two-box** setup, the device that browses your library is also the device that plays: a TV, a
 streaming box, a phone app that shows the folders and then plays the track itself. The device asking
@@ -11,20 +11,19 @@ interface — shows the library and tells a _renderer_ to play. The app never to
 only points the renderer at it. This is the arrangement typical of hi-fi streamers, where a
 dedicated device does the playing and you steer it from somewhere else.
 
-## Why UMS has to know the difference
+## Miért kell az UMS-nek ismernie a különbséget?
 
-UMS decides how to deliver a track based on what the receiving device can handle: a player that
-cannot decode FLAC gets a converted stream, one that can gets the file untouched.
+Az UMS a fogadó eszköz képességei alapján dönti el, hogyan továbbítsa a zeneszámot: az a lejátszó, amely nem képes FLAC-fájlok dekódolására, átalakított adatfolyamot kap, amelyik viszont képes rá, változatlanul kapja meg az eredeti fájlt.
 
 In a two-box setup that decision is easy, because whoever asked for the list is whoever will play.
 In a three-box setup it is not: the request for the list comes from your phone, the request for the
 audio from the streamer. Deciding on the basis of the phone would be exactly wrong — it would send
 the streamer whatever suits a phone.
 
-## How UMS tells them apart
+## Hogyan különbözteti meg ezeket az UMS?
 
 ```
-# Require accounts and sign-in. On by default.
+# Fiókok és bejelentkezés megkövetelése. Alapértelmezés szerint bekapcsolva.
 authentication_enabled = TRUE
 ```
 
@@ -41,7 +40,7 @@ Two devices sharing one address, which happens when the control point and the re
 same machine, are still told apart, because they are distinguished by what they report about
 themselves rather than by the address alone.
 
-## Choosing
+## Melyiket válaszd?
 
 Neither setting is more correct than the other; for maximum compatibility turn authentication **off**. The price is that UMS then has no accounts: there is no per-user access control, and everything it shares is visible to everything on the network that can
 reach it. If that is a concern, restrict which devices may reach UMS at all — see

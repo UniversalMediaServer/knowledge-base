@@ -69,7 +69,7 @@ Tento zápis vyžádá kód u složky nebo média, jejichž název obsahuje slov
 Libovolnou konfigurační vlastnost lze nastavit také pro jednotlivá zařízení: vytvořte vlastní konfiguraci zařízení, která přepíše výchozí nastavení UMS. Podrobnosti najdete v části Vytvoření vlastní konfigurace zařízení.
 
 Například pro přizpůsobení dětského televizoru:
-- Klikněte na tlačítko 'Přizpůsobit toto zařízení' v pravém horním rohu vyskakovacího okna přehrávače a zadejte název konfigurace.
+- Klikněte na tlačítko s nápovědou „Upravit nastavení tohoto zařízení“ v pravém horním rohu vyskakovacího okna přehrávače a zadejte název konfigurace.
 - Do nově otevřeného konfiguračního souboru přidejte nastavení, která chcete pro tento televizor změnit, například název serveru a sdílené složky:
 ```
 #----------------------------------------------------------------------------

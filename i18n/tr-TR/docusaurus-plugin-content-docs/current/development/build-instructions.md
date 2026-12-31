@@ -7,7 +7,7 @@ _Önemli not:_
 
 Aşağıdaki yazılım paketleri gerekir:
 
-- Java JDK 17 (JRE yeterli değildir)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -34,9 +34,15 @@ Sonuç "hedef" dizinde oluşturulacaktır:
 
 Öncelikle gerekli tüm yazılımların yüklenmesi gerekir:
 
-## 1. Java JDK 17’yi indirin ve yükleyin
+## 1. Set up Java
 
-https://bell-sw.com/pages/downloads/#/java-17-lts adresine bakın
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Git’i indirin ve yükleyin
 
@@ -84,7 +90,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Burada `PACKAGENAME` hedef işletim sisteminin adıdır: `windows`, `macos`, `macos-arm`, `macos-pre1015` veya `linux-*`, burada `*` mimaridir; şunlardan biri: `x86`, `x86_64`, `arm64`, `armel` veya `armhf`
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 İkili dosyaları indirmeyi atlamak istiyorsanız isteğe bağlı bir işaret te belirtebilirsiniz; bu, özellikle Windows ve Linux’ta derleme süresini hızlandırmak için yararlı olabilir:
 

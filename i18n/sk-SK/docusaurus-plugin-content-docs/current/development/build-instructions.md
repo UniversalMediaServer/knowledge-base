@@ -7,7 +7,7 @@ Hotové vydania programu Universal Media Server si môžete stiahnuť z http://w
 
 Vyžadujú sa nasledujúce softvérové balíky:
 
-- Java JDK 17 (samotné JRE nestačí)
+- Java JDK 25 (samotné JRE nestačí)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -34,9 +34,15 @@ Výsledok zostavenia bude v priečinku „target“:
 
 Najprv nainštalujte všetok potrebný softvér:
 
-## 1. Stiahnite a nainštalujte Java JDK 17
+## 1. Nastavenie Javy
 
-Pozrite si https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows a Linux
+
+Nainštalujte príslušnú verziu JDK zo stránky https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Nainštalujte príslušné verzie JDK **aj** JRE zo stránky https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Stiahnite a nainštalujte Git
 
@@ -84,7 +90,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-`PACKAGENAME` je názov cieľového operačného systému: `windows`, `macos`, `macos-arm`, `macos-pre1015` alebo `linux-*`. Znak `*` označuje architektúru: `x86`, `x86_64`, `arm64`, `armel` alebo `armhf`.
+`PACKAGENAME` označuje cieľový operačný systém: `windows`, `macos`, `macos-arm`, `macos-pre1015` alebo `linux-*`. Hviezdičku `*` nahraďte označením architektúry `x86_64` alebo `arm64`.
 
 Môžete tiež pridať voliteľný parameter, ktorý preskočí sťahovanie binárnych súborov. To môže zrýchliť zostavenie, najmä v systémoch Windows a Linux:
 

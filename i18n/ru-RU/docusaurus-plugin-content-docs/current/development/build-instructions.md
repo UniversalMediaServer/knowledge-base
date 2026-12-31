@@ -7,7 +7,7 @@ _Важное примечание:_
 
 Для сборки необходимы следующие пакеты ПО:
 
-- Java JDK 17 (JRE недостаточно)
+- The Java JDK 25 (the JRE is not enough)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -34,9 +34,15 @@ mvn package -P PACKAGENAME
 
 Сначала необходимо установить всё необходимое ПО:
 
-## 1. Скачайте и установите Java JDK 17
+## 1. Set up Java
 
-См. https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Install the relevant JDK from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Install the relevant JDK **and** JRE from https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Скачать и установить Git
 
@@ -84,7 +90,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Где `PACKAGENAME` — это имя целевой ОС: `windows`, `macos`, `macos-arm`, `macos-pre1015` или `linux-*`, где `*` — архитектура; одна из: `x86`, `x86_64`, `arm64`, `armel` или `armhf`.
+Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86_64`, `arm64`
 
 Вы также можете указать необязательный флаг, если хотите пропустить загрузку бинарных файлов — это может ускорить сборку, особенно на Windows и Linux:
 

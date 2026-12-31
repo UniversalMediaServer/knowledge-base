@@ -35,9 +35,15 @@ Het resultaat zal worden opgebouwd in de "target"-map:
 
 Eerst moet alle vereiste software worden geïnstalleerd:
 
-## 1. Download en installeer de Java JDK 17
+## 1. Java instellen
 
-Zie https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Installeer de relevante JDK van https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Installeer de relevante JDK **en** JRE van https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Download en installeer Git
 
@@ -85,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Waar `PACKAGENAME` de naam is van het doel besturingssysteem: `windows`, `macos-arm`, `macos-pre1015` of `linux-*`, waar `*` de architectuur is; één van: `x86`, `x86_64`, `arm64`, `armel`, or `armhf`
+Waar `PACKAGENAME` de naam is van het doel besturingssysteem: `windows`, `macos-arm`, `macos-pre1015` of `linux-*`, waar `*` de architectuur is; een of: `x86_64`, `arm64`
 
 Je kunt ook een optionele vlag opgeven als je het downloaden  van binaries wilt overslaan, dit kan handig kunnen zijn om de bouwtijd te versnellen, vooral op Windows en Linux:
 

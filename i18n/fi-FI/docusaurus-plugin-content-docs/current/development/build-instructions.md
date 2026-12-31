@@ -7,7 +7,7 @@ Prebuilt Universal Media Server releases can be downloaded from: http://www.univ
 
 The following software packages are required:
 
-- The Java JDK 17 (the JRE is not enough)
+- Java JDK 25 (JRE ei riitä)
 - Git
 - Maven
 - [MediaInfo](https://mediaarea.net/en/MediaInfo/Download)
@@ -35,9 +35,15 @@ The result will be built in the "target" directory:
 
 First all required software has to be installed:
 
-## 1. Download and install the Java JDK 17
+## 1. Javan valmistelu
 
-See https://bell-sw.com/pages/downloads/#/java-17-lts
+### Windows & Linux
+
+Asenna asiaankuuluva JDK osoitteesta https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
+
+### macOS
+
+Asenna asianomainen JDK **ja** JRE osoitteesta https://bell-sw.com/pages/downloads/?version=java-25&vtabs=true
 
 ## 2. Download and install Git
 
@@ -85,7 +91,7 @@ git pull
 mvn package -P PACKAGENAME
 ```
 
-Where `PACKAGENAME` is the name of the target operating system: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, where `*` is the architecture; one of: `x86`, `x86_64`, `arm64`, `armel`, or `armhf`
+Missä 'PACKAGENAME' on kohteen käyttöjärjestelmän nimi: `windows`, `macos`, `macos-arm`, `macos-pre1015` or `linux-*`, jossa`*` on jokin seuraavista arkkitehtuurista: `x86_64`, `arm64`
 
 You can also specify an optional flag if you want to skip downloading binaries, which can be useful to speed up build time, particularly on Windows and Linux:
 
