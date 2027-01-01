@@ -1,6 +1,6 @@
 # RadioBrowser
 
-När du lägger till en internetradiostation i en spellista behöver du vanligtvis leta upp strömmens adress på nätet och klistra in den i en fil. UMS kan göra det åt dig via **RadioBrowser**, en katalog över internetradiostationer som underhålls av användarna. UMS kan söka i katalogen och lägga till den station du väljer.
+När du lägger till en internetradiostation i en spellista behöver du vanligtvis leta upp strömmens adress på webben\noch klistra in den i en fil. UMS kan göra det åt dig via **RadioBrowser**, en katalog över internetradiostationer som underhålls av användarna. UMS kan söka i katalogen och lägga till den station du väljer.
 
 Det finns inget att konfigurera. UMS använder katalogen först när du ber om det.
 
