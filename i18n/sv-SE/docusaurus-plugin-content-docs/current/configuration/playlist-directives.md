@@ -32,7 +32,7 @@ Reglerna är desamma för alla:
 | Direktiv              | Gäller          | Syfte                                                           |
 | --------------------- | --------------- | --------------------------------------------------------------- |
 | `#EXTIMG:`            | nästa post      | Omslagsbild för en post som saknar en fil att hämta bilden från |
-| `#EXTRATERA:`         | nästa post      | Postens betyg i stjärnor                                        |
+| `#EXTRATING:`         | nästa post      | Postens betyg i stjärnor                                        |
 | `#EXTICYORDER:`       | nästa post      | Hur uppgifter om det som spelas på radiostationen ska tolkas    |
 | `#RADIOBROWSERUUID:`  | nästa post      | Identifierar en station i RadioBrowser-katalogen                |
 | `#EXTPLAYLISTRATING:` | hela spellistan | Stjärnbetyg för själva spellistan                               |
